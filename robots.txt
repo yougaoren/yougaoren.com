@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yougaoren.com/sitemap.xml
