@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffbf6">
-<title>有高人｜高人越岭 · 在线登山跑酷小游戏</title>
-<meta name="description" content="有高人（Yougaoren）推出原创像素小游戏《高人越岭》。戴上斗笠，穿过日出下的松林，跳过山石和树桩，挑战最远距离。电脑和手机打开即玩。">
+<title>甲方又改了！｜有高人 · 45 秒网页改稿挑战</title>
+<meta name="description" content="帮猫老板做网页！45 秒内按客户要求换配色、换主图、改按钮，连续交稿拿高分。来有高人玩《甲方又改了！》，与朋友挑战同一套需求。">
+<meta property="og:title" content="甲方又改了！你能在 45 秒内交几稿？">
+<meta property="og:description" content="帮猫老板做网页，挑战好友的改稿纪录！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yougaoren.com/">
 <link rel="canonical" href="https://yougaoren.com/">
 <script type="application/ld+json">
 {
@@ -19,45 +23,106 @@
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fffbf6;color:#0a1734;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-
-main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(#f7f9ff,#fffdf9 38%,#fff3e0 75%);overflow:hidden}
-section{text-align:center;padding:clamp(26px,6svh,78px) 0 clamp(24px,5svh,70px)}
-.brand{display:flex;align-items:center;justify-content:center;gap:.22em;font-size:clamp(36px,min(6vw,6.4svh),64px)}
+:root{--ink:#14203c;--orange:#ff681f;--line:#18243e}
+body{margin:0;color:var(--ink);font:15px/1.45 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#fff8e9;background-image:radial-gradient(#d9b78c55 .8px,transparent .9px);background-size:18px 18px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-weight:750;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid #3274ff;outline-offset:3px}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+button:disabled{cursor:default}
+header,.brand,.bar,.stats,.client,.top,.page,.tools,.controls,.row,.endbuttons,.hud,.cta{display:flex;align-items:center}
+header{justify-content:center;gap:26px;padding:22px 0;background:#fffdf8;border-bottom:1px solid #eadfcf}
+.brand{font-size:31px;gap:.22em}
 .mark{width:1.75em;height:1.75em}
-h1{margin:0;font-size:1em;line-height:1.15;font-weight:900;letter-spacing:.075em;margin-right:-.075em}
+h1{margin:0;font-size:1em;line-height:1.15;font-weight:900;letter-spacing:.075em}
 .motto{display:flex;justify-content:space-between;font-weight:700;font-size:.39em;line-height:1.2;margin-top:.21em}
-p{margin:clamp(18px,3svh,32px) 0 0;font-size:clamp(18px,2.6svh,26px);font-weight:500;letter-spacing:.4em;text-indent:.4em}
-.english{display:block;color:#69748a;font:500 clamp(10px,1.45svh,14px)/1.6 Arial,sans-serif;letter-spacing:.31em;text-indent:.31em;text-transform:uppercase;margin-top:6px}
-#game{flex:1;min-height:320px;position:relative;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
-canvas{position:absolute;width:100%;height:100%;inset:0;image-rendering:pixelated}
-.hud{width:min(92%,1000px);margin:auto;display:flex;align-items:center;gap:clamp(10px,2vw,24px);position:relative;font-size:14px;border-top:1px solid #1c35551a;padding-top:14px}
-h2{margin:0 auto 0 0;font-size:18px;letter-spacing:2px;display:flex;align-items:center;gap:9px}
-svg.icon{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-h2 svg{color:#ef6a16}
-.counter{display:flex;align-items:center;gap:7px;font:bold 17px monospace;font-variant-numeric:tabular-nums}
-.record{color:#69748a}.record svg{color:#cb791d}
-button{color:inherit;background:none;border:0;cursor:pointer;font:inherit}
-button:focus-visible{outline:3px solid #ef751e;outline-offset:4px}
-#pause{width:40px;height:40px;display:grid;place-items:center;border:1px solid #15264726;border-radius:50%}
-#pause:disabled{visibility:hidden}
-#prompt{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
-#state{font-weight:700;font-size:17px;margin-bottom:13px;text-shadow:0 1px 4px #fffcf6}
-#state:empty{margin:0}
-#start{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#102345;color:white;font-weight:600;letter-spacing:2px;font-size:16px;padding:14px 28px;border-radius:40px;box-shadow:0 5px 0 #07152c,0 9px 24px #243a6326}
-#start:hover{background:#223c66}#start:active{transform:translateY(3px)}
-#start:before{content:'';border:7px solid transparent;border-left:11px solid #ffa324;border-right:0}
-.help{position:absolute;bottom:5%;width:100%;text-align:center;font-size:14px;letter-spacing:1px;color:#fffaf0}
-.mobile{display:none}
-@media(pointer:coarse),(max-width:600px){.mobile{display:inline}.desktop{display:none}}
-@media(max-width:600px){section{padding:6svh 0 4svh}.hud{gap:12px;padding-top:10px}h2{font-size:15px;gap:5px;letter-spacing:1px}.counter{font-size:14px;gap:4px}#pause{width:34px;height:34px}#prompt{top:30%}.help{font-size:12px}#start{padding:12px 22px;font-size:15px}}
-@media(max-height:560px){section{display:flex;justify-content:center;align-items:center;gap:30px;padding:10px 0}.brand{font-size:26px}p{margin:0;font-size:15px}.english{font-size:9px;margin-top:1px}.hud{padding-top:3px}#game{min-height:245px}#start{padding:8px 16px;font-size:14px}#prompt{top:35%}.help{bottom:2%;font-size:11px}#state{font-size:13px;margin-bottom:3px}}
-</style>
-</head>
-<body>
-<main>
-<section>
-<div class="brand">
+p{margin:0}header p{padding-left:26px;border-left:1px solid #c9c1b5;text-align:center;font-weight:650;font-size:17px;letter-spacing:.34em}
+.english{display:block;font:10px Arial;letter-spacing:.17em;text-transform:uppercase;color:#656e82;margin-top:5px}
+main{max-width:940px;width:94%;margin:clamp(16px,3vh,36px) auto 30px;position:relative}
+.bar,.top,.hud{justify-content:space-between}
+h2{font-size:clamp(26px,3vw,38px);letter-spacing:-1px;line-height:1.2;margin:0;font-weight:1000;transform:skew(-6deg)}
+h2 b{color:#e95212}
+.stats{gap:12px;font-weight:bold}
+#sound,#pause{border:1.6px solid;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;background:#fffdf7}
+#sound svg{width:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.client{gap:14px;margin:18px 0 14px}
+.cat{width:86px;flex:none;align-self:flex-end}
+.speech{background:white;border:2px solid;border-radius:18px;padding:13px 20px;flex:1;position:relative;box-shadow:0 3px var(--line)}
+.speech:before{content:'';position:absolute;left:-9px;top:44%;width:13px;height:13px;background:white;border:solid var(--line);border-width:0 0 2px 2px;transform:rotate(45deg)}
+#boss{font-size:13px;color:#9f471f;font-weight:750}
+#brief{font-size:clamp(16px,1.9vw,21px);font-weight:800}
+#brief em{font-style:normal;color:#13785e;text-decoration:line-through}
+.hud{padding:0 1px 10px;font-size:14px;font-weight:650;gap:10px}
+#points,#time{font:900 23px/1.2 ui-monospace,Consolas,monospace}
+.track{height:11px;background:#ffe4c5;border:1.6px solid;border-radius:12px;flex:1;overflow:hidden}
+#fill{height:100%;background:var(--orange);transform-origin:left}
+#streak{color:#b6430a}
+.board{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.window,.tools{border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 5px var(--line);background:white}
+.window{display:flex;flex-direction:column;min-width:0;position:relative}
+.top{padding:12px 17px;font-size:12px;font-family:monospace;border-bottom:2px solid;letter-spacing:.04em}
+.dots{display:flex;gap:6px}
+.dots i{width:11px;height:11px;border:1.4px solid;border-radius:50%;background:#ff7454}
+.dots i:nth-child(2){background:#ffce55}.dots i:last-child{background:#60cfab}
+.page{flex:1;position:relative;isolation:isolate;overflow:hidden;padding:5.5%;min-height:285px;background:var(--paper);transition:background-color .18s}
+.page:before{content:'';position:absolute;width:85%;height:135%;right:-36%;bottom:-53%;background:var(--accent);transform:rotate(42deg);border-radius:40%;opacity:.55;z-index:-1}
+.page:after{content:'';position:absolute;border:2px dashed #18243e50;border-radius:50%;width:90%;height:50%;right:-37%;top:12%;transform:rotate(-33deg);z-index:-1}
+.copy{width:54%;position:relative;z-index:2}
+#shop{font:bold 12px/1.2 monospace;letter-spacing:.1em}
+#slogan{font-size:clamp(28px,3.6vw,43px);line-height:1.18;font-weight:950;letter-spacing:-1px;margin:16px 0 22px;white-space:pre-line}
+.cta{display:inline-flex;background:var(--ink);color:white;gap:14px;padding:10px 18px;border-radius:40px;font-size:15px;font-weight:bold}
+.cta b{color:var(--accent)}
+#art{position:absolute;width:49%;right:1.8%;max-height:94%;aspect-ratio:1}
+#art svg{width:100%;height:100%;overflow:visible}
+.tools{flex-direction:column;padding:18px;align-items:stretch;gap:14px;justify-content:center}
+.legend{font-size:13px;font-weight:800;margin-bottom:6px;color:#5d6170}
+.row{gap:7px}
+.pick{background:#fffcf6;border:1.5px solid #d9d9db;border-radius:10px;flex:1;font-size:14px;min-height:44px;position:relative}
+.pick[aria-pressed=true]{border:2px solid var(--ink);background:#fff1d7;box-shadow:0 2px var(--ink)}
+.pick i{display:inline-block;background:var(--tone);width:14px;height:14px;vertical-align:-2px;border-radius:50%;margin-right:5px;border:1px solid #10234342}
+@media(hover:hover){.pick:hover{border-color:#17243d}.primary:hover{background:#ff9b43}}
+.controls{justify-content:center;gap:22px;margin-top:26px;font-size:14px;color:#636679}
+.primary,.alt{border:2px solid var(--ink);box-shadow:0 4px var(--ink);border-radius:14px;padding:12px 32px;font-size:18px;font-weight:850;background:#ff883a;color:#10203b}
+#start{min-width:235px}
+#feedback{position:absolute;right:12px;top:55px;z-index:4;pointer-events:none;background:#16213d;color:white;padding:6px 12px;border-radius:20px;font-weight:700}
+#feedback:empty{display:none}
+.pop{animation:pop .32s ease-out}
+.shake{animation:shake .25s}
+@keyframes pop{0%{transform:scale(.84) rotate(-6deg)}65%{transform:scale(1.04)}}
+@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+dialog{color:inherit;text-align:center;border:2px solid;border-radius:22px;background:#fffaf0;box-shadow:0 7px var(--ink);width:min(92%,420px);padding:28px 20px}
+dialog::backdrop{background:#111e3d99;backdrop-filter:blur(4px)}
+h3{font-size:26px;margin:10px 0}
+#result{white-space:pre-line;line-height:1.9}
+.endbuttons{justify-content:center;gap:12px;margin:24px 0 8px}
+.alt{background:white}
+.endbuttons button{font-size:16px;padding:11px 18px}
+#shareText{width:100%;margin-top:15px}
+#message{font-size:13px;color:#805130}
+@media(max-width:750px){
+header{padding:12px 0;gap:16px}.brand{font-size:24px}header p{font-size:14px;padding-left:16px}.english{font-size:9px}
+main{max-width:510px;width:92%;margin:16px auto 24px}
+h2{font-size:24px}.stats{gap:7px;font-size:12px}#sound,#pause{width:30px;height:30px}
+.client{margin:12px 0;gap:10px}.cat{width:56px}.speech{padding:8px 12px;border-radius:13px}
+#boss,.legend{font-size:11px}#brief{font-size:15px;line-height:1.4}.hud{gap:7px;font-size:12px;padding-bottom:7px}
+#points,#time{font-size:17px}.track{height:8px}
+.board{grid-template-columns:1fr;gap:13px}
+.top{padding:6px 12px;font-size:10px}.dots i{height:8px;width:8px}
+.page{min-height:clamp(144px,24svh,216px);padding:3.8% 6%}
+#slogan{font-size:clamp(24px,7.2vw,34px);margin:7px 0 12px}#shop{font-size:10px}
+.cta{padding:6px 12px;font-size:12px}#art{width:47%;right:4%}
+.tools{padding:12px 10px;gap:9px}.group{display:flex;align-items:center}.legend{margin:0 8px 0 0}.row{flex:1;gap:5px}.pick{font-size:13px;min-height:40px}.pick i{width:11px;height:11px;margin-right:3px}
+.controls{margin-top:19px;gap:8px;flex-direction:column;font-size:12px}.primary{padding:9px 22px;font-size:16px}
+#feedback{top:36px;font-size:12px}
+}
+@media(max-height:700px) and (max-width:750px){main{margin-top:10px}.cat{width:45px}.client{margin:8px 0}.page{min-height:131px;padding:8px 6%}.pick{min-height:34px}.tools{gap:7px;padding:9px}.controls{margin-top:14px}.speech{padding:6px 10px}#slogan{font-size:23px}}
+@media(max-width:355px){h2{font-size:20px}.pick{font-size:12px}.legend{margin-right:4px}.stats{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.speech{min-height:80px;display:flex;flex-direction:column;justify-content:center}}
+@media(min-width:751px) and (max-height:765px){header{padding:10px 0}.brand{font-size:26px}main{margin:12px auto}.client{margin:10px 0}.cat{width:66px}.speech{padding:8px 16px}.controls{margin-top:20px}.tools{padding:14px}.page{min-height:250px}}
+@media(min-width:751px) and (max-width:860px){.pick{font-size:12px}.tools{padding:12px}.pick i{width:11px;height:11px}}
+</style></head><body>
+<header><div class="brand">
 <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
 <defs>
 <linearGradient id="sun" x1=".24" y1="0" x2=".66" y2=".95"><stop stop-color="#ffd300"/><stop offset=".48" stop-color="#ff9500"/><stop offset="1" stop-color="#ff4c00"/></linearGradient>
@@ -70,251 +135,231 @@ button:focus-visible{outline:3px solid #ef751e;outline-offset:4px}
 </div>
 
 <p>敬请期待<span class="english" lang="en">Coming Soon</span></p>
-</section>
-<div id="game" role="region" aria-label="高人越岭，跳过山石和树桩">
-<canvas aria-hidden="true">《高人越岭》是有高人的像素登山跑酷小游戏。跳过山石和树桩，挑战最远距离。</canvas>
-<div class="hud">
-<h2><svg class="icon" viewBox="0 0 24 24"><path d="M1 20 8 8l3 5 5-10 7 17Z M13 9l3 2 2-2"/></svg>高人越岭</h2>
-<div class="counter record" title="本机最高纪录"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12v5c0 12-12 12-12 0Z M6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 17v4M8 21h8"/></svg><span id="best"></span></div>
-<div class="counter" id="score" aria-label="距离"></div>
-<button id="pause" aria-label="暂停" disabled><svg class="icon" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12M16 6v12"/></svg></button>
+</header>
+
+<main>
+<div class="bar"><h2>甲方又<b>改了！</b></h2><div class="stats"><span id="best"></span><button id="pause" aria-label="暂停" hidden>Ⅱ</button><button id="sound" aria-label="开启音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="wave" d="m17 10 5 5m0-5-5 5"/></svg></button></div></div>
+<div class="client">
+<svg class="cat" viewBox="0 0 96 96" aria-hidden="true">
+<g stroke="#14203c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#314774" d="M17 94q1-26 31-26t31 26Z"/>
+<path fill="#fff" d="M32 74l16 19 15-19Z"/><path fill="#ff6c36" d="M43 77h10l-2 6 3 11H42l3-11Z"/>
+<path fill="#ffa741" d="M12 39L10 8q1-6 6-3l20 13q12-3 25 0L81 5q6-2 5 5l-2 30Q99 74 48 76T12 39Z"/>
+<path fill="#ff856c" stroke="none" d="M17 15l13 8-12 6m61-14-13 8 12 6"/>
+<path fill="#fff1c7" stroke="none" d="M14 57q4-10 20-6 16-9 28 0 15-5 21 5-3 17-35 18-29 0-34-17"/>
+<path d="M40 19l2 6m6-7v8m8-7-2 5" stroke="#c26919"/>
+<g fill="#15223d"><path d="M17 35h26v9q-2 14-21 6Z m36 0h26l-5 15q-18 6-21-6Z M45 55h6l-3 3Z"/><path d="M43 39h10M15 55 3 52m12 9L5 63m76-8 12-3m-12 9 10 2M48 59q-4 7-9 2m9-2q4 7 9 2" fill="none"/></g>
+<path stroke="white" d="M25 44l4-5m31 5 4-5"/>
+</g></svg>
+<div class="speech" aria-live="polite"><div id="boss">猫老板 · 加急订单</div><div id="brief">帮我做个网页！45 秒能交几稿？</div></div>
 </div>
-<div id="prompt"><div id="state" role="status"></div><button id="start">开始登山</button></div>
-<div class="help"><span class="desktop">空格键 / ↑ / 点击跳跃，避开山石和树桩　·　P 暂停</span><span class="mobile">轻触画面跳跃，避开山石和树桩</span></div>
+<div class="hud"><span>倒计时 <b id="time">45</b> 秒</span><div class="track"><div id="fill"></div></div><span id="streak">0 稿</span><span><b id="points">0</b> 分</span></div>
+<div class="board">
+<div class="window"><div class="top"><span class="dots"><i></i><i></i><i></i></span>yougaoren.com<span>✦</span></div>
+<div class="page" id="page"><div class="copy"><div id="shop"></div><div id="slogan"></div><div class="cta"><span id="cta"></span><b>↗</b></div></div><div id="art"></div></div><div id="feedback"></div></div>
+<div class="tools" id="tools"></div>
 </div>
+<div class="controls"><button class="primary" id="start">接单开工　→</button><span id="tip">按老板要求点选，全部改对自动交稿</span></div>
 </main>
+<dialog id="dialog"><div id="message"></div><h3 id="title"></h3><div id="result"></div><div class="endbuttons"><button class="primary" id="again">再来一局</button><button class="alt" id="share">挑战好友</button></div><textarea id="shareText" readonly hidden aria-label="复制挑战链接"></textarea></dialog>
 <script>
-'use strict'
-const el=id=>document.getElementById(id), game=el('game'), canvas=document.querySelector('canvas')
-let ctx=canvas.getContext('2d'),layers=[]
-const promptBox=el('prompt'), start=el('start'), pause=el('pause'), score=el('score'), best=el('best')
-let width,height,scale,W,H,floorX,ground,mode='ready',distance=0,record=0,velocity=0,lift=0,speed=0,obstacles=[],last=0,elapsed=0,buffer=0,frame=0
-const key='yougaoren.ridge.best.v1'
-try{record=Math.max(0,parseInt(localStorage.getItem(key),10)||0)}catch{}
-const meters=()=>Math.floor(distance/12)
-const display=n=>String(n).padStart(5,'0')+' m'
-function updateHUD(){score.textContent=display(meters());best.textContent=display(record)}
-function resize(){
- const old=floorX
- width=game.clientWidth;height=game.clientHeight
- scale=Math.min(1.55,Math.max(.72,width/840),height/320)
- W=width/scale;H=height/scale
- floorX=Math.min(W*.19,Math.max(100,(W-910)/2+105))
- ground=Math.round(H*.82)
- layers=[]
- const dpr=Math.min(2,window.devicePixelRatio||1)
- canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)
- ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
- if(old)for(const o of obstacles)o.x+=floorX-old
- if(mode==='ready')obstacles=[{x:floorX+Math.min(550,(W-floorX)*.78),w:36,h:32,kind:0}]
- draw()
+const $=id=>document.getElementById(id)
+const art=[
+`<g transform="rotate(10 108 105)">
+<path fill="#fff" d="M94 51V9h13v42"/>
+<path fill="#af582c" d="M45 64h124l-13 117q-48 15-96 0Z"/>
+<path fill="#ffd59a" d="M49 88q17-13 35-2t38-2q18-10 44 1l-5 55q-56 15-105 0Z"/>
+<path fill="#fff9ea" d="M43 52q0-25 22-24 19-32 47-10 36-7 48 34Z"/>
+<rect fill="#ff8547" x="35" y="48" width="143" height="22" rx="9"/>
+<path fill="none" stroke="#fff" d="M55 57h41M66 150l3 18"/>
+<path fill="#ff9f88" stroke="none" d="M73 121h17v8H73zm52 0h17v8h-17z"/>
+<path d="M87 108v6m39-6v6m-30 3q10 13 20 0" fill="none"/>
+</g>`,
+`<g transform="rotate(-9 100 106)">
+<rect x="25" y="129" width="164" height="46" rx="23" fill="#ffa830"/>
+<rect x="20" y="112" width="173" height="31" rx="15" fill="#9a4a2f"/>
+<path fill="#ffda44" d="M24 105h164l-44 32-28-21-35 8Z"/>
+<path fill="#87ce76" d="M26 85q-26 11-4 24 9 7 22-3 12-6 26 3 7 7 26-1 19-9 34 1 12 8 24-2 8-6 20 2 22 7 17-24Z"/>
+<path fill="#ffad3b" d="M19 88Q17 25 106 25q80 0 86 63Z"/>
+<path stroke="#fff7ce" d="M56 52l7-4m22-9 6 4m28-5 6 4m25 9 6 3"/>
+<path d="M80 64v5m49-5v5m-34-1q10 13 20 0" fill="none"/>
+</g>`,
+`<g transform="rotate(32 105 102)">
+<path fill="#ff8139" d="M84 153q-4 30 21 52 27-27 21-52Z"/>
+<path fill="#ffce45" d="M65 87q-46 25-30 86l44-32m64-54q46 25 32 86l-44-32"/>
+<path fill="#fff" d="M75 156Q33 70 105 5q72 65 30 151Z"/>
+<path fill="#ff6946" d="M72 50q12-27 33-45 23 21 33 45Z"/>
+<circle fill="#89ddfb" cx="105" cy="91" r="29"/>
+<path d="M92 86v4m26-4v4m-19 5q6 8 12 0M78 139h54" fill="none"/>
+</g>`,
+`<g transform="rotate(7 100 110)">
+<path fill="#66bc78" d="M80 133V99Q21 109 22 62q0-25 25-16 9 4 8 22l25 1V40q0-30 30-30 26 0 26 31v44q22 4 20-14 11-25 33-6 13 55-53 53v16Z"/>
+<path fill="none" d="M95 54v6m26-6v6m-21 6q7 9 15 0M84 39l-9-7m58 13 12-9m27 26 4-11"/>
+<path fill="#ff7957" d="M54 136h105l-14 53H69Z"/>
+<rect fill="#ffbb80" x="45" y="123" width="124" height="26" rx="9"/>
+<path fill="none" stroke="#fff4cc" d="M77 164l14 10 15-10 15 10 13-10"/>
+</g>`]
+const palette=[['#ffe3a8','#ff9954'],['#d3eeff','#70bcff'],['#d8f6d9','#65d2a0'],['#ffe0ee','#ff8fb5']]
+const labels=[['蜜橙','海蓝','薄荷','桃粉'],['咖啡','汉堡','火箭','盆栽'],['下单','预约','试用','了解']]
+const groups=['配色','主图','按钮']
+const copy=[['BEAN CLUB','今天也要\n满杯元气'],['BUN BUN','一口咬下\n双倍快乐'],['LIFT OFF','下一站\n去看星星'],['TINY LEAF','在桌上\n种个春天']]
+const key='ygr.webstudio.v1'
+let high=0,phase='idle',values=[0,0,0],target=[],changed=[],count=0,points=0,combo=0,perfect=true,peak=0,fast=false
+let deadline,remaining,frame,rng,seed,feedbackTimer,audio,sound=false
+const params=new URLSearchParams(location.hash.slice(1))
+const invite=Number(params.get('game'))>>>0,goal=Math.max(0,Math.min(999999,parseInt(params.get('score'))||0))
+try{high=Number(localStorage.getItem(key))||0}catch{}
+function best(){$('best').textContent='最佳 '+high+' 分'}
+best()
+if(invite){$('brief').textContent='好友拿了 '+goal+' 分，同一套题，你能超过吗？';$('start').textContent='接受挑战　→'}
+function random(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296}
+function tone(freq,duration=.09){
+ if(!sound||!audio)return
+ const osc=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime
+ osc.frequency.value=freq;osc.type='sine';g.gain.setValueAtTime(.085,t);g.gain.exponentialRampToValueAtTime(.001,t+duration)
+ osc.connect(g);g.connect(audio.destination);osc.start();osc.stop(t+duration)
 }
-function rect(x,y,w,h,color){
- ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)
+$('sound').onclick=()=>{
+ try{
+ audio=audio||new AudioContext();audio.resume();sound=!sound
+ $('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效')
+ $('wave').setAttribute('d',sound?'M17 8q4 4 0 8M20 5q7 7 0 14':'m17 10 5 5m0-5-5 5');tone(620)
+ }catch{$('sound').hidden=true}
 }
-const navy='#142440'
-function tree(x,y,h,c){
- const u=h/14
- rect(x-u*.5,y-h,u,h,c)
- for(let j=0;j<3;j++)for(let k=0;k<5;k++){
- const half=(1+Math.floor(k*.8)+j)*u*.75
- rect(x-half,y-h+(j*3+k)*u,2*half,Math.ceil(u+1),c)
- }
+function animate(node,cls){
+ node.classList.remove(cls);void node.offsetWidth;node.classList.add(cls)
 }
-function layer(index,period,speed,paint){
- if(!layers[index]){
-  const tile=document.createElement('canvas')
-  tile.width=period;tile.height=ground
-  const main=ctx
-  ctx=tile.getContext('2d')
-  paint()
-  ctx=main;layers[index]=tile
- }
- ctx.imageSmoothingEnabled=false
- for(let x=-Math.floor(distance*speed)%period;x<W;x+=period)ctx.drawImage(layers[index],x,0)
+function flash(text){
+ clearTimeout(feedbackTimer);$('feedback').textContent=text
+ animate($('feedback'),'pop')
+ feedbackTimer=setTimeout(()=>$('feedback').textContent='',650)
 }
-function terrain(){
- const t=distance, sunX=W*(width<600 ? .79 : .735), sunY=ground-H*.385, r=Math.min(48,H*.105)
- const sky=ctx.createLinearGradient(0,0,0,ground)
- sky.addColorStop(0,'rgba(255,246,224,0)');sky.addColorStop(.8,'#ffe2bb');sky.addColorStop(1,'#fff1d8')
- rect(0,0,W,ground,sky)
- const glow=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,r*2.8)
- glow.addColorStop(0,'#ffb850aa');glow.addColorStop(1,'#ffb85000')
- rect(0,0,W,ground,glow)
- for(let i=-r;i<r;i+=3){
- const a=Math.sqrt(r*r-i*i)
- rect(sunX-a,sunY+i,2*a,3.6,i<0?'#ffad36':'#ff9333')
- }
- for(let i=0;i<6;i++){
- const x=(W*(i+.12)/5-t*.045+W*5000)%W-40, y=ground-H*(.56-.055*(i%4))
- rect(x,y,76,4,'#fffdf5');rect(x+15,y-5,41,6,'#fffdf5');rect(x+26,y-10,20,6,'#fffdf5')
- }
- for(let i=0;i<3;i++){
- const x=sunX-r*1.55-i*21,y=sunY-45+[0,-12,5][i]
- for(let j=0;j<5;j++)rect(x+j*3,y+(2-Math.abs(j-2))*1.7,3,2.5,'#796d74')
- }
- const ridges=[
- [0,44,71,42,52,20,33,5,36,24,66,83,46,58,20,0],
- [48,20,36,0,27,46,18,35,73,48,35,21,44,70,87,48],
- [21,50,67,53,24,49,13,27,18,35,62,29,13,29,7,21]]
- const colors=['#efc1ab','#ccaeb1','#969bb3']
- for(let i=0;i<3;i++){
- const arr=ridges[i], step=Math.max(62,Math.round(W/12))
- layer(i,15*step,[.045,.095,.17][i],()=>{
- for(let x=0;x<15*step;x+=4){
- const pos=x/step, j=Math.floor(pos)%15
- const h=arr[j]+(arr[j+1]-arr[j])*(pos%1)+2*Math.sin(pos*26)+2*Math.sin(pos*51)
- const y=ground-H*(.23-i*.073)-h*Math.min(1,H/410)
- rect(x,y,4.6,ground-y+1,colors[i])
- if(i===2&&x%24===0)tree(x,y+4,13+8*Math.sin(pos*7),colors[i])
- }})}
- for(let i=0;i<2;i++){
- const col=i?'#435774':'#687b9a'
- layer(3+i,19*60,[.26,.48][i],()=>{
- for(let j=-2;j<=62;j++){
- const x=j*19,h=(.5+.5*Math.cos(j*.21+i*4))*(i?32:51)+8
- tree(x,ground+5,h+(i?7:22)+8*Math.sin(j*8),col)
- rect(x-10,ground-h*.42,21,h+3,col)
- }})}
- rect(0,ground,W,H-ground+2,'#192c49')
- rect(0,ground,W,5,'#f8b05a');rect(0,ground+5,W,5,'#a96249')
- for(let j=Math.floor(t/25);j<(t+W)/25+1;j++){
- const x=j*25-t
- rect(x,ground+12+(j*29%15),4+j%10,3,'#334765')
- if(j%3===0)rect(x,ground+4,12,3,'#e18c4c')
- }
-}
-const sprite=[
- '      kkkk    ',
- '     kyyyyk   ',
- '    kyooyyok  ',
- '   kyooyyyook ',
- '  kyyyyyyyyyyk',
- '  kkkkkkkkkkkk',
- '     kksssksk ',
- '    kkspssksk ',
- '     kkssspk  ',
- '    krrrrrk   ',
- '    kyoookk   ',
- '   kbyyookk   ',
- '   kbyyoook   ',
- '   kkkkookk   ',
- '    kkkkkk    ']
-const palette={k:'#0e1c37',s:'#ffda9b',p:'#e68b56',y:'#ffcb46',o:'#ff8b18',r:'#ec4623',b:'#406184'}
-function runner(){
- const phase=distance/14,run=mode==='running',air=lift>0
- const stride=air?1:run?Math.sin(phase):.34
- const y=ground-lift-(run&&!air?Math.abs(stride)*3:0)
- rect(floorX-20,ground-2,40,4,'#29395266')
- ctx.save();ctx.translate(Math.round(floorX),Math.round(y))
- for(const dir of [-1,1]){
- const foot=dir*stride*13, up=air?(dir===1?11:5):run?Math.max(0,dir*Math.cos(phase))*8:0
- rect(-7,-22,15,9,navy)
- rect(foot*.5-6,-16-up*.4,11,8,navy)
- rect(foot-5,-12-up,10,10,navy)
- rect(foot-5,-5-up,14,5,navy)
- rect(foot-3,-6-up,9,3,'#ad6b47')
- }
- for(let i=0;i<7;i++){
- const flutter=run?Math.sin(i*.9-phase*.65)*3:Math.sin(i)*2
- rect(-7-i*4,-30+flutter-i*.7,5,7,i>4?'#f35923':'#d93620')
- }
- sprite.forEach((line,row)=>{for(let j=0;j<line.length;j++){
- const color=palette[line[j]]
- if(color)rect((j-7)*3,-58+row*3,3.35,3.35,color)
- }})
- rect(-4,-27,10,10,navy)
- rect(-3-stride*7,-22,9,9,navy)
- rect(-1-stride*7,-21,6,6,'#ffbb3d')
- ctx.restore()
-}
-function rock(o){
- const {x,w,h}=o,y=ground-h
- if(o.kind===1){
- rect(x+3,y,w-6,h,navy);rect(x+7,y+5,w-14,h-5,'#874638')
- rect(x+10,y+9,4,h-11,'#cd7851');rect(x,y,w,9,navy);rect(x+4,y+2,w-8,4,'#ffc06c')
- rect(x-3,ground-7,w+6,7,navy)
- }else{
- for(let i=0;i<5;i++){
- const b=[.27,.14,.07,.02,0][i]*w
- rect(x+b,y+h*i/5,w-2*b,Math.ceil(h/5)+1,navy)
- }
- rect(x+w*.28,y+4,w*.42,5,'#b3a1a0');rect(x+w*.16,y+9,w*.25,6,'#7e829b')
- rect(x+5,y+h*.55,w*.18,h*.34,'#525b75')
- }
-}
-function draw(){
- ctx.clearRect(0,0,W,H);terrain();obstacles.forEach(rock);runner()
-}
-function setMode(next){
- mode=next;promptBox.hidden=mode==='running';pause.disabled=mode!=='running'
- start.textContent=mode==='over'?'再来一次':mode==='paused'?'继续登山':'开始登山'
- el('state').textContent=mode==='over'?'本次越岭 '+meters()+' 米':mode==='paused'?'已暂停':''
- cancelAnimationFrame(frame)
- if(mode==='running'){last=performance.now();frame=requestAnimationFrame(loop)}
- else draw()
-}
-function action(){
- if(mode==='paused'){setMode('running');return}
- if(mode!=='running'){
- distance=elapsed=lift=velocity=buffer=0
- obstacles=[{x:floorX+Math.min(550,(W-floorX)*.78),w:36,h:32,kind:0}]
- updateHUD();setMode('running')
- }
- buffer=.13
-}
-function step(dt){
- elapsed+=dt
- speed=Math.min(300+elapsed*6,Math.min(580,W*.89))
- if(buffer>0&&lift===0){velocity=586;buffer=0}
- buffer=Math.max(0,buffer-dt)
- lift=Math.max(0,lift+velocity*dt-860*dt*dt)
- velocity=lift>0?velocity-1720*dt:0
- distance+=speed*dt
- for(const o of obstacles){
- o.x-=speed*dt
- if(o.x+4<floorX+12&&o.x+o.w-4>floorX-12&&lift+4<o.h){
- record=Math.max(record,meters())
- try{localStorage.setItem(key,String(record))}catch{}
- updateHUD();setMode('over');return
- }}
- obstacles=obstacles.filter(o=>o.x+o.w>0)
- const tail=obstacles[obstacles.length-1]
- if(tail.x<W){
- const kind=Math.random()<.4?1:0
- obstacles.push({x:tail.x+speed*(1.08+Math.random()*.64)+44,w:kind?29:36+Math.floor(Math.random()*16),h:kind?44:30+Math.floor(Math.random()*10),kind})
- }
-}
-function loop(now){
- let delta=Math.min(.08,(now-last)/1000);last=now
- const before=meters()
- while(delta>0&&mode==='running'){
- const dt=Math.min(delta,1/120);step(dt);delta-=dt
- }
- if(mode!=='running')return
- if(meters()!==before)score.textContent=display(meters())
- draw();frame=requestAnimationFrame(loop)
-}
-function suspend(){if(mode==='running')setMode('paused')}
-pause.onclick=suspend
-start.onclick=action
-game.addEventListener('pointerdown',e=>{
- if(e.button!==0||!e.isPrimary||e.target.closest('button'))return
- action()
+const buttons=groups.map((name,i)=>{
+ const group=document.createElement('div');group.className='group'
+ group.innerHTML='<div class="legend">'+name+'</div><div class="row"></div>'
+ $('tools').append(group)
+ return labels[i].map((text,j)=>{
+ const b=document.createElement('button');b.className='pick'
+ b.innerHTML=(i===0?'<i style="--tone:'+palette[j][1]+'"></i>':'')+text
+ b.onclick=()=>pick(i,j)
+ group.lastElementChild.append(b);return b
+ })
 })
-document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey)return
- if(['Space','ArrowUp','KeyP','Escape'].includes(e.code)){
- e.preventDefault();if(e.repeat)return
- if(e.code==='KeyP'||e.code==='Escape'){if(mode==='paused')action();else suspend()}
- else if(e.code==='Space'&&document.activeElement===pause)suspend()
- else action()
+function render(which=-1){
+ const [c,p,a]=values
+ $('page').style.setProperty('--paper',palette[c][0]);$('page').style.setProperty('--accent',palette[c][1])
+ $('shop').textContent='✦ '+copy[p][0];$('slogan').textContent=copy[p][1]
+ $('cta').textContent='立即'+labels[2][a]
+ if(which===1||which===-1){
+ $('art').innerHTML='<svg role="img" aria-label="'+labels[1][p]+'" viewBox="0 0 210 210" stroke="#162139" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="107" cy="190" rx="73" ry="10" stroke="none" fill="#14203c22"/><path d="M26 21v25m-12-12h24m130 99v30m-15-15h30M166 16l9 11m6 8 9 11m0-30-9 11m-6 8-9 11" stroke-width="4"/>'+art[p]+'</svg>'
+ animate($('art'),'pop')
  }
-})
-window.addEventListener('blur',suspend)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
-window.addEventListener('resize',resize)
-updateHUD();resize()
-</script>
-</body>
-</html>
+ if(which===2)animate($('cta').parentElement,'pop')
+ buttons.forEach((row,i)=>row.forEach((b,j)=>b.setAttribute('aria-pressed',values[i]===j)))
+}
+function hud(){
+ $('points').textContent=points
+ $('streak').textContent=count+' 稿'+(combo>1?' · '+combo+' 连击':'')
+}
+function brief(){
+ $('brief').replaceChildren()
+ changed.forEach((i,k)=>{
+ if(k)$('brief').append('，')
+ const part=document.createElement(values[i]===target[i]?'em':'span')
+ part.textContent=['配色要','主图要','按钮改成'][i]+labels[i][target[i]]+(i===0?'色':'')
+ $('brief').append(part)
+ })
+}
+function order(){
+ perfect=true;fast=count%5===4
+ const n=fast||count>=10?3:count>=3?2:1
+ const pool=[0,1,2]
+ changed=[];target=values.slice()
+ for(let k=0;k<n;k++){
+ const i=pool.splice(Math.floor(random()*pool.length),1)[0]
+ changed.push(i);target[i]=(values[i]+1+Math.floor(random()*3))%4
+ }
+ changed.sort()
+ $('boss').textContent='猫老板 · 第 '+(count+1)+' 稿　'+(fast?'⚡ 双倍急单':['最后再改一次','还是不太对','感觉来了','这版我喜欢，再改改'][count%4])
+ brief()
+}
+function pick(i,j){
+ if(phase==='idle'){values[i]=j;render(i);tone(420);return}
+ if(phase!=='play')return
+ const now=performance.now()
+ if(now>=deadline){finish();return}
+ if(values[i]===j)return
+ if(target[i]!==j){
+ perfect=false;combo=0;deadline-=1000
+ animate($('page'),'shake');flash('手滑了 −1 秒');tone(128,.22);hud()
+ if(now>=deadline)finish()
+ return
+ }
+ values[i]=j;render(i);brief();tone(520+80*i)
+ if(values.every((v,k)=>v===target[k])){
+ count++;combo=perfect?combo+1:0;peak=Math.max(peak,combo)
+ const earned=(changed.length*100+Math.min(10,Math.max(0,combo-1))*20)*(fast?2:1)
+ points+=earned;flash((fast?'双倍过稿！':'过稿！')+' +'+earned);tone(840,.15)
+ hud();order()
+ }
+}
+function tick(){
+ if(phase!=='play')return
+ const left=deadline-performance.now()
+ if(left<=0)return finish()
+ $('time').textContent=Math.ceil(left/1000)
+ $('fill').style.transform='scaleX('+left/45000+')'
+ $('fill').style.background=left<10000?'#eb3d30':'#ff7927'
+ frame=requestAnimationFrame(tick)
+}
+function begin(){
+ if($('dialog').open)$('dialog').close()
+ clearTimeout(feedbackTimer);$('feedback').textContent=''
+ phase='play';count=points=peak=combo=0;values=[0,0,0]
+ seed=invite||crypto.getRandomValues(new Uint32Array(1))[0]||1;rng=seed
+ $('start').hidden=true;$('pause').hidden=false
+ $('tip').textContent='改错扣 1 秒 · 连击加分 · 每 5 稿双倍一次'
+ render();hud();order();tone(650)
+ deadline=performance.now()+45000;tick()
+}
+function modal(title,msg,result,again,share){
+ $('title').textContent=title;$('message').textContent=msg;$('result').textContent=result
+ $('again').textContent=again;$('share').hidden=!share;$('shareText').hidden=true
+ $('dialog').showModal()
+}
+function hold(){
+ if(phase!=='play')return
+ remaining=deadline-performance.now()
+ if(remaining<=0)return finish()
+ phase='pause';cancelAnimationFrame(frame)
+ modal('暂停接单','猫老板去喝咖啡了','还剩 '+Math.ceil(remaining/1000)+' 秒','继续改稿',false)
+}
+function finish(){
+ phase='done';cancelAnimationFrame(frame);$('pause').hidden=true;$('time').textContent=0;$('fill').style.transform='scaleX(0)'
+ const isBest=points>high
+ if(isBest){high=points;best();try{localStorage.setItem(key,String(high))}catch{}}
+ tone(280,.33)
+ const rank=count>=20?'传说中的高人':count>=12?'改稿闪电手':count>=6?'网页救火队长':count?'靠谱设计师':'灵感加载中'
+ modal(rank,invite?(points>goal?'挑战成功！':points===goal?'平手，再比一局？':'好友成绩 '+goal+' 分'):isBest?'刷新个人纪录！':'猫老板 · 今天收工',points+' 分　·　交付 '+count+' 稿\n最高 '+peak+' 连击　·　最佳 '+high+' 分','再来一局',true)
+}
+$('again').onclick=()=>{
+ if(phase==='pause'){$('dialog').close();phase='play';deadline=performance.now()+remaining;tick()}
+ else begin()
+}
+$('start').onclick=begin;$('pause').onclick=hold
+$('dialog').oncancel=e=>{e.preventDefault();if(phase==='pause')$('again').click();else{$('dialog').close();phase='idle';$('start').hidden=false;$('start').textContent='再来一局';$('brief').textContent='试搭一下，准备好再接一单！';$('boss').textContent='猫老板 · 试搭模式'}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hold()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phase==='play'){e.preventDefault();hold()}})
+$('share').onclick=async()=>{
+ const url='https://yougaoren.com/#game='+seed+'&score='+points
+ const text='我在《甲方又改了！》里帮猫老板交了 '+count+' 稿，拿下 '+points+' 分。45 秒，同一套题，你能赢我吗？'
+ try{
+ if(navigator.share){await navigator.share({title:'甲方又改了！',text,url});return}
+ await navigator.clipboard.writeText(text+' '+url);$('message').textContent='挑战链接已复制'
+ }catch(e){
+ if(e.name==='AbortError')return
+ $('shareText').hidden=false;$('shareText').value=text+' '+url;$('shareText').select()
+ }
+}
+render()
+</script></body></html>
