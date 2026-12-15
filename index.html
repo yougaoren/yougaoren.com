@@ -121,6 +121,24 @@ h2{font-size:24px}.stats{gap:7px;font-size:12px}#sound,#pause{width:30px;height:
 @media(max-width:480px){.speech{min-height:80px;display:flex;flex-direction:column;justify-content:center}}
 @media(min-width:751px) and (max-height:765px){header{padding:10px 0}.brand{font-size:26px}main{margin:12px auto}.client{margin:10px 0}.cat{width:66px}.speech{padding:8px 16px}.controls{margin-top:20px}.tools{padding:14px}.page{min-height:250px}}
 @media(min-width:751px) and (max-width:860px){.pick{font-size:12px}.tools{padding:12px}.pick i{width:11px;height:11px}}
+#rankOpen,#seeRanks,#refresh,#closeRank,#publish{border:2px solid var(--ink);border-radius:12px;background:#ffdc66;padding:8px 12px;font-size:14px;box-shadow:0 2px var(--ink)}
+#rankOpen{padding:6px 8px}
+#dismiss{position:absolute;right:8px;top:6px;width:34px;height:34px;font-size:23px}
+#entry{border-top:1px dashed #c6bcae;margin:15px 0 8px;padding-top:14px}
+#entry small,#notice,#rankMsg{display:block;font-size:13px;line-height:1.7;margin:8px 0}
+#entry div{display:flex;gap:8px}
+#nick{flex:1;min-width:0;padding:9px;border:2px solid;border-radius:12px;color:inherit;font-size:16px}
+#publish:disabled{opacity:.6}
+#refresh,#seeRanks{background:white}
+#ranks{padding:18px 14px}
+#scores{max-height:50vh;overflow:auto;margin:14px 0;padding:0}
+#scores li{display:grid;grid-template-columns:32px 1fr auto;align-items:center;text-align:left;gap:6px;border-bottom:1px dashed #dacbb7;padding:10px 6px;font-size:15px}
+#scores li.mine{background:#ffebaa;border-radius:12px}
+#scores span{overflow-wrap:anywhere}
+#scores small{display:block;color:#62677a}
+#scores strong{font-variant-numeric:tabular-nums;color:#aa3906}
+#ranks button{margin:4px 6px}
+@media(max-width:520px){.bar{flex-wrap:wrap;gap:6px}#rankOpen{font-size:12px;padding:5px}#dialog{padding:15px 12px}.endbuttons{margin-top:14px}.endbuttons button{padding:10px 12px}}
 </style></head><body>
 <header><div class="brand">
 <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
@@ -138,7 +156,7 @@ h2{font-size:24px}.stats{gap:7px;font-size:12px}#sound,#pause{width:30px;height:
 </header>
 
 <main>
-<div class="bar"><h2>甲方又<b>改了！</b></h2><div class="stats"><span id="best"></span><button id="pause" aria-label="暂停" hidden>Ⅱ</button><button id="sound" aria-label="开启音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="wave" d="m17 10 5 5m0-5-5 5"/></svg></button></div></div>
+<div class="bar"><h2>甲方又<b>改了！</b></h2><div class="stats"><span id="best"></span><button id="rankOpen">🏆 高分榜</button><button id="pause" aria-label="暂停" hidden>Ⅱ</button><button id="sound" aria-label="开启音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="wave" d="m17 10 5 5m0-5-5 5"/></svg></button></div></div>
 <div class="client">
 <svg class="cat" viewBox="0 0 96 96" aria-hidden="true">
 <g stroke="#14203c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -161,7 +179,18 @@ h2{font-size:24px}.stats{gap:7px;font-size:12px}#sound,#pause{width:30px;height:
 </div>
 <div class="controls"><button class="primary" id="start">接单开工　→</button><span id="tip">按老板要求点选，全部改对自动交稿</span></div>
 </main>
-<dialog id="dialog"><div id="message"></div><h3 id="title"></h3><div id="result"></div><div class="endbuttons"><button class="primary" id="again">再来一局</button><button class="alt" id="share">挑战好友</button></div><textarea id="shareText" readonly hidden aria-label="复制挑战链接"></textarea></dialog>
+<dialog id="ranks" aria-labelledby="rankTitle">
+<h3 id="rankTitle">🏆 全站高分榜</h3>
+<small>前 50 名 · 同名只留最高分</small>
+<div id="rankMsg" role="status"></div><ol id="scores"></ol>
+<button id="refresh">刷新</button><button id="closeRank">返回游戏</button>
+</dialog>
+<dialog id="dialog" aria-labelledby="title"><button aria-label="关闭结算" id="dismiss" autofocus>×</button><div id="message"></div><h3 id="title"></h3><div id="result"></div>
+<form id="entry" hidden>
+<div><input id="nick" aria-label="上榜昵称" autocomplete="off" required maxlength="12" placeholder="输入昵称（可跳过）"><button id="publish">公开上榜</button></div>
+<small>公开昵称、分数、交稿数和最高连击。<br>同名只留最高分，请勿填写真实姓名或联系方式。</small>
+</form>
+<div id="notice" role="status"></div><button id="seeRanks">🏆 查看全站高分榜</button><div class="endbuttons"><button class="primary" id="again">再来一局</button><button class="alt" id="share">挑战好友</button></div><textarea id="shareText" readonly hidden aria-label="复制挑战链接"></textarea></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const art=[
@@ -283,14 +312,77 @@ function order(){
  $('boss').textContent='猫老板 · 第 '+(count+1)+' 稿　'+(fast?'⚡ 双倍急单':['最后再改一次','还是不太对','感觉来了','这版我喜欢，再改改'][count%4])
  brief()
 }
+const api="https://script.google.com/macros/s/AKfycbxMJTMdT-jLuY5Gzwvm0ifOchdn7jpfckInmPoBpqfVPFbzngephtIdOmcGHDukkjg/exec"
+let moves=[],lost=0,loading=0
+async function requestScore(data){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),16000)
+ try{
+  const response=await fetch(api,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',...(data?{method:'POST',body:JSON.stringify(data)}:{})})
+  const result=await response.json()
+  if(!response.ok||!Array.isArray(result.rows))throw Error(result.error||'network')
+  return result
+ }finally{clearTimeout(timer)}
+}
+async function showRanks(){
+ const token=++loading
+ if(!$('ranks').open)$('ranks').showModal()
+ $('scores').replaceChildren()
+ $('rankMsg').textContent='正在读取成绩…'
+ $('refresh').disabled=true
+ try{
+  const {rows}=await requestScore()
+  if(token!==loading)return
+  $('rankMsg').textContent=rows.length?'':'还没人上榜，来拿首个冠军吧！'
+  rows.forEach((r,i)=>{
+   const li=document.createElement('li'),name=document.createElement('span'),info=document.createElement('small'),score=document.createElement('strong')
+   li.append(['🥇','🥈','🥉'][i]||String(i+1))
+   name.textContent=r.name
+   info.textContent=r.count+' 稿 · '+r.peak+' 连击'
+   name.append(info)
+   score.textContent=r.points+' 分'
+   li.append(name,score)
+   if(r.name.toLowerCase()===$('nick').value.trim().toLowerCase())li.className='mine'
+   $('scores').append(li)
+  })
+  $('scores').scrollTop=0
+ }catch{if(token===loading)$('rankMsg').textContent='暂时连不上高分榜，请稍后刷新。'}
+ finally{if(token===loading)$('refresh').disabled=false}
+}
+$('rankOpen').onclick=$('seeRanks').onclick=$('refresh').onclick=showRanks
+$('closeRank').onclick=()=>$('ranks').close()
+try{$('nick').value=localStorage.getItem('ygr.nickname')||''}catch{}
+$('entry').onsubmit=async e=>{
+ e.preventDefault()
+ if(phase!=='done'||!points||$('publish').disabled)return
+ const name=$('nick').value.trim(),round=moves
+ if(!/^[A-Za-z0-9一-鿿_-]{1,12}$/.test(name)||!/[A-Za-z一-鿿]/.test(name)||/[0-9]{7}/.test(name)){
+  $('notice').textContent='用 1–12 个汉字、字母、数字、下划线或短横线，含汉字或字母，避免连续 7 位数字。'
+  return
+ }
+ $('nick').disabled=$('publish').disabled=true
+ $('notice').textContent='正在核对成绩…'
+ try{
+  const {rank,kept}=await requestScore({name,points,seed,moves})
+  if(round!==moves)return
+  try{localStorage.setItem('ygr.nickname',name)}catch{}
+  $('notice').textContent=rank?(kept?'同名已有相同或更高成绩，保留原纪录':'上榜成功')+' · 全站第 '+rank+' 名':'本局未进前 50 名，再来挑战吧！'
+  $('entry').hidden=true
+ }catch(err){
+  if(round===moves){
+   $('notice').textContent=err.message==='invalid'?'本局未通过计分校验，请再玩一局。':'暂时无法确认上榜，请稍后重试。'
+   $('nick').disabled=$('publish').disabled=false
+  }
+ }
+}
 function pick(i,j){
  if(phase==='idle'){values[i]=j;render(i);tone(420);return}
  if(phase!=='play')return
  const now=performance.now()
  if(now>=deadline){finish();return}
  if(values[i]===j)return
+ moves.push([Math.max(0,Math.floor(45000-(deadline-now)-lost)),i*4+j])
  if(target[i]!==j){
- perfect=false;combo=0;deadline-=1000
+ perfect=false;combo=0;deadline-=1000;lost+=1000
  animate($('page'),'shake');flash('手滑了 −1 秒');tone(128,.22);hud()
  if(now>=deadline)finish()
  return
@@ -313,6 +405,7 @@ function tick(){
  frame=requestAnimationFrame(tick)
 }
 function begin(){
+ moves=[];lost=0;$('rankOpen').hidden=true
  if($('dialog').open)$('dialog').close()
  clearTimeout(feedbackTimer);$('feedback').textContent=''
  phase='play';count=points=peak=combo=0;values=[0,0,0]
@@ -325,6 +418,12 @@ function begin(){
 function modal(title,msg,result,again,share){
  $('title').textContent=title;$('message').textContent=msg;$('result').textContent=result
  $('again').textContent=again;$('share').hidden=!share;$('shareText').hidden=true
+ $('dismiss').hidden=!share
+ $('entry').hidden=!share||!points
+ $('seeRanks').hidden=!share
+ $('nick').disabled=$('publish').disabled=false
+ $('notice').textContent=''
+ $('rankOpen').hidden=!share
  $('dialog').showModal()
 }
 function hold(){
@@ -347,7 +446,8 @@ $('again').onclick=()=>{
  else begin()
 }
 $('start').onclick=begin;$('pause').onclick=hold
-$('dialog').oncancel=e=>{e.preventDefault();if(phase==='pause')$('again').click();else{$('dialog').close();phase='idle';$('start').hidden=false;$('start').textContent='再来一局';$('brief').textContent='试搭一下，准备好再接一单！';$('boss').textContent='猫老板 · 试搭模式'}}
+$('dismiss').onclick=()=>{if(phase==='pause')$('again').click();else{$('dialog').close();phase='idle';$('start').hidden=false;$('start').textContent='再来一局';$('brief').textContent='试搭一下，准备好再接一单！';$('boss').textContent='猫老板 · 试搭模式'}}
+$('dialog').oncancel=e=>{e.preventDefault();$('dismiss').onclick()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hold()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phase==='play'){e.preventDefault();hold()}})
 $('share').onclick=async()=>{
