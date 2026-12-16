@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>导师，我想毕业！｜有高人 · 博士生涯模拟器</title>
-<meta name="description" content="抽一位猫导师，在组会、拒稿和深夜消息之间做选择。你能用几年拿到博士学位？解锁八种科研结局，生成你的博士生涯报告。">
+<meta name="description" content="抽一位猫导师，在组会、拒稿和深夜消息之间做选择。你能用几年拿到博士学位？解锁 18 种科研结局，生成你的博士生涯报告。">
 <meta name="theme-color" content="#121831">
 <link rel="canonical" href="https://yougaoren.com/phd.html">
 <style>
@@ -59,7 +59,16 @@ dialog::backdrop{background:#070c24bb;backdrop-filter:blur(4px)}
 dialog p{font-size:14px;text-align:left}
 dialog h2{margin:0 0 12px}
 #archive div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-#archive span{background:#e9e6dd;border-radius:8px;padding:10px 4px;font-size:13px}
+#archive button{background:#e9e6dd;border-radius:8px;padding:10px 4px;font-size:13px}
+#inbox{margin-top:10px;width:100%;background:var(--gold);color:var(--ink);border-radius:7px;padding:7px;font-size:14px}
+#archive button{color:#515776;border:1px solid #d4cebe}
+#archive button:hover{border-color:#975329}
+#archive .won{color:var(--ink)}
+#archive div{max-height:49svh;overflow:auto;padding:4px}
+#clue{min-height:48px;color:#804323}
+#letters{display:grid;gap:10px;margin-top:16px}
+#letters button{text-align:left}
+#letters small{display:block;font-weight:500;margin-top:3px}
 #archive .won{background:#ffdd91;font-weight:bold}
 input{border:2px solid;border-radius:9px;padding:10px;width:100%;background:white;margin:12px 0}
 #result{display:none}
@@ -81,12 +90,12 @@ main{width:96%}header{height:45px;padding:0 4px;font-size:13px}header div{gap:12
 }
 </style></head>
 <body><main>
-<header><a href="./">← 有高人</a><div><button id="help">毕业要求</button><button id="book">结局 0/8</button><button id="reset">重开</button></div></header>
+<header><a href="./">← 有高人</a><div><button id="help">毕业要求</button><button id="book">结局 0/18</button><button id="reset">重开</button></div></header>
 <section id="play">
 <div class="hero"><canvas id="lab" width="352" height="86" aria-label="窗外四季更替，博士生正和猫导师在实验室赶论文"></canvas><h1><small>有高人大学 · 博士生涯</small>导师，<span>我想毕业！</span></h1></div>
 <div class="grid">
 <aside><div class="line"><span id="date"></span><span id="mentor"></span></div><div id="trait"></div>
-<div class="stats" id="stats"></div><div id="goal"></div></aside>
+<div class="stats" id="stats"></div><div id="goal"></div><button id="inbox" hidden></button></aside>
 <article><div class="meta"><span id="tag"></span><span id="paper"></span></div>
 <h2 id="title"></h2><div id="body"></div><div id="options"></div><div id="echo" aria-live="polite"></div></article>
 </div></section>
@@ -177,15 +186,61 @@ const cards=[
 ['暑期学校邀请函','三天课程，六场报告，一张还未报销的车票。',['去上课，约老师讨论','火车上写完了一半相关工作。',36,-6,-500,9],['留校代课','学生们管你叫老师，你回头找了半天。',10,-6,1450,6],['找录播慢慢学','你把语速放回一倍，人生也慢了下来。',20,11,0,1]],
 ['导师要一句话总结','「你做的东西到底有什么用？」会议室突然安静。',['拿出一张清晰的图','导师第一次没有让你把字放大。',29,-8,0,15],['讲个生活中的例子','隔壁同学终于听懂了你的方向。',18,9,0,6],['做个交互演示','院里把演示借去招生了。',41,-15,0,3,'code']],
 ['宿舍楼下的猫','校园猫坐在你的书包上，似乎已通过你的开题答辩。',['蹲下来陪它看落日','猫睡着了，你也没那么焦虑了。',5,29,0,0],['边等边改摘要','猫按了删除键，摘要更简洁了。',37,-8,0,1],['带它去找校园救助社','你认识了另一个做相似方向的同学。',19,8,-160,10]],
-['凌晨的灵感','刚关灯就想到了一个关键论点。室友已经睡了。',['去自习室趁热写完','天亮时多出了一节正文。',48,-19,0,2],['用手机记下来，明早细化','备忘录终于有了用武之地。',24,8,0,2],['给导师预约一对一讨论','导师竟然有空，还给你画了张框架图。',21,0,0,13]]
+['凌晨的灵感','刚关灯就想到了一个关键论点。室友已经睡了。',['去自习室趁热写完','天亮时多出了一节正文。',48,-19,0,2],['用手机记下来，明早细化','备忘录终于有了用武之地。',24,8,0,2],['给导师预约一对一讨论','导师竟然有空，还给你画了张框架图。',21,0,0,13]],
+['门禁不认人','你换了发型，楼下的人脸识别坚称你已经毕业。',['趁机去图书馆写稿','换个工位反而理清了思路。',33,-6,0,4],['联系值班老师，顺便报修','你成了整栋楼的恩人。',11,-2,0,12],['今天就当毕业预演','你在阳光下吃了一顿完整的午饭。',6,23,0,-3]],
+['匿名评审露馅了','意见里写着「请引用我去年那篇论文」，后面附了八条链接。',['逐篇核对，只引相关工作','八篇里真有一篇能用。',35,-9,0,5],['请编辑判断利益冲突','编辑安排了另一位评审。',17,3,0,7],['找导师一起读信','导师一眼认出了标点习惯。',9,10,0,11]],
+['田野调查遇到雨季','预约的访谈取消了，车站大屏上的车次也全变成了灰色。',['经同意改线上访谈','耳机里传来一整座菜市场的声音。',33,-9,-180,6],['先整理前期笔记','你发现了一个反复出现的关键词。',22,5,0,1],['退票，回校代课','车票退得很慢，课时费倒是到了。',4,-5,1250,3,'teach']],
+['跨学科翻译现场','合作者说的「显著」和你说的「显著」完全是两回事。',['共同整理术语表','终于可以在同一页上吵架了。',30,-7,0,9],['搭个交互小工具','滑块一动，双方都安静了。',40,-15,0,1,'code'],['约顿午饭先聊明白','你们发现研究的竟是同一件事。',12,17,-260,4]],
+['论文配图意外走红','你画的示意图被做成了表情包，下载量远超论文本身。',['做一版正式科普图','编辑终于明白了你的研究。',23,-4,0,11],['受邀做一次绘图课','最受欢迎的环节是如何把箭头画直。',7,-5,1450,2,'teach'],['关掉通知，继续写','你拿回了对注意力的所有权。',31,2,0,0]],
+['云端同步冲突','电脑里有两份终稿，修改时间完全一样，结论却不一样。',['逐行比对修改记录','找回了被误删的限定条件。',37,-12,0,7],['拉同门一起核查','两双眼睛比四个文件名靠谱。',23,0,-180,4],['先休息，明天重新核对','睡醒第一眼就看出了版本号。',11,18,0,-2]],
+['博物馆来借人','周末的展览缺一位讲解员，观众是三十个小学生。',['接下讲解任务','第一个问题就直击你的理论盲点。',13,-6,1050,4,'teach'],['帮忙设计互动环节','观众把互动装置玩出了新用法。',33,-9,0,8],['好好当一回观众','你想起了小时候为什么喜欢科学。',4,27,-100,2]],
+['共同一作排位赛','合作论文有四位共同一作，期刊投稿页面只有两个勾选框。',['召集大家写贡献声明','分工清清楚楚，终于能投稿了。',29,-6,0,9],['联系编辑确认署名规则','原来还有一个隐藏的附件栏。',23,3,0,4],['委托通讯作者协调','你抽空整理了下一个研究问题。',16,13,0,-3]],
+['学术海报尺寸错了','打印店把厘米当成了英寸。海报展开，足以覆盖整面墙。',['重排精简版','三米外终于能读清摘要了。',32,-6,-240,6],['借投影机现场演示','观众第一次看到了动态图。',21,1,0,8],['折成册子做交流','意外收获一批同行的名片。',12,10,0,3]],
+['实验室年度大扫除','柜子后面掉出十年前的笔记，最后一页写着「明天再说」。',['接着推演那道问题','十年前的明天终于到了。',41,-13,0,3],['建立可检索的档案库','一搜就能找到三届师兄。',22,-6,0,11,'code'],['清空工位，准点回家','今天桌面和脑袋都很清爽。',6,26,0,0]],
+['答辩旁听席','学长的答辩从上午开到午饭时间。你手中的饼干快被捏碎了。',['记下评委的追问','你给自己的论文提前打了补丁。',33,-8,0,6],['帮忙做会议记录','院办请你下次继续来。',9,-4,850,9],['约学长会后复盘','最重要的经验是先吃早饭。',17,12,-150,2]],
+['同门突然请假','新生训练营需要一名代课老师，讲义只有一个目录。',['独自备课上台','你第一次把自己的研究讲明白了。',17,-10,1500,7,'teach'],['和同门分头讲','两个人凑出了一门完整的课。',19,-3,650,6,'teach'],['推荐录播，专心写作','大家都用上了倍速播放。',36,-8,0,0]],
+['校园网大迁移','旧邮箱即将停用，里面躺着七百多封「再提醒一次」。',['整理通信脉络','一封被遗漏的合作邀请浮出水面。',14,-4,0,6,'mail'],['编写自动分类工具','提醒邮件终于有了自己的家。',27,-8,0,5,'code'],['只搬重要资料','再见了，研一订阅的十二份周报。',10,19,0,0]],
+['共享工位争夺战','学院说工位按出勤率分配。你的椅子上每天都坐着一只猫。',['协调共享排班','从此不用再拿书包占座。',12,-1,0,12],['申请图书馆研究间','你第一次听见了自己的键盘声。',38,-9,0,1],['和猫一起晒太阳','今天的出勤率是两百个百分点。',4,29,0,-3]],
+['毕业照临时缺人','隔壁组想借你去拍照，理由是大家的学位服差不多大。',['帮忙掌镜','你提前熟悉了毕业路线。',5,15,300,3],['接一单修图兼职','你修掉了所有人眼底的黑眼圈。',4,-6,1600,1],['婉拒，回去润色论文','等自己的那张毕业照。',38,-10,0,4]],
+['文献管理器罢工','三百条参考文献突然全部显示成了问号。',['回滚备份并校对','问号少了，页数多了。',31,-6,0,5],['做一个格式检查器','它指出了你两年前的一处拼写错误。',39,-14,0,2,'code'],['参加图书馆培训','原来软件自带修复功能。',15,12,0,3]]
+]
+// Annual decisions use a separate deck and never advance the academic calendar.
+const crises=[
+['导师突然离职','猫导师拖着纸箱出现在门口。「我换学校了，你想跟我走吗？」',['留校申请联合指导','新导师要重看开题报告。',-12,5,0,9,'switch'],['跟着导师转学','你和十七箱资料搬进新楼。',10,-8,-900,15,'move'],['申请过渡期，自己带项目','第一次独立安排整组进度。',19,-8,0,-7]],
+['校园骚乱，校区临时关闭','校方发来停课通知。资料留在办公室，外地同学还在问今晚能住哪里。',['远程协调临时住宿','所有同学都回了平安消息。',0,-6,-160,13,'help'],['用备份居家改稿','你在客厅搭了一间临时办公室。',20,-6,0,1],['申请延期，等校方通知','你安心歇了几天。',-5,22,0,0]],
+['研究对象集体失约','追踪研究进行到一半，受访者开始搬家、换号，还有人明确要求退出。',['尊重退出，重新评估样本','你把偏差和局限写进报告。',-7,-3,0,14,'sample'],['缩小问题，改用现有资料','课题小了一半，逻辑反而清楚了。',16,-7,0,3],['暂停项目，申请设计咨询','专家建议修改研究计划。',-10,14,-320,9]],
+['领域开山祖师被查实造假','学术委员会公布调查结果，奠基论文被撤稿。你的第一章引用了它十一次。',['重写理论框架','第一章又变成了空白文档。',-20,-6,0,18,'retract'],['公开做文献纠错','你把受影响的结论一一标了出来。',14,-12,0,8,'check'],['转向独立证据','新路线避开了被撤回的假设。',5,6,-400,2]],
+['研究对象突然改了作息','你研究校园猫的日常活动。食堂更换投喂时间后，所有猫都开始上夜班。',['把变化写进研究问题','猫的调休成了意外的新发现。',18,-7,0,5,'cat'],['请同行协助观察','你们终于认清两只长得一样的橘猫。',10,7,-350,4],['暂缓观察，整理旧记录','今晚人和猫各睡各的。',3,20,0,-4]],
+['经费突然冻结','财务处说年度预算需要重新审核。你的出差报销还在路上。',['改成线上研讨','省下来的时间够补一节正文。',15,4,0,2],['帮全组整理材料','经费恢复后你第一个收到通知。',0,-8,800,9],['接一次校内培训','讲课费先救了饭卡。',2,-7,1250,0,'teach']],
+['合作方突然撤回授权','对方更换负责人，原本可用的资料不再开放。论文还有一周截稿。',['移除相关内容重新分析','篇幅短了，证据更清楚了。',-9,-3,0,15],['协商新的授权范围','对方同意重新谈一次。',6,-4,0,8,'mail'],['改用公开资料','你找到了新的切入点。',16,-8,-160,0]],
+['研究对象学会了答题套路','受访者告诉你，他们早就猜到了问卷想要什么答案。',['重新审视问题措辞','你发现最有偏见的是问题本身。',-8,0,0,12,'sample'],['写一篇方法反思','意外收获了一段扎实的讨论。',20,-9,0,3],['请独立团队评估','收到了一页你从没想到过的建议。',8,8,-450,6]],
+['期刊突然停刊','投了四个月的论文退回邮箱。编辑在最后一封邮件里祝大家前程似锦。',['整理格式转投','摘要又被要求缩短五十字。',17,-5,0,4],['参加作者互助会','你们约好互相读一轮稿。',4,12,0,6,'peer'],['暂缓投稿，做一场分享','这次台下真的有人提问。',2,-3,880,5,'teach']],
+['学院宣布合并','昨天你还是一个系的博士生，今天你多了三个群和两套毕业表格。',['主动对接新学院','教务老师把你拉进了第四个群。',4,-5,0,14],['跨组筹办读书会','第一次来了四个学科的人。',10,-3,0,6,'mail'],['先关掉群通知','表格还在，心率恢复了。',6,18,0,-3]],
+['导师休学术假','导师登机前把组会主持权限交给了你，自动回复有效期一年。',['轮流主持组会','师弟师妹开始认真看别人的报告。',7,-3,0,11,'peer'],['独立推进论文','没人再要求你把图放大。',24,-10,0,-2],['申请远程指导','每月多了一个不太友好的时差。',12,3,-120,5]],
+['答辩标准传出要改','群里流传着六个版本的毕业要求，最离谱的一版要求博士会游泳。',['向教务处求证','标准没变，游泳是隔壁体育课的要求。',4,12,0,8],['继续写论文','谣言不影响你的字数统计。',23,-8,0,1],['整理一份官方问答','学院把你的文档置顶了。',6,-3,400,10]],
+['研究站遇上暴雨','山路暂时封闭，原定的观察计划只能取消。',['远程整理已有资料','积压的笔记终于归档。',19,-6,0,3],['帮同学调整行程','每个人都收到了新的安排。',0,-3,-150,12,'help'],['推迟出行，休息几天','你的睡眠曲线终于平了。',0,23,0,-3]],
+['论文被媒体误读','新闻标题写着「彻底解决」，而你的原文写着「暂未发现」。',['联系编辑发布更正','标题改了，评论区仍在争论。',6,-5,0,13,'check'],['写通俗版解读','读者终于明白了不确定性。',15,-7,0,6],['与学校一起开说明会','最难的问题来自一位中学生。',5,-4,750,5,'teach']],
+['同门集体毕业','办公室突然只剩你，打印机、水电费和新生答疑都在等人接手。',['做个自助问答工具','你收到了新生的第一个功能需求。',16,-8,0,3,'code'],['组织新生培训','人多了，办公室也热闹起来。',3,-6,850,9,'teach'],['和导师约定轮值','终于不必全天候在线了。',4,15,0,6]],
+['国际合作突然遇阻','合作学校调整访问安排，已经订好的机票需要退改。',['改为远程共写','一个文档里出现了七种颜色的光标。',17,-7,0,6,'mail'],['把行程改成国内访问','合作组的猫也叫小橘。',12,4,-460,8],['申请退票，留校休整','退款到账的声音让人安心。',0,17,280,0]]
 ]
 const follow={
+ switch:['联合指导第一天','新旧导师对论文结构的意见完全相反。两人都希望你来主持下一次讨论。'],
+ move:['新校的第一封邮件','转学后，新学院邀请你介绍原来的研究方向，并给你配了一位新搭档。'],
+ help:['平安消息之后','上次受你帮助的同学邀请你参加校内互助项目，想听听你的经验。'],
+ sample:['重做研究设计','独立评估结束了。同行提出一个新的问题，可以解释上次样本出现的异常。'],
+ retract:['推倒重来之后','你重写的框架引起另一支团队注意。他们带来了不依赖旧理论的新证据。'],
+ check:['纠错之后','一位编辑邀请你为青年研究者做一份辨别证据质量的指南。'],
+ cat:['猫的第二份工作','监控记录显示，那只橘猫每晚都在另一栋楼蹭饭。隔壁组想和你一起写篇观察笔记。'],
  ppt:['熟练工的代价','上次的汇报大获好评。现在，整个学院的幻灯片都来找你了。'],
  file:['整理文件的回报','上次你做的索引帮课题组找回了一组重要资料。导师要你来写总结。'],
  peer:['同门来还人情','你帮过的同门带来了标满批注的初稿，还有两张电影票。'],
  mail:['来自远方的回信','合作邀请收到了回复。对方想和你合写一篇短文。']
 }
-function followCard(k){return [...follow[k],['认真合作，争取成果','你们把任务写进了日历，也把名字写进了稿件。',k==='ppt'?12:46,-12,300,12],['划定边界，分享已有资料','你贡献了模板，保住了周末。',21,9,0,2],['商量一次有偿分享','多了一笔讲课费。',8,-5,1300,5]]}
+function followCard(k){
+ if(k==='switch')return [...follow[k],['列出分歧，开三方会','两位导师终于在同一份提纲上签了字。',30,-7,0,14],['先写共同认可的章节','这章写得格外顺利。',38,-9,0,3],['请学院协调分工','你只需按一份计划推进了。',14,14,0,5]]
+ if(k==='retract')return [...follow[k],['合写独立证据综述','第一章重新长出了骨架。',52,-12,0,12,'partner'],['逐条核对新材料','你为每项结论标出了证据来源。',35,-4,0,8],['申请经费请同行评阅','三位同行指出了同一个问题。',20,8,620,4]]
+ if(k==='cat')return [...follow[k],['一起写观察笔记','你的第一位跨楼合作者是一只猫。',36,-7,0,7,'partner'],['做校园猫地图','地图上线当天，橘猫换了食堂。',22,-5,0,4,'code'],['给它取名叫混杂变量','大家都笑了，只有猫没笑。',7,24,0,1]]
+ return [...follow[k],['认真合作，争取成果','你们把任务写进了日历，也把名字写进了稿件。',k==='ppt'?12:46,-12,300,12],['划定边界，分享已有资料','你贡献了模板，保住了周末。',21,9,0,2],['商量一次有偿分享','多了一笔讲课费。',8,-5,1300,5]]}
 const endings=[
  ['准时下班的博士','你交了终稿，第一次在天亮时走出实验室。'],
  ['学术闪电侠','别人还在磨开题，你已把毕业照设为头像。'],
@@ -196,6 +251,25 @@ const endings=[
  ['代码换饭','积累的编程经验换来一份工作。工牌取代了学生证。'],
  ['留组做博后','毕业那天，导师说「有个简单的工作」。你又坐回了原来的工位。']
 ]
+// Save IDs 0–7 belong to the original endings. Keep additions in order.
+// Title, epilogue, invitation, decision, unlock clue, graduation required, condition.
+const routes=[
+ ['科研界的乙方','你开的工作室第一笔订单来自导师。备注只有四个字，明早就要。','学院宣传处来电','把做汇报的手艺变成全职工作，接下校庆的整套幻灯片。','接下深夜汇报，再认真完成学院的后续委托。',false,()=>s.slides],
+ ['校园咖啡馆主','开张第一天，来店里赶论文的猫导师问你能不能赊账。','图书馆楼下招租','用积蓄接手咖啡店，给每个被拒稿的人免费续杯。','读满 2 年，存款达到 8500 元。',false,()=>s.turn>=8&&s.v[2]>=8500],
+ ['拒信收藏家','你把拒信办成了巡回展。第一位观众说，这段评语我也收到过。','出版社约稿','签约写一本拒稿回忆录，书名就叫《非常遗憾地通知您》。','累计收到 3 封拒信。',false,()=>s.reject>=3],
+ ['金牌讲师','你以为第一堂课没人来，结果最后一排坐满了自己的导师和同门。','教学中心的聘书','转做全职教学，第一门课是「如何用一句话讲清你的研究」。','选择两次助教、代课、培训或有偿分享。',false,()=>s.teach>=2],
+ ['开源掌门人','毕业后你发布了 1.0 版本。导师在凌晨两点提交了第一个需求。','开源基金会来信','答辩后负责自己的开源项目，把组里的脚本交给全世界。','积累两次编程经验，继续读到可答辩。',true,()=>s.code>=2],
+ ['科研合伙人','你和合作者终于见面了。两个人同时开口说，你比视频里高。','跨校研究邀请','毕业后与合作者共建研究小组，轮流主持周会。','完成跨组合作、合写综述或共同撰写猫咪观察笔记，再达到答辩条件。',true,()=>s.partner],
+ ['带薪看日落','你交完论文仍然有力气爬上山顶。夕阳第一次没有出现在电脑壁纸里。','山野科普站招募','带着博士学位去山里做自然教育，天黑之前就收工。','达到答辩条件时，精力至少 90。',true,()=>s.v[1]>=90],
+ ['导师的导师','你回母校给老师们上课。猫导师坐在第一排认真抄着你的批注。','研究生院特邀','毕业后办一场导师工作坊，主题是「简单的工作到底有多简单」。','导师支持达到 100，并满足答辩条件。',true,()=>s.v[3]===100],
+ ['零拒稿传说','你的邮箱里没有一封拒信。师弟师妹排队来借你的投稿鼠标。','期刊专访邀请','答辩后公开全部投稿经历，坦白第一篇摘要改了二十八次。','答辩时没有收到过拒信。',true,()=>s.reject===0],
+ ['最后一分钟博士','系统显示提交成功的那一秒，教务老师把准备好的催办邮件删了。','教务处最后的窗口','在第八学年最后一刻递交材料，赶上这届的毕业典礼。','第 8 年最后一个季度结束时，仍满足答辩条件。',true,()=>s.turn===32]
+]
+endings.push(...routes.map(r=>r.slice(0,2)))
+const hints=['第 15 至 20 季度，带着 3 或 4 篇论文提交终稿。','在第 14 季度前或当季提交终稿，录用不超过 4 篇。','录用至少 5 篇后提交终稿。','超过 5 年，录用 3 或 4 篇时提交终稿。','第 8 年末仍未达到答辩条件。','精力耗尽。','达到答辩条件前，积累两次编程经验并接受校招。','达到答辩条件后选择继续留组。',...routes.map(r=>r[4])]
+function invitations(){
+ return routes.map((r,i)=>i).filter(i=>(!routes[i][5]||s.stage==='defense')&&routes[i][6]())
+}
 const key='ygr.phd.v1'
 function load(k,d){try{return JSON.parse(localStorage.getItem(key+k))??d}catch{return d}}
 function save(k,d){try{localStorage.setItem(key+k,JSON.stringify(d))}catch{}}
@@ -214,6 +288,17 @@ function start(seed){
  render()
 }
 function drawCard(){
+ s.crisis=s.turn%4===2
+ if(s.crisis){
+  if(!s.emergencies?.length)s.emergencies=crises.map((_,i)=>i)
+  const i=Math.floor(random()*s.emergencies.length)
+  s.card=crises[s.emergencies.splice(i,1)[0]]
+  return
+ }
+ drawRegular()
+}
+function drawRegular(){
+ s.crisis=false
  if(s.pending.length&&s.pending[0][0]<=s.turn){s.card=followCard(s.pending.shift()[1]);return}
  if(!s.deck.length){
  s.deck=cards.map((_,i)=>i)
@@ -227,13 +312,21 @@ const labels=['论文进度','精力','存款','导师支持'],colors=['#91d9ff'
 function fmt(v,i){return (v>0?'+':'')+v+(i===2?' 元':'')}
 function choose(a){
  const old=s.v.slice(),m=mentors[s.m]
- s.turn++
+ const emergency=!!s.crisis
+ if(!emergency)s.turn++
  s.echo=a[1]
+ if(a[6]==='partner')s.partner=true
+ if(a[6]==='teach'||['申请下周讲，去接助教课','做一次有偿培训','留校代课','商量一次有偿分享'].includes(a[0]))s.teach=(s.teach||0)+1
+ if(a[0]==='认真合作，争取成果'){
+  if(s.card[0]===follow.ppt[0])s.slides=true
+  if([follow.mail[0],follow.peer[0]].includes(s.card[0]))s.partner=true
+ }
  if(a[6] in follow)s.pending.push([s.turn+1,a[6]])
  if(a[6]==='ppt')s.ppt++
  if(a[6]==='code')s.code++
  s.v=s.v.map((x,i)=>x+a[i+2])
- s.v[0]+=m[2];s.v[1]-=s.m===3?4:0;s.v[2]-=240
+ if(!emergency){s.v[0]+=m[2];s.v[1]-=s.m===3?4:0;s.v[2]-=240}
+ s.v[0]=Math.max(0,s.v[0])
  if(s.v[2]<0){s.v[2]=0;s.v[1]-=13;s.echo+=' 存款见底，兼职救急，精力 −13。'}
  if(s.v[0]>=100){
  const chance=Math.min(97,46+Math.floor(s.v[3]*.42)+m[3]+s.reject*5)
@@ -247,7 +340,7 @@ function choose(a){
  if(s.turn>=32&&!qualified())return finish(4)
  if(qualified())s.stage='defense'
  else if(s.code>=2&&!s.offer){s.offer=true;s.stage='offer'}
- else{s.stage='play';drawCard()}
+ else{s.stage='play';if(emergency)drawRegular();else drawCard()}
  render()
 }
 function graduate(){finish(s.papers>=5?2:s.turn<=14?1:s.turn>20?3:0)}
@@ -263,7 +356,7 @@ function scene(tag,title,body){
 }
 function render(){
  save('',s)
- $('book').textContent='结局 '+Object.keys(collection).length+'/8'
+ $('book').textContent='结局 '+Object.keys(collection).length+'/'+endings.length
  $('play').hidden=s.end!==null;$('result').classList.toggle('show',s.end!==null)
  if(s.end!==null){report();return}
  paint(0)
@@ -278,12 +371,15 @@ function render(){
  })
  $('goal').textContent=(s.turn>=12?'✓':'○')+' 满 3 年　'+(s.papers>=3?'✓':'○')+' 录用 3 篇　'+(s.v[3]>=65?'✓':'○')+' 支持 ≥65'
  $('paper').textContent='录用 '+s.papers+' 篇 · 拒稿 '+s.reject+' 次'
+ const offers=invitations()
+ $('inbox').hidden=!offers.length
+ $('inbox').textContent='✉ 生涯邀请 · '+offers.length+' 封可选'
  $('options').replaceChildren()
  $('echo').textContent=s.echo
  if(s.diff){let strong=document.createElement('strong');strong.textContent=s.diff;$('echo').append(strong)}
- const resume=()=>{s.stage='play';drawCard();render()}
+ const resume=()=>{s.stage='play';if(s.crisis)drawRegular();else drawCard();render()}
  if(s.stage==='intro'){
- scene(challenge===s.seed?'同局挑战 · 录取通知书':'录取通知书 · 博士新生','你抽到了「'+mentors[s.m][0]+'」',mentors[s.m][1]+' 每季选一次行动，扣 240 元生活费。论文进度满 100 自动投稿。精力归零就得休学，最晚第八年末答辩。')
+ scene(challenge===s.seed?'同局挑战 · 录取通知书':'录取通知书 · 博士新生','你抽到了「'+mentors[s.m][0]+'」',mentors[s.m][1]+' 每季扣 240 元生活费，每年春季可能遇到不占季度的突发选择。论文进度满 100 自动投稿。精力归零就得休学，最晚第八年末答辩。')
  button('接受录取，进组！','每季 3 个月',()=>{s.stage='play';render()})
  button('再抽一位导师','新开一局',()=>start())
  }else if(s.stage==='defense'){
@@ -296,7 +392,7 @@ function render(){
  button('接下工作，离开实验室','结束学业',()=>finish(6))
  button('继续读博，先拿学位','回到课题组',resume)
  }else{
- scene(s.turn>=20?'延期第 '+(s.turn-19)+' 季':'校园事件 · '+String(s.turn+1).padStart(2,'0'),s.card[0],s.card[1])
+ scene(s.crisis?'⚡ 年度突发 · 不占季度':s.turn>=20?'延期第 '+(s.turn-19)+' 季':'校园事件 · '+String(s.turn+1).padStart(2,'0'),s.card[0],s.card[1])
  s.card.slice(2).forEach(a=>{
  const i=[0,1,2,3].sort((i,j)=>Math.abs(a[j+2])/[30,15,1000,9][j]-Math.abs(a[i+2])/[30,15,1000,9][i])[0]
  button(a[0],labels[i]+fmt(a[i+2],i),()=>choose(a))
@@ -313,7 +409,7 @@ function report(){
  const [name,desc]=endings[s.end]
  $('status').textContent='';$('link').hidden=true
  $('endTitle').textContent=name;$('summary').textContent=desc
- $('status').textContent=s.echo
+ $('status').textContent=s.end>=8?(routes[s.end-8][5]?'已答辩毕业':'离开博士项目')+' · '+routes[s.end-8][2]:s.echo
  const p=document.createElement('canvas');p.width=900;p.height=1130
  const c=p.getContext('2d')
  c.fillStyle='#fff7de';c.fillRect(0,0,900,1130)
@@ -333,11 +429,35 @@ function report(){
 function modal(title,html,fn){
  $('heading').textContent=title;$('content').innerHTML=html
  $('confirm').hidden=!fn;$('confirm').onclick=()=>{$('modal').close();fn()}
- $('modal').showModal()
+ $('confirm').textContent='确定'
+ if(!$('modal').open)$('modal').showModal()
 }
-$('help').onclick=()=>modal('毕业要求','<p>满 3 年、录用至少 3 篇论文、导师支持度达到 65 即可答辩。第 8 年末仍未达标就会触发特殊结局。</p><p>每次行动过一个季度，右侧只提示一项主要影响。每季另扣 240 元生活费，钱不够会额外消耗 13 精力。精力归零将休学。</p><p>进度满 100 自动投稿。支持度越高，录用机会越大。拒稿扣 46 进度和 7 精力，下次录用机会增加。</p><p>本局导师 · '+mentors[s.m][0]+'。'+mentors[s.m][1]+'</p><p>当前进度和结局图鉴保存在本浏览器。键盘可按 A、B、C 选择。</p>')
+$('help').onclick=()=>modal('毕业要求','<p>满 3 年、录用至少 3 篇论文、导师支持度达到 65 即可答辩。第 8 年末仍未达标就会触发特殊结局。</p><p>每年春季可能遇到一次突发事件，不推进时间、不重复扣生活费。学校、人物和事件均为虚构。</p><p>常规行动推进一季，右侧只提示一项主要影响。每季另扣 240 元生活费，钱不够会额外消耗 13 精力。精力归零将休学。</p><p>进度满 100 自动投稿。支持度越高，录用机会越大。拒稿扣 46 进度和 7 精力，下次录用机会增加。</p><p>本局导师 · '+mentors[s.m][0]+'。'+mentors[s.m][1]+'</p><p>满足特殊条件后，状态栏会出现生涯邀请。查看不会消耗季度，条件变化时邀请可能失效。点击图鉴可看线索。</p><p>当前进度和结局图鉴保存在本浏览器。键盘可按 A、B、C 选择。</p>')
 $('cancel').onclick=()=>$('modal').close()
-$('book').onclick=()=>modal('我的结局图鉴','<div id="archive"><div>'+endings.map(([n],i)=>collection[i]?'<span class="won">'+n+' × '+collection[i]+'</span>':'<span>未解锁 · 0'+(i+1)+'</span>').join('')+'</div></div><p>试试写工具、留组、速通或冲击五篇论文。图鉴只保存在这台设备上。</p>')
+$('book').onclick=()=>{
+ modal('我的结局图鉴 · '+Object.keys(collection).length+'/'+endings.length,'<p id="clue" aria-live="polite">点选任意格子查看解锁线索。金色表示已收集。</p><div id="archive"><div></div></div>')
+ endings.forEach(([name],i)=>{
+  const b=document.createElement('button')
+  b.textContent=String(i+1).padStart(2,'0')+' · '+(collection[i]?name+' × '+collection[i]:'未解锁')
+  if(collection[i])b.className='won'
+  b.onclick=()=>{$('clue').textContent='第 '+(i+1)+' 个结局 · '+hints[i]+(i>=8?' 在生涯邀请中选择对应去向。':'')}
+  $('archive').firstElementChild.append(b)
+ })
+}
+$('inbox').onclick=()=>{
+ modal('生涯邀请','<p>查看邀请不消耗季度。继续游戏后，部分邀请可能失效。</p><div id="letters"></div>')
+ for(const i of invitations()){
+  const [,,title,text,,grad]=routes[i]
+  const b=document.createElement('button')
+  b.className='secondary'
+  b.innerHTML=title+'<small>'+(grad?'完成答辩并毕业':'离开博士项目')+(collection[8+i]?' · 已收集':' · 新结局')+'</small>'
+  b.onclick=()=>{
+   modal(title,'<p>'+text+'</p><p>'+(grad?'你将完成答辩并毕业。':'这条路线将中止学业，不获得博士学位。')+'确认后结束本局并生成报告。</p>',()=>finish(8+i))
+   $('confirm').textContent='接受并结算'
+  }
+  $('letters').append(b)
+ }
+}
 $('reset').onclick=()=>modal('重新入学？','<p>当前进度会被替换，已收集的结局会保留。</p>',()=>start())
 $('retry').onclick=()=>start(s.seed)
 $('new').onclick=()=>start()
