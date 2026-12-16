@@ -110,7 +110,8 @@ main{width:96%}header{height:45px;padding:0 4px;font-size:13px}header div{gap:12
  #play.reviewing .revision{padding-block:5px}
  #play.reviewing .revision em{font-size:11px}
 }
-</style></head>
+</style><script defer src="./analytics.js"></script>
+</head>
 <body><main>
 <header><a href="./">← 有高人</a><div><button id="help">毕业要求</button><button id="book">结局 0/18</button><button id="reset">重开</button></div></header>
 <section id="play">
@@ -541,7 +542,7 @@ function progress(n){
 function choose(a){
  const old=s.v.slice(),m=mentors[s.m]
  const emergency=!!s.crisis
- if(!emergency)s.turn++
+ if(!emergency){s.turn++;window.ygrStats?.step(s.turn)}
  s.echo=a[1]
  if(a[6]==='rev'){
   const r=s.review
@@ -642,7 +643,7 @@ function render(){
  const resume=()=>{s.stage='play';drawCard();render()}
  if(s.stage==='intro'){
  scene(challenge===s.seed?'同局挑战 · 录取通知书':'录取通知书 · 博士新生','你抽到了「'+mentors[s.m][0]+'」',mentors[s.m][1]+' 草稿满 100 自动投稿。外审要等 2–3 季，返修还要再等。每季先预留 240 元，精力耗尽会休学，最晚第八年末答辩。')
- button('接受录取，进组！','每季 3 个月',()=>{s.stage='play';render()})
+ button('接受录取，进组！','每季 3 个月',()=>{window.ygrStats?.start();s.stage='play';render()})
  button('请招生办再摇一次号','重抽导师',()=>start())
  }else if(s.stage==='defense'){
  scene('答辩资格已解锁','导师签字了！','你已经读了 '+duration()+'，录用 '+s.papers+' 篇。'+(s.turn===32?'今天是最后期限，选定毕业去向吧。':s.papers>=5?'已经拿下五篇！现在答辩，还是继续冲刺？':'现在就交毕业材料，还是继续挑战五篇论文？'))
@@ -664,6 +665,7 @@ function render(){
  }
 }
 function finish(id){
+ window.ygrStats?.finish(s.turn,id)
  s.end=id
  collection[id]=(collection[id]||0)+1
  save('.book',collection)
@@ -731,7 +733,7 @@ $('sign').onclick=()=>{
  })
  $('nickname').value=s.nick||'';$('nickname').focus()
 }
-$('save').onclick=()=>{let a=document.createElement('a');a.download='博士生涯-'+endings[s.end][0]+'.png';a.href=$('report').src;a.click();$('status').textContent='若未开始下载，可长按报告图片保存。'}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='博士生涯-'+endings[s.end][0]+'.png';a.href=$('report').src;a.click();window.ygrStats?.report();$('status').textContent='若未开始下载，可长按报告图片保存。'}
 $('share').onclick=async()=>{
  if(location.hostname==='127.0.0.1'||location.protocol==='file:'){
  $('status').textContent='本机试玩链接仅限这台电脑使用。';$('link').hidden=false;$('link').value=location.href.split('#')[0]+'#seed='+s.seed;$('link').select();return
@@ -739,11 +741,12 @@ $('share').onclick=async()=>{
  const url=location.origin+location.pathname+'#seed='+s.seed
  const text='我在《导师，我想毕业！》读了 '+duration()+'，解锁「'+endings[s.end][0]+'」。同一个导师，你能更快毕业吗？'
  try{
- if(navigator.share){await navigator.share({text,url});return}
- await navigator.clipboard.writeText(text+' '+url);$('status').textContent='同局挑战链接已复制。'
+ if(navigator.share){await navigator.share({text,url});window.ygrStats?.share('native');return}
+ await navigator.clipboard.writeText(text+' '+url);window.ygrStats?.share('copy');$('status').textContent='同局挑战链接已复制。'
  }catch(e){if(e.name!=='AbortError'){$('link').hidden=false;$('link').value=text+' '+url;$('link').select()}}
 }
 document.addEventListener('keydown',e=>{
+ if(e.target.id==='ygr-consent')return
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('modal').open||s.end!==null)return
  let i=['KeyA','KeyB','KeyC','KeyD'].indexOf(e.code)
  if(i>=0)$('options').children[i]?.click()
@@ -755,6 +758,9 @@ function boot(){
  }else start(challenge)
 }
 boot()
+window.addEventListener('ygr:ready',()=>{
+ if(s.end===null&&s.stage!=='intro')window.ygrStats?.resume(s.turn)
+},{once:true})
 if(challenge)history.replaceState(null,"",location.pathname+location.search)
 let frame=0
 setInterval(()=>{if(!document.hidden&&s.end===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches)paint(++frame)},200)

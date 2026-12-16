@@ -143,7 +143,8 @@ header a{font-weight:700;color:inherit;text-decoration:none;font-size:15px}
 header a:hover{text-decoration:underline}
 header .brand{font-size:26px}
 @media(max-width:520px){header .brand{font-size:20px}header a{font-size:13px}header{padding:12px 4%}}
-</style></head><body>
+</style><script defer src="./analytics.js"></script>
+</head><body>
 <header><a href="./">← 首页</a><div class="brand">
 <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
 <defs>
@@ -366,6 +367,7 @@ $('entry').onsubmit=async e=>{
  $('notice').textContent='正在核对成绩…'
  try{
   const {rank,kept}=await requestScore({name,points,seed,moves})
+  window.ygrStats?.board()
   if(round!==moves)return
   try{localStorage.setItem('ygr.nickname',name)}catch{}
   $('notice').textContent=rank?(kept?'同名已有相同或更高成绩，保留原纪录':'上榜成功')+' · 全站第 '+rank+' 名':'本局未进前 50 名，再来挑战吧！'
@@ -392,7 +394,7 @@ function pick(i,j){
  }
  values[i]=j;render(i);brief();tone(520+80*i)
  if(values.every((v,k)=>v===target[k])){
- count++;combo=perfect?combo+1:0;peak=Math.max(peak,combo)
+ count++;window.ygrStats?.step(count);combo=perfect?combo+1:0;peak=Math.max(peak,combo)
  const earned=(changed.length*100+Math.min(10,Math.max(0,combo-1))*20)*(fast?2:1)
  points+=earned;flash((fast?'双倍过稿！':'过稿！')+' +'+earned);tone(840,.15)
  hud();order()
@@ -408,6 +410,7 @@ function tick(){
  frame=requestAnimationFrame(tick)
 }
 function begin(){
+ window.ygrStats?.start()
  moves=[];lost=0;$('rankOpen').hidden=true
  if($('dialog').open)$('dialog').close()
  clearTimeout(feedbackTimer);$('feedback').textContent=''
@@ -437,6 +440,7 @@ function hold(){
  modal('暂停接单','猫老板去喝咖啡了','还剩 '+Math.ceil(remaining/1000)+' 秒','继续改稿',false)
 }
 function finish(){
+ window.ygrStats?.finish(points)
  phase='done';cancelAnimationFrame(frame);$('pause').hidden=true;$('time').textContent=0;$('fill').style.transform='scaleX(0)'
  const isBest=points>high
  if(isBest){high=points;best();try{localStorage.setItem(key,String(high))}catch{}}
@@ -457,8 +461,8 @@ $('share').onclick=async()=>{
  const url='https://yougaoren.com/design.html#game='+seed+'&score='+points
  const text='我在《甲方又改了！》里帮猫老板交了 '+count+' 稿，拿下 '+points+' 分。45 秒，同一套题，你能赢我吗？'
  try{
- if(navigator.share){await navigator.share({title:'甲方又改了！',text,url});return}
- await navigator.clipboard.writeText(text+' '+url);$('message').textContent='挑战链接已复制'
+ if(navigator.share){await navigator.share({title:'甲方又改了！',text,url});window.ygrStats?.share('native');return}
+ await navigator.clipboard.writeText(text+' '+url);window.ygrStats?.share('copy');$('message').textContent='挑战链接已复制'
  }catch(e){
  if(e.name==='AbortError')return
  $('shareText').hidden=false;$('shareText').value=text+' '+url;$('shareText').select()

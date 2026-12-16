@@ -85,6 +85,7 @@ h3{font-size:24px;margin:10px 0}
 #rankOpen:disabled{visibility:hidden}
 @media(max-width:390px){.hud{gap:6px}.counter{font-size:12px}h2 svg{display:none}}
 </style>
+<script defer src="./analytics.js"></script>
 </head>
 <body>
 <main>
@@ -374,6 +375,7 @@ $('entry').onsubmit=async e=>{
  $('notice').textContent='正在核对成绩…'
  try{
   const {rank,kept}=await requestScore({name,points,seed,moves})
+  window.ygrStats?.board()
   if(round!==moves)return
   try{localStorage.setItem('ygr.nickname',name)}catch{}
   $('notice').textContent=rank?(kept?'同名已有相同或更高成绩，保留原纪录':'上榜成功')+' · 全站第 '+rank+' 名':'本局未进前 50 名，再来挑战吧！'
@@ -390,6 +392,8 @@ $('dismiss').onclick=()=>$('dialog').close()
 $('again').onclick=()=>{$('dialog').close();action()}
 function finish(){
  points=meters()
+ window.ygrStats?.step(points)
+ window.ygrStats?.finish(points)
  record=Math.max(record,points)
  try{localStorage.setItem(key,String(record))}catch{}
  updateHUD();setMode('over')
@@ -403,6 +407,7 @@ function finish(){
 function action(){
  if(mode==='paused'){setMode('running');return}
  if(mode!=='running'){
+ window.ygrStats?.start()
  distance=lift=acc=0
  seed=crypto.getRandomValues(new Uint32Array(1))[0]||1
  moves=[];sim=ridgeRun(seed)
@@ -422,7 +427,7 @@ function loop(now){
  distance=sim.distance;lift=sim.lift
  obstacles=sim.rocks.map(o=>({...o,x:o.x+floorX}))
  if(hit)return finish()
- if(meters()!==before)score.textContent=display(meters())
+ if(meters()!==before){score.textContent=display(meters());window.ygrStats?.step(meters())}
  draw();frame=requestAnimationFrame(loop)
 }
 function suspend(){if(mode==='running')setMode('paused')}
@@ -433,6 +438,7 @@ game.addEventListener('pointerdown',e=>{
  action()
 })
 document.addEventListener('keydown',e=>{
+ if(e.target.id==='ygr-consent')return
  if($('dialog').open||$('ranks').open||e.target.closest('a,#rankOpen'))return
  if(e.ctrlKey||e.altKey||e.metaKey)return
  if(['Space','ArrowUp','KeyP','Escape'].includes(e.code)){
