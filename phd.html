@@ -46,8 +46,14 @@ p{margin:6px 0}
 .pick{display:flex;align-items:center;text-align:left;gap:12px;width:100%}
 .pick b{display:grid;place-items:center;flex:none;background:#e8e9fc;width:28px;height:28px;border-radius:6px;font:bold 16px monospace}
 .pick span{flex:1;min-width:0}
-.pick:nth-child(4){background:#fff0c6}
-.pick:nth-child(4) b{background:#ffcc69}
+#review{color:var(--gold);font-size:13px;margin:6px 0 9px}
+#origin{font-size:12px;color:#854626;line-height:1.4;margin:6px 0}
+#origin:empty,#review:empty{display:none}
+#echo{line-height:1.45}
+#echo strong{margin-top:2px}
+.revision em{display:block;font-size:11px;font-weight:500;color:#943d28;font-style:normal}
+.revision{padding-block:7px}
+@media(max-width:520px){.revision small{white-space:normal;max-width:72px;text-align:right}}
 .bad .pick small{color:#923824;white-space:normal;text-align:right;max-width:45%}
 @media(max-width:520px){.bad .pick{display:grid;grid-template-columns:25px 1fr;row-gap:1px}.bad .pick b{grid-row:span 2}.bad .pick small{text-align:left;max-width:none;grid-column:2}}
 .pick small{font-size:12px;color:#575972;white-space:nowrap}
@@ -92,6 +98,18 @@ main{width:96%}header{height:45px;padding:0 4px;font-size:13px}header div{gap:12
 #result.show{display:flex;flex-direction:column;padding:12px;gap:8px}#report{width:min(100%,335px)}#result h2,#summary{display:none}
 #result .tools{justify-content:center;margin-top:4px}.primary,.secondary{padding:9px 11px;font-size:14px}
 }
+@media(max-width:520px){
+ #play.reviewing .hero{height:48px}
+ #play.reviewing canvas{position:absolute;right:0;top:50%;transform:translateY(-50%);width:74%}
+ #play.reviewing h1{font-size:16px;top:50%;transform:translateY(-50%);left:12px}
+ #play.reviewing h1 span{display:inline}
+ #play.reviewing h1 small{display:none}
+ #play.reviewing article{padding-top:9px}
+ #play.reviewing #echo{margin-top:7px}
+ #play.reviewing #options{gap:7px;margin-top:8px}
+ #play.reviewing .revision{padding-block:5px}
+ #play.reviewing .revision em{font-size:11px}
+}
 </style></head>
 <body><main>
 <header><a href="./">← 有高人</a><div><button id="help">毕业要求</button><button id="book">结局 0/18</button><button id="reset">重开</button></div></header>
@@ -99,9 +117,9 @@ main{width:96%}header{height:45px;padding:0 4px;font-size:13px}header div{gap:12
 <div class="hero"><canvas id="lab" width="352" height="86" aria-label="窗外四季更替，博士生正和猫导师在实验室赶论文"></canvas><h1><small>有高人大学 · 博士生涯</small>导师，<span>我想毕业！</span></h1></div>
 <div class="grid">
 <aside><div class="line"><span id="date"></span><span id="mentor"></span></div><div id="trait"></div>
-<div class="stats" id="stats"></div><div id="goal"></div><button id="inbox" hidden></button></aside>
+<div class="stats" id="stats"></div><div id="review"></div><div id="goal"></div><button id="inbox" hidden></button></aside>
 <article><div class="meta"><span id="tag"></span><span id="paper"></span></div>
-<h2 id="title"></h2><div id="body"></div><div id="options"></div><div id="echo" aria-live="polite"></div></article>
+<div id="echo" aria-live="polite"></div><div id="origin"></div><h2 id="title"></h2><div id="body"></div><div id="options"></div></article>
 </div></section>
 <section id="result"><img id="report" alt="本局博士生涯鉴定报告"><div><h2 id="endTitle"></h2><p id="summary"></p>
 <div class="tools"><button class="secondary" id="sign">报告署名</button><button class="primary" id="save">保存报告图</button><button class="secondary" id="share">挑战好友</button><button class="secondary" id="retry">同局重试</button><button class="primary" id="new">重新抽导师</button></div><p id="status" role="status"></p><input hidden readonly aria-label="挑战链接" id="link"></div></section>
@@ -164,10 +182,10 @@ function paint(t){
 }
 const mentors=[
  ['画饼猫','每次投稿多获 8 点支持。',0,0,8],
- ['失踪猫','录用率减 10 个百分点，但自学每季加 5 进度。',5,-10,0],
+ ['失踪猫','审稿评分减 10 分，但自学每季加 5 进度。',5,-10,0],
  ['经费猫','入学多领 3000 元科研补贴。',0,0,0],
  ['卷王猫','每季多 8 进度，额外消耗 4 精力。',8,0,0],
- ['神仙猫','每季多 5 进度，录用率加 10 个百分点。',5,10,0]
+ ['神仙猫','每季多 5 进度，审稿评分加 10 分。',5,10,0]
 ]
 // Each decision changes research, energy, cash and support.
 const cards=[
@@ -358,6 +376,97 @@ const hints=['第 15 至 20 季度，带着 3 或 4 篇论文提交终稿。','�
 function invitations(){
  return routes.map((r,i)=>i).filter(i=>(!routes[i][5]||s.stage==='defense')&&routes[i][6]())
 }
+// A card's follow-up can pay off or unravel. Pick the branch only once.
+const reversals={
+ ppt:['汇报前夜，名单里没有你','通知写着「感谢全体师生」。你做了八十六页，自己的贡献只剩一个「等」字。',['带着修订记录谈署名','你被加回了贡献名单，晚上却又多了一轮修改。',8,-9,0,10,'slides'],['交接源文件，退出后续工作','凌晨两点，群里第一次没人在找你。',18,9,0,-9],['申请按工时结算','账是结了，导师说以后要培养新人。',0,-6,1250,-8],['把工时画成饼图，请导师美化','导师看了眼占比最大的扇区，默默给你调了两天休。',-5,17,0,-4]],
+ file:['旧档案里有两个真相','你找回的两份记录标着同一个编号，结论却相反。导师明早要拿它们做报告。',['暂停引用，核对原始记录','报告少了最漂亮的一页，保住了可信度。',-16,-7,0,14],['换成能独立核实的材料','你抢回一点进度，没抢回睡眠。',15,-14,0,3],['请毕业的师兄一起复核','师兄订了晚班车。你包了饭和车费。',9,-3,-480,7],['把两份文件请上模拟法庭','一审休庭，关键证人是忘了调时区的旧电脑。',-7,-4,0,10]],
+ peer:['互审变成了抢时间','同门也收到最后期限，两个人只剩一个周末。谁先改谁的稿？',['先救同门，再一起改自己的','周日深夜，他把你的全文逐页批完了。',30,-16,0,7,'partner'],['各管各的截止日期','你按时交了稿，互审群从此安静了。',29,-7,0,-8],['各挑最薄弱的一节','你们保住了结论，图表只能下周再改。',15,-1,0,4],['把周末排成双打赛程','输掉猜拳的负责买饭。你输掉了连续三局。',24,-4,-240,3,'partner']],
+ mail:['合作者突然改了条件','对方愿意继续合作，前提是把你的短文扩成一篇跨校长文。离截稿只剩十天。',['重新谈分工与署名','双方签下了新计划。原来的截稿日成了第一次组会。',-10,-3,0,12,'partner'],['坚持独立完成原稿','你保住了题目，却要自己补齐所有图表。',26,-14,0,-4],['拆成两个小问题分别做','各自开工，半年后再交换结果。',13,4,0,-3],['给十天画一张三个月的甘特图','对方看完问「我们先写短的行吗」。你等的就是这句。',18,-8,0,4,'partner']],
+ switch:['两位导师都以为对方会签字','系统里两栏都是空白，奖学金申请今晚截止。',['找学院确认主导师','签字拿到了，课题要重新报备。',-14,-4,650,4],['带着记录逐个约谈','你终于知道两位老师究竟在争哪一行。',0,-13,0,16],['放弃这轮补贴，先保论文','你关掉申请页，余额也少了一截。',22,2,-650,-5],['约一场只有签字环节的组会','两人准时上线，花了四十分钟决定谁先签。',-6,-5,360,5]],
+ move:['新校不认旧学分','行李刚送到，新教务系统通知你重修三门课，其中一门你当过助教。',['准备课程互认证明','学分回来了，研究计划晚了一步。',-15,-6,0,10],['申请免听，直接参加考核','你把旧笔记翻到了天亮。',8,-15,0,4],['请导师协调补修安排','新课排到了周六。',0,-5,-250,8],['把自己出的考题附在申请表后','教务老师同意免修，顺便问你还招不招助教。',-6,-4,500,1,'teach']],
+ help:['群主权限转给了你','互助群里多出六十条未读。你的个人邮箱也成了临时服务台。',['招募同学轮值','你终于能关掉凌晨的消息提醒。',-8,-3,0,12],['先值完这周的班','大家的安排都妥当了，除了你的。',0,-15,0,16],['移交给学院值班室','你写清了交接清单，拿回了一个周末。',10,8,0,-5],['给常见问题办个自动答疑班','机器人上岗第一天，最常见的问题是「群主睡了吗」。',11,-8,0,4,'code']],
+ sample:['样本重新评估没过','同行认为现有资料不足以支撑原结论。你必须亲手删掉最得意的那张图。',['缩小结论并重写讨论','题目变小了，终于经得起追问。',-18,-4,0,15],['申请延长项目','你争取到了时间，却得自己补一笔开销。',9,-4,-620,6],['改写成研究局限报告','你把失败的原因写成了最扎实的一节。',18,-12,0,3],['给被删的图写一段退场词','导师读完说「这就是你缺的局限性段落」。',-6,6,0,5]],
+ retract:['新证据也站不住脚','新团队来信道歉。他们的依据绕了一圈，还是那篇已经撤稿的论文。',['追溯引文，写独立综述','你保住了底线，第一章又少了四页。',-21,-8,0,18,'partner'],['转向独立的小问题','原题目正式退休。',8,-9,-260,6],['暂停写作，向委员会求助','这一次，学院同意调整中期目标。',-14,10,0,3],['给引用关系画一张族谱','整本书最后只剩一个祖宗。你把这张图放进纠错说明。',-10,-5,0,10,'check']],
+ check:['更正函引来质疑','评论区问你有没有资格纠错。编辑邀请你公开说明证据。',['逐项附上出处','说明比原稿还长，但质疑终于少了。',6,-13,0,14],['请编辑安排匿名复核','等待期间，你暂时搁置争议部分。',-9,5,0,6],['找同门一起准备说明','两个周末和一笔外卖费换来了一份清单。',12,-6,-290,6,'partner'],['把证据做成开卷考试','评论区开始互相批卷。编辑终于可以下班了。',7,-5,0,6,'teach']],
+ cat:['橘猫退出研究','隔壁组发来照片，橘猫被领养了。它现在有了自己的沙发，你没了后续观察。',['用现有记录完成短文','两组共同署名，结论只适用于观察期间。',13,-6,0,4,'partner'],['调整研究问题','重新开题的表格，猫一张也没帮你填。',-16,0,0,12],['暂停项目，整理其他资料','你把最后一张照片设成了桌面。',9,8,0,-6],['给橘猫办一场线上毕业典礼','它先你一步离校，毕业去向是全职晒太阳。',-8,20,-90,0]]
+}
+const ripples={
+ audit:['学院要求书面复盘','上次的风波还没过去。学院要在周五前拿到修订后的研究计划，导师把邮件转给了你。',['逐项核对，重新排期','教务处同意调整考核安排。',-9,-8,0,13],['申请独立评阅','评阅人指出关键缺口，建议提前准备备选方案。',11,-4,-510,5],['暂停支线，集中写一篇','你交上精简版计划，导师划掉了两项预期成果。',28,-9,0,-9],['把计划写成天气预报','导师看着「局部地区有延期」沉默半晌，终于批了缓冲期。',-4,9,0,2]],
+ comeback:['风波之后，有人来敲门','外校团队读到你在变故中的处理记录，邀请你把经验写成一份面向同行的案例。',['整理完整的经验报告','合作组认领了一半写作任务。',32,-8,0,8,'partner'],['先做一次公开课','你收到讲课费，还有六个新问题。',11,-4,1050,5,'teach'],['把材料留给下一届','你把教训做成了十行清单，终于可以往前走了。',10,14,0,3],['把教训做成科研避坑桌游','试玩到第三轮，导师说「这张牌我去年抽到过」。',19,8,-160,4]],
+
+ rush:['赶工的账单','复核时发现一个关键版本对不上。导师已经把初稿发给了合作者。',['马上发更正并重做','你干脆把那一节重写了。',-15,-8,0,13],['请同门帮忙交叉核对','两人找回了正确的记录。',8,-6,-360,5],['撤回这部分结论','心里踏实了，但导师不满意篇幅。',-9,12,0,-6],['把历次修改排成案发时间线','嫌疑人是周五晚上的你，目击者是周六清晨的你。',-3,-6,0,8]],
+ invite:['初稿意外出圈','一位外校老师读到了你的初稿，希望你下周来做报告。',['带着问题去交流','你回来时多了两页修改建议。',25,-9,-260,10],['谈一轮跨校合作','对方给你留了一个新项目的位置。',10,-3,0,8,'mail'],['录一段短讲','讲稿变成了论文引言。',18,2,0,3],['把最难的部分交给听众投票','全票通过「从第一页重新解释」。',15,-4,600,3,'teach']],
+ work:['兼职变成了长期驻场','对方很满意，又发来一份「顺手做一下」的清单。本周恰好要交研究进展。',['按合同划定边界','你拿回了写作时间，也告别了续约。',20,-4,0,-4],['接下整包工作','到账提醒救了余额，周末却没了。',-12,-14,1800,-6],['和同学分摊','工作减半，收入也减半。',4,-5,760,1],['给「顺手」单独定个夜间价','甲方看了报价，决定明天自己顺手。',8,9,0,-5]],
+ rest:['缺席的那一场会','你休息的那天，组里改了方向。新纪要把你排在了另一条研究线上。',['带旧成果找导师谈','方向保住了，本周要补一份说明。',11,-11,0,10],['接受新方向','旧稿瘦了一圈，换来组里全力支持。',-16,1,0,16],['争取两边都保留','你的日历第一次需要横屏。',20,-15,0,6],['给研究方向办一次失物招领','同门发来会议录音，你听到导师说「这事还没定」。',7,-3,0,3]],
+ favor:['有人替你留了座位','同门记得你之前的帮忙，问你想不想加入一个快收尾的项目。',['承担最后一节分析','合作组认可了你的实质贡献。',27,-9,0,6,'partner'],['做一次有偿分享','你的讲义被传给了下一届。',9,-4,950,4,'teach'],['交换一次互审','你终于看懂了卡了两周的评语。',20,4,0,1],['申请担任专职唱反调的人','你挑出了三个漏洞，对方说这活值两顿饭。',15,8,0,4]],
+ relief:['意外空出的一周','原定的任务提前结束。邮箱里第一次没有红点，导师也出差了。',['趁安静补齐论文','你把最难写的那一段拿下了。',34,-8,0,1],['补觉和运动','闹钟响之前，你竟然自己醒了。',5,25,0,0],['赶一笔短期项目','钱到账了，这回没有附加需求。',8,-4,1000,0],['把「什么都不干」写进日程','日历提醒你该休息了。这是你今年唯一准时参加的会。',3,21,0,3]]
+}
+const milestones={
+ 8:['中期考核，黄灯亮了','屏幕上写着「暂无录用」。老师问，再给你一年，你能交出什么？',['签下季度进度承诺','导师愿意继续支持，但两季内要投稿或录用。',6,-9,0,12,'promise'],['重新收窄课题','你放下了做了两年的支线。',-12,8,0,7],['请外校同行预审','对方挑出一处致命漏洞，改完还有机会。',10,-4,-630,5],['把拒信按含金量做成进步曲线','评委没笑，直到你开始讲最后一封到底改了什么。',2,-4,0,3]],
+ 20:['第五年末，补贴到期','同届的毕业群发来一排合照。财务处同时提醒，下季起每季自付生活费涨到 420 元。',['接两门助教课','你换来一笔过渡资金，代价是本月没有周末。',-9,-13,1700,3,'teach'],['搬去便宜的合租房','退回的押金暂时救了你。',-6,-5,920,0],['请导师帮忙申请延期资助','你得承诺两个季度内投稿或录用。',0,-4,1100,-7,'promise'],['把毕业合照裁成求职头像','摄影师退回一句「你不在照片里」。你只好去接了修图单。',0,-7,780,0]],
+ 28:['只剩最后一年','学籍系统开始倒数。外审还要等，收到大修也不一定赶得及。桌上放着退宿通知。',['申请密集指导','每周一次进度会让导师重新关注你的稿件。',10,-10,0,15],['买回一周完整写作时间','你推掉了兼职，交出一份更扎实的稿子。',17,-3,-650,0],['先保住身体','你把这一周交给了睡眠。',0,22,0,-5],['请师弟把倒计时改成剩余周末','数字突然更小了。你决定把今天算进去。',8,5,0,0]]
+}
+function queueBranch(a){
+ const k=a[6]
+ if(k in follow){
+  const delay=random()<.55?1:2
+  s.pending.push([s.turn+delay,k,random()<(s.v[3]<45 ? .66 : .46),s.card[0],a[0]])
+ }else if(!s.special&&s.crisis&&!s.unlucky&&random()<.48){
+  const risk=.48+(a[5]<0 ? .16:0)+(s.v[1]<35 ? .1:0)-(a[5]>=8 ? .18:0)
+  s.pending.push([s.turn+1+Math.floor(random()*2),random()<risk?'audit':'comeback',false,s.card[0],a[0]])
+ }else if(!s.special&&!s.crisis&&random()<.36){
+  const bad=a[4]>=650?'work':a[3]>=10?'rest':'rush'
+  const good=a[5]>=6?'favor':a[2]>=22?'invite':'relief'
+  const risk=.34+(s.v[1]<35 ? .22:0)+(a[3]<-8 ? .14:0)+(s.v[3]<45 ? .12:0)
+  s.pending.push([s.turn+1+Math.floor(random()*2),random()<risk?bad:good,false,s.card[0],a[0]])
+ }
+ s.pending.sort((a,b)=>a[0]-b[0])
+}
+// First review takes 2–3 quarters. The next manuscript can be drafted in parallel.
+function decideReview(){
+ const r=s.review
+ if(!r||r.due>s.turn)return
+ const score=random()*100-mentors[s.m][3]-(s.v[3]-60)*.19-Math.min(s.reject,4)*3
+ const label='第 '+r.id+' 稿'
+ if(score<(r.round?r.chance:18)){
+  s.papers++;s.review=null
+  s.echo+=' ✦ '+label+'录用！等了 '+(s.turn-r.sent)+' 季，终于等到那句「很高兴通知您」。'
+ }else if(!r.round&&score<77&&s.turn<32){
+  r.major=score>=43;r.waiting=true
+  s.echo+=' '+label+'收到'+(r.major?'大':'小')+'修，编辑等你回复。'
+ }else{
+  s.reject++;s.review=null;s.v[0]+=35;s.v[1]-=9;s.v[3]-=5
+  s.echo+=' '+label+(r.round?'返修后仍被拒。':'未通过外审。')+'可用内容转入草稿 +35，精力 −9，支持 −5。'
+ }
+}
+function submit(){
+ if(s.v[0]<100||s.review||s.turn>=32)return
+ s.v[0]-=100
+ s.submissions=(s.submissions??(s.papers+s.reject))+1
+ const delay=random()<.58?2:3
+ s.review={id:s.submissions,sent:s.turn,due:s.turn+delay,round:0}
+ s.v[3]+=mentors[s.m][4]
+ s.echo+=' 第 '+s.submissions+' 稿已投出，预计 '+delay+' 季后回信。'
+}
+function revisionCard(r){
+ const big=r.major
+ return [big?'两位审稿人，三个方向':'小修，附带十七条意见',big?'一号让你补论证，二号要你删掉同一节。你只有一份稿子，下一篇也在等。':'编辑说只需小修。你拉到邮件底部，发现附件里还有一张表。',['逐条重写并复核','修改说明足足写了九页。',big?-16:-7,big?-13:-7,0,5,'rev',big?2:1,big?85:92],['请同行付费预审，尽快交回','审阅费已付，结论依然得靠自己。',-5,-5,big?-850:-480,2,'rev',1,big?71:84],['只改关键问题，今天就交','你点下提交。附件里还有几行没来得及润色。',0,-3,0,-6,'rev',1,big?38:60],['给审稿人做一张意见对照表','编辑回信「谢谢，现在我知道他们在吵什么了」。',-9,-6,0,1,'rev',1,big?59:76]]
+}
+function setInterlude(kind,card){
+ s.special=kind;s.card=card;s.crisis=true;s.unlucky=false;s.origin=''
+}
+function orderOptions(){
+ // Stable order on reload without consuming story randomness.
+ let x=(s.seed^Math.imul(s.turn+1,0x9e3779b1))>>>0
+ for(const ch of s.card[0])x=Math.imul(x^ch.charCodeAt(0),16777619)>>>0
+ const out=s.card.slice(2)
+ for(let i=out.length-1;i>0;i--){
+  x=(Math.imul(x,1664525)+1013904223)>>>0
+  const j=Math.floor(x/4294967296*(i+1));[out[i],out[j]]=[out[j],out[i]]
+ }
+ return out
+}
+
 const key='ygr.phd.v1'
 function load(k,d){try{return JSON.parse(localStorage.getItem(key+k))??d}catch{return d}}
 function save(k,d){try{localStorage.setItem(key+k,JSON.stringify(d))}catch{}}
@@ -376,6 +485,14 @@ function start(seed){
  render()
 }
 function drawCard(){
+ s.special='';s.origin=''
+ if(s.review?.waiting)return setInterlude('返修决定',revisionCard(s.review))
+ if(milestones[s.turn]&&s.checkpoint!==s.turn&&(s.turn!==8||s.papers===0)){
+  s.checkpoint=s.turn
+  return setInterlude('学业关口',milestones[s.turn])
+ }
+ if(s.extra===s.turn)return drawRegular()
+ s.extra=s.turn
  // One mishap in each two-year span, always away from the spring crisis.
  const yearPair=Math.floor((s.turn-1)/8)
  const when=4+((s.seed>>>(yearPair+3))&1)*3
@@ -397,9 +514,16 @@ function drawCard(){
  drawRegular()
 }
 function drawRegular(){
+ s.special='';s.origin=''
  s.unlucky=false
  s.crisis=false
- if(s.pending.length&&s.pending[0][0]<=s.turn){s.card=followCard(s.pending.shift()[1]);return}
+ if(s.pending.length&&s.pending[0][0]<=s.turn){
+  const [,k,twist,from,action]=s.pending.shift()
+  s.special='后续来信'
+  s.origin=from?'上回「'+from+'」 · '+action:''
+  s.card=ripples[k]||(twist?reversals[k]:followCard(k))
+  return
+ }
  if(!s.deck.length){
  s.deck=cards.map((_,i)=>i)
  for(let i=s.deck.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]]}
@@ -408,13 +532,23 @@ function drawRegular(){
 }
 function qualified(){return s.turn>=12&&s.papers>=3&&s.v[3]>=65}
 const duration=()=>Math.floor(s.turn/4)+' 年'+(s.turn%4?' '+s.turn%4*3+' 个月':'')
-const labels=['论文进度','精力','存款','导师支持'],colors=['#91d9ff','#84e3b6','#ffd17d','#ff9d9b']
+const labels=['草稿进度','精力','存款','导师支持'],colors=['#91d9ff','#84e3b6','#ffd17d','#ff9d9b']
 function fmt(v,i){return (v>0?'+':'')+v+(i===2?' 元':'')}
+function progress(n){
+ if(n<=0||s.special==='返修决定')return n
+ return Math.round(n*(s.crisis ? .42:.72))
+}
 function choose(a){
  const old=s.v.slice(),m=mentors[s.m]
  const emergency=!!s.crisis
  if(!emergency)s.turn++
  s.echo=a[1]
+ if(a[6]==='rev'){
+  const r=s.review
+  r.waiting=false;r.round=1;r.due=s.turn+a[7];r.chance=a[8]
+  s.echo+=' 返修已提交，'+a[7]+' 季后出结果。'
+ }
+ if(a[6]==='promise')s.promise={due:s.turn+2,base:(s.submissions??(s.papers+s.reject)),accepted:s.papers}
  if(a[6]==='slides'){s.slides=true;s.teach=(s.teach||0)+1}
  if(a[6]==='partner')s.partner=true
  if(a[6]==='teach'||['申请下周讲，去接助教课','做一次有偿培训','留校代课','商量一次有偿分享'].includes(a[0]))s.teach=(s.teach||0)+1
@@ -422,40 +556,63 @@ function choose(a){
   if(s.card[0]===follow.ppt[0])s.slides=true
   if([follow.mail[0],follow.peer[0]].includes(s.card[0]))s.partner=true
  }
- if(a[6] in follow)s.pending.push([s.turn+1,a[6]])
+ queueBranch(a)
  if(a[6]==='ppt')s.ppt++
  if(a[6]==='code')s.code++
- s.v=s.v.map((x,i)=>x+a[i+2])
- if(!emergency){s.v[0]+=m[2];s.v[1]-=s.m===3?4:0;s.v[2]-=240}
+ s.v=s.v.map((x,i)=>x+(i===0?progress(a[2]):a[i+2]))
+ if(!emergency){
+  s.v[0]+=m[2];s.v[1]-=s.m===3?4:0
+  s.v[2]-=s.turn>20?420:240
+  if(s.turn>20&&s.papers<3)s.v[1]-=2
+  decideReview()
+ }
  s.v[0]=Math.max(0,s.v[0])
  if(s.v[2]<0){s.v[2]=0;s.v[1]-=13;s.echo+=' 存款见底，兼职救急，精力 −13。'}
- if(s.v[0]>=100){
- const chance=Math.min(97,46+Math.floor(s.v[3]*.42)+m[3]+s.reject*5)
- s.v[3]+=m[4]
- if(random()*100<chance){s.papers++;s.v[0]-=100;s.echo+=' ✦ 论文录用！累计 '+s.papers+' 篇。'}
- else{s.reject++;s.v[0]-=46;s.v[1]-=7;s.echo+=' 收到拒信，保留部分进度重投，精力 −7。'}
+ submit()
+ if(s.promise&&s.promise.due<=s.turn){
+  if((s.submissions??0)>s.promise.base||s.papers>s.promise.accepted){
+   s.echo+=' 兑现承诺！学院发来补助，导师替你争取了新名额。'
+   s.v[2]+=800;s.v[3]+=12
+  }else{
+   s.echo+=' 两季过去，承诺的投稿或录用都没到。导师取消了推荐。'
+   s.v[3]-=18;s.v[1]-=7
+  }
+  s.promise=null
  }
+ if(old[1]>=25&&s.v[1]>0&&s.v[1]<25)s.echo+=' 精力告急，下一步记得留点余力。'
+ s.v[0]=Math.min(100,s.v[0])
  for(const i of [1,3])s.v[i]=Math.max(0,Math.min(100,s.v[i]))
  s.diff=s.v.map((v,i)=>v===old[i]?'':labels[i]+fmt(v-old[i],i)).filter(Boolean).join('　')
  if(!s.v[1])return finish(5)
  if(s.turn>=32&&!qualified())return finish(4)
- if(qualified())s.stage='defense'
+ if(s.review?.waiting){s.stage='play';drawCard()}
+ else if(qualified())s.stage='defense'
  else if(s.code>=2&&!s.offer){s.offer=true;s.stage='offer'}
- else{s.stage='play';if(emergency)drawRegular();else drawCard()}
+ else{s.stage='play';drawCard()}
  render()
 }
 function graduate(){finish(s.papers>=5?2:s.turn<=14?1:s.turn>20?3:0)}
-function button(text,sub,fn){
+function button(text,sub,fn,detail){
  const b=document.createElement('button')
  b.className='pick'
  for(const [tag,v] of [['b','ABCD'[$('options').children.length]],['span',text],['small',sub]]){
  let el=document.createElement(tag);el.textContent=v;b.append(el)}
- b.onclick=fn;$('options').append(b)
+ if(detail){
+  b.classList.add('revision')
+  const note=document.createElement('em');note.textContent=detail;b.querySelector('span').append(note)
+ }
+ b.onclick=()=>{
+  fn()
+  if(s.end!==null)window.scrollTo(0,0)
+  else if($('echo').getBoundingClientRect().top<0)$('echo').scrollIntoView({block:'start'})
+ }
+ $('options').append(b)
 }
 function scene(tag,title,body){
  $('tag').textContent=tag;$('title').textContent=title;$('body').textContent=body
 }
 function render(){
+ $('play').classList.toggle('reviewing',s.stage==='play'&&s.special==='返修决定')
  $('options').classList.toggle('bad',s.stage==='play'&&!!s.unlucky)
  save('',s)
  $('book').textContent='结局 '+Object.keys(collection).length+'/'+endings.length
@@ -472,6 +629,9 @@ function render(){
  $('stats').append(e)
  })
  $('goal').textContent=(s.turn>=12?'✓':'○')+' 满 3 年　'+(s.papers>=3?'✓':'○')+' 录用 3 篇　'+(s.v[3]>=65?'✓':'○')+' 支持 ≥65'
+ const r=s.review
+ $('review').textContent=[r?'第 '+r.id+' 稿 · '+(r.waiting?'等你返修':(r.round?'再审':'外审')+'还需 '+(r.due-s.turn)+' 季'+(r.due>32?'（超出学籍）':''))+(s.v[0]===100?' · 新稿排队中':''):'',s.promise?'承诺期限还剩 '+(s.promise.due-s.turn)+' 季 · 需新投稿或录用':'',s.turn>=20?'距学籍截止 '+(32-s.turn)+' 季 · 每季 420 元':''].filter(Boolean).join(' ｜ ')
+ $('origin').textContent=s.stage==='play'?s.origin||'':''
  $('paper').textContent='录用 '+s.papers+' 篇 · 拒稿 '+s.reject+' 次'
  const offers=invitations()
  $('inbox').hidden=!offers.length
@@ -479,26 +639,27 @@ function render(){
  $('options').replaceChildren()
  $('echo').textContent=s.echo
  if(s.diff){let strong=document.createElement('strong');strong.textContent=s.diff;$('echo').append(strong)}
- const resume=()=>{s.stage='play';if(s.crisis)drawRegular();else drawCard();render()}
+ const resume=()=>{s.stage='play';drawCard();render()}
  if(s.stage==='intro'){
- scene(challenge===s.seed?'同局挑战 · 录取通知书':'录取通知书 · 博士新生','你抽到了「'+mentors[s.m][0]+'」',mentors[s.m][1]+' 每季扣 240 元生活费，每年春季可能遇到不占季度的突发选择。论文进度满 100 自动投稿。精力归零就得休学，最晚第八年末答辩。')
+ scene(challenge===s.seed?'同局挑战 · 录取通知书':'录取通知书 · 博士新生','你抽到了「'+mentors[s.m][0]+'」',mentors[s.m][1]+' 草稿满 100 自动投稿。外审要等 2–3 季，返修还要再等。每季先预留 240 元，精力耗尽会休学，最晚第八年末答辩。')
  button('接受录取，进组！','每季 3 个月',()=>{s.stage='play';render()})
  button('请招生办再摇一次号','重抽导师',()=>start())
  }else if(s.stage==='defense'){
- scene('答辩资格已解锁','导师签字了！','你已经读了 '+duration()+'，录用 '+s.papers+' 篇。现在就交毕业材料，还是继续挑战五篇论文？')
+ scene('答辩资格已解锁','导师签字了！','你已经读了 '+duration()+'，录用 '+s.papers+' 篇。'+(s.turn===32?'今天是最后期限，选定毕业去向吧。':s.papers>=5?'已经拿下五篇！现在答辩，还是继续冲刺？':'现在就交毕业材料，还是继续挑战五篇论文？'))
  button('提交终稿，申请毕业','领取报告',graduate)
- if(s.turn<32)button('再做一个季度','继续冲刺',resume)
+ if(s.turn<32)button('暂缓答辩，再做研究','继续冲刺',resume)
  button('毕业后把工位续租给自己','留组做博后',()=>finish(7))
  }else if(s.stage==='offer'){
  scene('隐藏邀请','校招面试通过了','你在组里写的工具被一家软件公司看中了。对方问你，下个月能不能到岗？')
  button('接下工作，离开实验室','结束学业',()=>finish(6))
  button('先修完博士这个超长任务','继续读博',resume)
  }else{
- scene(s.unlucky?'☂ 倒霉时刻 · 不占季度':s.crisis?'⚡ 年度突发 · 不占季度':s.turn>=20?'延期第 '+(s.turn-19)+' 季':'校园事件 · '+String(s.turn+1).padStart(2,'0'),s.card[0],s.card[1])
- s.card.slice(2).forEach(a=>{
+ scene(s.special?s.special+(s.crisis?' · 不占季度':''):s.unlucky?'☂ 倒霉时刻 · 不占季度':s.crisis?'⚡ 年度突发 · 不占季度':s.turn>=20?'延期第 '+(s.turn-19)+' 季':'校园事件 · '+String(s.turn+1).padStart(2,'0'),s.card[0],s.card[1])
+ orderOptions().forEach(a=>{
  const i=[0,1,2,3].sort((i,j)=>Math.abs(a[j+2])/[30,15,1000,9][j]-Math.abs(a[i+2])/[30,15,1000,9][i])[0]
  const cost=a.slice(2,6).map((v,k)=>v<0?labels[k]+fmt(v,k):'').filter(Boolean)
- button(a[0],s.unlucky?cost.join(' · '):labels[i]+fmt(a[i+2],i),()=>choose(a))
+ const hint=a[6]==='rev'?(s.turn+a[7]>32?'超过学籍':a[7]+'季 · '+(a[8]>=80?'较稳':a[8]>=60?'有风险':'高风险')):s.unlucky?cost.join(' · '):labels[i]+fmt(i===0?progress(a[2]):a[i+2],i)
+ button(a[0],hint,()=>choose(a),a[6]==='rev'?cost.join(' · '):'')
  })
  }
 }
@@ -535,7 +696,7 @@ function modal(title,html,fn){
  $('confirm').textContent='确定'
  if(!$('modal').open)$('modal').showModal()
 }
-$('help').onclick=()=>modal('毕业要求','<p>满 3 年、录用至少 3 篇论文、导师支持度达到 65 即可答辩。第 8 年末仍未达标就会触发特殊结局。</p><p>每年春季可能遇到一次突发事件，不推进时间、不重复扣生活费。每两年还可能遇到一次倒霉事，也不占季度。补救要花钱、精力、进度或导师支持。学校、人物和事件均为虚构。</p><p>常规行动推进一季，右侧只提示一项主要影响。每季另扣 240 元生活费，钱不够会额外消耗 13 精力。精力归零将休学。</p><p>进度满 100 自动投稿。支持度越高，录用机会越大。拒稿扣 46 进度和 7 精力，下次录用机会增加。</p><p>本局导师 · '+mentors[s.m][0]+'。'+mentors[s.m][1]+'</p><p>满足特殊条件后，状态栏会出现生涯邀请。查看不会消耗季度，条件变化时邀请可能失效。点击图鉴可看线索。</p><p>当前进度和结局图鉴保存在本浏览器。键盘可按 A、B、C、D 选择。D 是本次事件的奇招，效果有得有失。</p>')
+$('help').onclick=()=>modal('毕业要求','<p>满 3 年、录用至少 3 篇论文、导师支持度达到 65 即可答辩。第 8 年末仍未达标就会触发特殊结局。</p><p>每年春季可能遇到一次突发事件，不推进时间、不重复扣生活费。每两年还可能遇到一次倒霉事，也不占季度。补救要花钱、精力、进度或导师支持。学校、人物和事件均为虚构。</p><p>常规行动推进一季，右侧只提示一项主要影响。前五年每季扣 240 元，之后扣 420 元且未满三篇时每季另扣 2 精力。钱不够会额外消耗 13 精力。精力归零将休学。</p><p>草稿满 100 自动投稿，外审 2–3 季，返修后再审 1–2 季。一次只审一稿，同时能写下一篇。拒稿回收 35 进度，扣 9 精力和 5 支持。导师支持有助于录用。急交风险更高，稳妥返修也可能被拒。</p><p>本局导师 · '+mentors[s.m][0]+'。'+mentors[s.m][1]+'</p><p>满足特殊条件后，状态栏会出现生涯邀请。查看不会消耗季度，条件变化时邀请可能失效。点击图鉴可看线索。</p><p>当前进度和结局图鉴保存在本浏览器。键盘可按 A、B、C、D 选择。每局选项顺序会变。后续来信可能带来机会，也可能翻车。相同种子按相同顺序选择可复现本局。</p>')
 $('cancel').onclick=()=>$('modal').close()
 $('book').onclick=()=>{
  modal('我的结局图鉴 · '+Object.keys(collection).length+'/'+endings.length,'<p id="clue" aria-live="polite">点选任意格子查看解锁线索。金色表示已收集。</p><div id="archive"><div></div></div>')
