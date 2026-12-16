@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>导师，我想毕业！｜有高人 · 博士生涯模拟器</title>
+<meta name="description" content="抽一位猫导师，在组会、拒稿和深夜消息之间做选择。你能用几年拿到博士学位？解锁八种科研结局，生成你的博士生涯报告。">
+<meta name="theme-color" content="#121831">
+<link rel="canonical" href="https://yougaoren.com/phd.html">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffd481;--ink:#202541;--cream:#fffae9;--muted:#bcc1e0}
+body{margin:0;background:radial-gradient(ellipse at top,#313660,#10162e 76%);min-height:100svh;color:var(--cream);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+button,input,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff954c;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+main{width:min(952px,94%);margin:auto;padding-bottom:28px}
+header,header div,.line,.tools,.meta,.stats label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:62px;font-size:14px;color:#e0e2f6}
+header div{gap:20px}
+header button:hover,header a:hover{color:var(--gold)}
+.hero{position:relative;overflow:hidden;border:3px solid #080e25;border-radius:16px 16px 0 0;isolation:isolate;background:#343258}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.hero h1{position:absolute;top:17%;left:4%;margin:0;font-size:clamp(32px,5vw,54px);line-height:1.17;font-weight:1000;letter-spacing:.04em;text-shadow:3px 4px #171331}
+h1 span{color:var(--gold);display:block}
+.hero small{display:block;font:bold 12px monospace;letter-spacing:.16em;margin-bottom:13px;color:#ffd893}
+.grid{display:grid;grid-template-columns:30% 1fr;border:3px solid #080e25;border-top:0;border-radius:0 0 16px 16px;overflow:hidden;box-shadow:0 9px #090e23}
+aside{padding:22px;background:#252c4d}
+#date{font-weight:800;font-size:19px}
+#mentor{color:var(--gold);font-weight:700;font-size:14px}
+#trait,.hint{font-size:13px;color:var(--muted)}
+.stats{margin:20px 0;display:grid;gap:13px}
+.stats label{font-size:14px;margin-bottom:4px}
+.stats b,.num{font-variant-numeric:tabular-nums}
+.track{background:#141933;height:8px;border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;transition:width .35s}
+#goal{font-size:13px;border-top:1px dashed #535977;padding-top:13px;color:#e1e1ff}
+article{background:var(--cream);color:var(--ink);padding:22px 28px;min-width:0}
+.meta{color:#885135;font-weight:800;font-size:14px}
+h2{font-size:clamp(21px,3vw,28px);margin:10px 0 6px;line-height:1.35}
+p{margin:6px 0}
+#body{line-height:1.7}
+#options{display:grid;gap:10px;margin-top:18px}
+.pick,.primary,.secondary{border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px var(--ink);background:white;color:var(--ink);padding:11px 15px}
+.pick{display:flex;align-items:center;text-align:left;gap:12px;width:100%}
+.pick b{display:grid;place-items:center;flex:none;background:#e8e9fc;width:28px;height:28px;border-radius:6px;font:bold 16px monospace}
+.pick span{flex:1}
+.pick small{font-size:12px;color:#575972;white-space:nowrap}
+.primary{background:var(--gold)}
+@media(hover:hover){.pick:hover,.secondary:hover{background:#fff0bf}.primary:hover{background:#ffb456}}
+.pick:active,.primary:active,.secondary:active{transform:translateY(3px);box-shadow:none}
+#echo{background:#ebe7d7;border-radius:8px;font-size:13px;color:#514d55;margin-top:16px;padding:9px 12px}
+#echo:empty{display:none}
+#echo strong{color:#804323;display:block}
+.tools{justify-content:center;flex-wrap:wrap;margin:15px 0 5px}
+dialog{color:var(--ink);background:var(--cream);border:3px solid #080e25;border-radius:16px;padding:22px;width:min(94%,480px);max-height:92svh;text-align:center}
+dialog::backdrop{background:#070c24bb;backdrop-filter:blur(4px)}
+dialog p{font-size:14px;text-align:left}
+dialog h2{margin:0 0 12px}
+#archive div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#archive span{background:#e9e6dd;border-radius:8px;padding:10px 4px;font-size:13px}
+#archive .won{background:#ffdd91;font-weight:bold}
+input{border:2px solid;border-radius:9px;padding:10px;width:100%;background:white;margin:12px 0}
+#result{display:none}
+#report{width:100%;border-radius:10px;display:block}
+#result.show{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;background:#252c4d;padding:24px;border-radius:16px}
+#result .tools{justify-content:flex-start}
+#result p{color:#e0e3fa}
+[hidden]{display:none!important}
+@media(max-width:720px){
+main{width:96%}header{height:45px;padding:0 4px;font-size:13px}header div{gap:12px}
+.hero h1{font-size:clamp(21px,6vw,34px);top:13%}.hero small{font-size:9px;letter-spacing:.04em;margin-bottom:5px}
+.grid{display:block}aside{padding:10px 14px}#date{font-size:15px}#mentor{font-size:12px}#trait{display:none}
+.stats{grid-template-columns:1fr 1fr;gap:6px 16px;margin:6px 0}.stats label{font-size:12px;margin-bottom:2px}.track{height:5px}
+#goal{font-size:12px;padding-top:5px}article{padding:13px 14px 16px}
+#body,.pick{font-size:14px}.pick{padding:9px;gap:7px}.pick b{width:23px;height:23px}.pick small{font-size:11px}
+#options{margin-top:12px;gap:9px}#echo{margin-top:11px;font-size:12px}h2{margin:6px 0}
+#result.show{display:flex;flex-direction:column;padding:12px;gap:8px}#report{width:min(100%,335px)}#result h2,#summary{display:none}
+#result .tools{justify-content:center;margin-top:4px}.primary,.secondary{padding:9px 11px;font-size:14px}
+}
+</style></head>
+<body><main>
+<header><a href="./">← 有高人</a><div><button id="help">毕业要求</button><button id="book">结局 0/8</button><button id="reset">重开</button></div></header>
+<section id="play">
+<div class="hero"><canvas id="lab" width="352" height="86" aria-label="窗外四季更替，博士生正和猫导师在实验室赶论文"></canvas><h1><small>有高人大学 · 博士生涯</small>导师，<span>我想毕业！</span></h1></div>
+<div class="grid">
+<aside><div class="line"><span id="date"></span><span id="mentor"></span></div><div id="trait"></div>
+<div class="stats" id="stats"></div><div id="goal"></div></aside>
+<article><div class="meta"><span id="tag"></span><span id="paper"></span></div>
+<h2 id="title"></h2><div id="body"></div><div id="options"></div><div id="echo" aria-live="polite"></div></article>
+</div></section>
+<section id="result"><img id="report" alt="本局博士生涯鉴定报告"><div><h2 id="endTitle"></h2><p id="summary"></p>
+<div class="tools"><button class="secondary" id="sign">报告署名</button><button class="primary" id="save">保存报告图</button><button class="secondary" id="share">挑战好友</button><button class="secondary" id="retry">同局重试</button><button class="primary" id="new">重新抽导师</button></div><p id="status" role="status"></p><input hidden readonly aria-label="挑战链接" id="link"></div></section>
+<dialog id="modal" aria-labelledby="heading"><h2 id="heading"></h2><div id="content"></div><div class="tools"><button id="cancel" class="secondary">关闭</button><button id="confirm" class="primary" hidden>确定</button></div></dialog>
+</main><script>
+'use strict'
+const $=id=>document.getElementById(id)
+const art=$('lab'),ctx=art.getContext('2d')
+const ink='#161831',wood='#994f47',gold='#ffe297'
+function paint(t){
+ const c=ctx,r=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ const season=s.turn%4, sky=['#a56796','#495695','#8689c4','#437fb0'][season],sun=['#ffa26b','#d8b9ff','#ffc9b0','#a7e7e6'][season]
+ r(0,0,352,86,'#302d50')
+ for(let y=0;y<86;y+=6)for(let x=0;x<352;x+=14)r(x+(y%12?0:7),y,13,5,'#393557')
+ r(154,2,119,62,ink)
+ for(let y=0;y<57;y++){c.fillStyle=sky;c.fillRect(157,y+4,113,1);c.globalAlpha=y/60;r(157,y+4,113,1,sun);c.globalAlpha=1}
+ for(let i=0;i<18;i++)r(158+i*37%110,6+i*19%27,1,1,i%4===t%4?'#fff':sun)
+ for(let y=-7;y<=7;y++){let a=Math.floor(Math.sqrt(52-y*y));r(245-a,19+y,a*2+1,1,'#ffefbf')}
+ for(let i=0;i<12;i++){
+ let x=157+i*9,y=29+Math.floor(7*Math.cos(i*5)+6)
+ r(x,y,10,61-y,'#56537e');r(x+1,y-2,6,2,'#56537e')
+ for(let j=y+3;j<56;j+=5)for(let k=1;k<8;k+=4)r(x+k,j,2,2,(k+i+j)%3?'#8177a1':gold)
+ }
+ r(187,22,16,38,'#38395e');r(184,23,22,3,ink);r(191,17,8,6,'#38395e');r(194,9,2,9,ink)
+ for(let i=0;i<5;i++)r(185+i*2,22-i,20-4*i,1,ink)
+ r(191,29,8,8,gold);r(194,30,1,4,ink);r(194,33,3,1,ink)
+ for(let i=0;i<26;i++){let x=158+i*47%110,y=(i*33+t)%55+5;r(x,y,season===1?1:2,1,['#ffd761','#fff','#ffc8e0','#baffe9'][season])}
+ for(let x of [173,214,257])r(x,3,3,58,'#29294c')
+ r(155,13,116,2,'#29294c');r(151,60,125,3,'#c27d64')
+ for(let x of [120,277,318]){
+ r(x,0,34,61,'#211f40')
+ for(let h of [18,38,58]){
+ for(let i=0;i<7;i++){let y=7+(i*h+x)%10;r(x+2+4*i,h-y,3,y,['#935474','#598699','#d7825a','#9680ad','#c1906a'][(i+x+h)%5]);r(x+2+4*i,h-5,3,1,'#efbf92')}
+ r(x-1,h,36,2,'#97584e');r(x-1,h,36,1,'#da906d')
+ }}
+ r(0,65,352,21,'#202039');r(99,65,253,4,wood);r(99,65,253,1,'#ffc580')
+ for(let x of [114,176,258,339])r(x,69,5,17,'#673b47')
+ function plant(x,y){r(x,y,10,7,'#d47451');r(x-1,y,12,2,'#ffb071');for(let i=0;i<5;i++){let a=x+4+(i-2)*3,b=y-6-(i*7)%5;r(a,b,4,5,'#6cb688');r(a+1,b+1,2,3,'#a2dc8f');r(Math.min(x+5,a+1),b+5,Math.abs(x+5-a)+1,2,'#478474')}r(x+4,y-6,2,6,'#478474')}
+ plant(160,58);plant(335,58)
+ // A small desk lamp, a stack of journals and a blinking terminal.
+ r(179,63,14,2,ink);r(183,44,2,20,ink);for(let i=0;i<9;i++)r(183+i,44-i,3,3,ink)
+ r(191,35,7,4,'#ff9d54');r(189,38,11,4,'#ffc45b');r(191,42,8,2,gold)
+ for(let i=0;i<6;i++){r(137+i%2*2,62-3*i,17,3,i%2?'#db8458':'#7185ba');r(139+i%2*2,63-3*i,14,1,'#ffedbd')}
+ r(198,43,30,19,ink);r(200,45,26,15,'#294466')
+ for(let i=0;i<5;i++)r(202+i%2*3,47+i*2,5+(i*7)%12,1,i%2?'#f3b991':'#77dac9')
+ if(t%6<3)r(203,57,2,2,'white')
+ r(211,62,4,3,ink);r(206,64,14,1,ink)
+ const bob=t%10<5?0:1
+ function pixel(x,y,rows,map){rows.forEach((line,j)=>[...line].forEach((k,i)=>{if(map[k])r(x+2*i,y+2*j,2,2,map[k])}))}
+ pixel(232,34+bob,['...kkkkkk...','..kbbbbbkk..','.kbbbbbbbk..','kkbbbbbabbk.','kbbbkbbbbbk.','.kkskksskbk.','.ksksskskbk.','.ksksskskk..','..ksssssksk.','...kkkkkkk..','....ksskk...','..kwkbbkwk..','.kwwkbbkwwk.','kwwwkwbwwwk.','kwkwkwwwwkk.','kkkwwwwwwkk.'],{k:ink,b:'#413352',a:'#80617b',s:'#ffc194',w:'#cfdaff'})
+ r(223,62+bob,15,3,'#ffbf8e');r(229,61+bob,10,4,'#e2e5ff')
+ r(242,58,16,28,ink);r(244,60,12,21,'#60588f');r(246,62,8,3,'#8370a4')
+ r(266,58,8,7,'#ffd7a0');r(273,59,3,4,'#ffa871')
+ for(let i=0;i<3;i++)r(268+(i+t)%3,56-(i*3+t)%10,2,1,'#ffeece')
+ pixel(286,39+bob,['k.......k.','kok...kok.','koookoook.','koooooook.','kkkkkkkkk.','kakkkkakk.','koowwwook','..kwwkk...','.kbkwkbk..','kbbkwkbbk.','kbbbrbbbk.','kbbbrbbbk.','kkkkkkkkk.'],{k:ink,o:'#ffac54',w:'#ffe7be',b:'#53619a',r:'#f25e54',a:'#a8cced'})
+ r(307,55,21,11,ink);r(308,56,19,8,'#a4a8c4');r(316,59,3,2,gold)
+ r(285,27-bob,21,8,'#fff3cf');r(288,34-bob,3,3,'#fff3cf')
+ for(let i=0;i<=t%4&&i<3;i++)r(290+i*5,30-bob,2,2,ink)
+ let fade=c.createLinearGradient(0,0,161,0);fade.addColorStop(0,'#181936');fade.addColorStop(.65,'#211f40f7');fade.addColorStop(1,'#26204200');r(0,0,161,86,fade)
+}
+const mentors=[
+ ['画饼猫','每次投稿多获 8 点支持。',0,0,8],
+ ['失踪猫','录用率减 10 个百分点，但自学每季加 5 进度。',5,-10,0],
+ ['经费猫','入学多领 3000 元科研补贴。',0,0,0],
+ ['卷王猫','每季多 8 进度，额外消耗 4 精力。',8,0,0],
+ ['神仙猫','每季多 5 进度，录用率加 10 个百分点。',5,10,0]
+]
+// Each decision changes research, energy, cash and support.
+const cards=[
+['周五 23:59','猫导师发来一句「在吗？有个简单的工作。」输入框上方一直显示对方正在输入。',['秒回，接下汇报','收到 86 页素材和一句「稍微美化一下」。',5,-13,300,18,'ppt'],['先问署名和截止时间','教授撤回了两条语音，发来一份明确的分工表。',27,-7,0,7],['已经睡了，明早再说','一觉醒来，群里有 99+ 消息，全部与你无关。',0,25,0,-6]],
+['师兄的遗产','师兄毕业了，留下一个名为 final_final_v18 的文件夹，里面还有 17 个文件夹。',['逐一整理并写好说明','你找到了三张能用的图和一年前的自己。',42,-15,0,5,'file'],['请师兄吃饭，现场交接','师兄指了指回收站里的正版。',32,-2,-450,1],['先做自己的小项目','文件夹改名为「有空再看」。',19,8,0,-3]],
+['组会倒计时','离组会还有二十分钟，电脑开始更新。导师在群里发了一个微笑。',['白板现场推导','导师擦掉最后一行，写上了你的下一篇题目。',28,-10,0,13],['拿出上周的纸质备份','这次终于有人夸你的文件管理。',15,5,0,5],['申请下周讲，去接助教课','组会没讲成，课时费先到了。',3,-4,1100,-9]],
+['研究方向撞车','你打开最新一期期刊，标题和你的开题报告只差一个标点。',['换个角度做对照研究','别人写了答案，你补上了边界。',38,-13,0,6],['给对方写邮件谈合作','对方也在赶毕业。你们约好下季再聊。',12,-3,0,8,'mail'],['关电脑，去海边一天','浪声暂时盖住了文献提醒。',0,34,-500,-3]],
+['学术年会','年会和你最想去的音乐节撞期。导师说「自愿参加」，随后发来签到表。',['做海报，认真答疑','一个陌生同行指出了关键漏洞。',32,-8,-350,12],['当会务志愿者','你收到了劳务费和八个帆布袋。',7,-6,1300,5],['去音乐节','全场合唱时，你想通了论文标题。',10,30,-700,-5]],
+['传说中的二号审稿人','同门收到一封 16 页长的意见，拉你去食堂开紧急会议。',['帮忙逐条梳理','你记下了 12 种委婉表达不同意见的方式。',25,-8,0,10,'peer'],['帮忙画新图，换一次互审','图画完了，你的稿子也被改顺了。',37,-12,0,2],['请他吃火锅','两个人都恢复了说话能力。',2,26,-300,3]],
+['这张图能不能更高级','导师在图表上画了个圈。你放大之后发现他圈的是整张图。',['把绘图流程写成脚本','以后改颜色只要一秒。',37,-12,0,4,'code'],['打印三版让导师选','导师选了第一版。',19,0,-180,13],['接隔壁组的排版单','你终于知道「高级」的市场价。',5,-5,1200,-4]],
+['图书馆奇遇','靠窗的插座终于空了。你只有一个下午的安静时间。',['一口气写完讨论部分','终于删掉了「此处待补充」。',45,-16,0,2],['精读两篇，画出脉络','三页笔记比收藏夹里的三百篇更有用。',24,3,0,3],['趴桌上睡一觉','醒来后，你的脸上印着半张目录。',0,33,0,-2]],
+['开源项目来信','你写的小工具有了第一个用户。他问能不能支持另外六种格式。',['补功能，顺便写方法论文','你的贡献图开始变绿。',33,-11,0,4,'code'],['做一次有偿培训','讲到一半，你自己也终于搞懂了。',11,-6,1500,2],['留份文档，按时下班','问题被标记为「已解决」。',12,19,0,-2]],
+['实验室搬家','搬到新楼的第一天，工位只有一张桌子和一根没有网的网线。',['用离线时间修改初稿','一断网，效率反而高了。',36,-9,0,4],['带大家一起布置新办公室','你被全票选为新一任门长。',8,-3,650,16],['申请在家办公','家里的猫按出了一个漂亮的换行。',14,17,0,-4]],
+['奖学金答辩','申请表要求填写近三年的代表作，包括但不限于获奖申请表。',['做一场漂亮的汇报','评委记住了你，财务也记住了你。',10,-14,2200,10],['借机整理研究进展','申请书没中，论文有了新提纲。',32,-6,0,6],['把周末留给自己','你第一次发现校园里有一座湖。',4,27,0,0]],
+['家族群未读消息','小姨又问「你都读这么多年了，什么时候毕业？」',['认真讲清楚研究计划','讲到第三分钟，所有人都开始支持你毕业。',21,-4,500,5],['发一张论文截图，继续写','群里刷满了大拇指。',39,-12,0,3],['打电话回家，聊点别的','你终于吃到了寄来的家乡味。',2,28,0,3]],
+['天降横向项目','企业想请你们做个「很简单」的需求，附件是 42 页规格书。',['谈妥可公开的研究部分','做完项目，顺便有了论文素材。',31,-12,700,7],['只接技术实现','到账提醒是今天最悦耳的声音。',7,-10,2100,1,'code'],['留在组里带新人','新人问的问题启发了你。',17,10,0,8]],
+['打印机的最后一口气','明早交材料，打印机宣布缺少青色墨水。你只需要黑白打印。',['去校外打印，顺便校稿','在致谢里发现了自己的名字写错了。',29,-4,-250,7],['帮办公室修好排版，换台机器','办公室老师决定收你为荣誉同事。',10,-8,850,10],['问清要求，交电子版','原来纸质版去年就取消了。',16,17,0,0]],
+['隔壁组的神秘咖啡','楼下咖啡车推出「大修拿铁」，第二杯半价。',['请导师喝，聊聊卡住的地方','杯套背面写满了修改意见。',26,-3,-200,11],['请同门做一次交叉审阅','他发现你在第七页引用了未来的论文。',38,-9,-150,2],['改喝白水，早点回家','睡足八小时的体验有点陌生。',6,26,0,0]],
+['电脑弹出空间不足','硬盘里一半是论文，一半是「新建文件夹」。',['整理资料和索引','你翻出了一个被遗忘的好点子。',34,-7,0,5],['买块硬盘，备份后休息','两个副本让你睡得格外安心。',13,21,-580,2],['给学院做数据整理兼职','自己的文件夹明天再管。',6,-6,1350,-3]],
+['暑期学校邀请函','三天课程，六场报告，一张还未报销的车票。',['去上课，约老师讨论','火车上写完了一半相关工作。',36,-6,-500,9],['留校代课','学生们管你叫老师，你回头找了半天。',10,-6,1450,6],['找录播慢慢学','你把语速放回一倍，人生也慢了下来。',20,11,0,1]],
+['导师要一句话总结','「你做的东西到底有什么用？」会议室突然安静。',['拿出一张清晰的图','导师第一次没有让你把字放大。',29,-8,0,15],['讲个生活中的例子','隔壁同学终于听懂了你的方向。',18,9,0,6],['做个交互演示','院里把演示借去招生了。',41,-15,0,3,'code']],
+['宿舍楼下的猫','校园猫坐在你的书包上，似乎已通过你的开题答辩。',['蹲下来陪它看落日','猫睡着了，你也没那么焦虑了。',5,29,0,0],['边等边改摘要','猫按了删除键，摘要更简洁了。',37,-8,0,1],['带它去找校园救助社','你认识了另一个做相似方向的同学。',19,8,-160,10]],
+['凌晨的灵感','刚关灯就想到了一个关键论点。室友已经睡了。',['去自习室趁热写完','天亮时多出了一节正文。',48,-19,0,2],['用手机记下来，明早细化','备忘录终于有了用武之地。',24,8,0,2],['给导师预约一对一讨论','导师竟然有空，还给你画了张框架图。',21,0,0,13]]
+]
+const follow={
+ ppt:['熟练工的代价','上次的汇报大获好评。现在，整个学院的幻灯片都来找你了。'],
+ file:['整理文件的回报','上次你做的索引帮课题组找回了一组重要资料。导师要你来写总结。'],
+ peer:['同门来还人情','你帮过的同门带来了标满批注的初稿，还有两张电影票。'],
+ mail:['来自远方的回信','合作邀请收到了回复。对方想和你合写一篇短文。']
+}
+function followCard(k){return [...follow[k],['认真合作，争取成果','你们把任务写进了日历，也把名字写进了稿件。',k==='ppt'?12:46,-12,300,12],['划定边界，分享已有资料','你贡献了模板，保住了周末。',21,9,0,2],['商量一次有偿分享','多了一笔讲课费。',8,-5,1300,5]]}
+const endings=[
+ ['准时下班的博士','你交了终稿，第一次在天亮时走出实验室。'],
+ ['学术闪电侠','别人还在磨开题，你已把毕业照设为头像。'],
+ ['论文收割机','编辑看到你的名字，已经会背你的单位了。'],
+ ['延毕战神','校园卡换了三代，终于换到一张毕业证。'],
+ ['实验室传说','八年过去，你成了唯一知道打印机密码的人。'],
+ ['重启人生','你决定暂别课题组。窗外的春天也值得研究。'],
+ ['代码换饭','积累的编程经验换来一份工作。工牌取代了学生证。'],
+ ['留组做博后','毕业那天，导师说「有个简单的工作」。你又坐回了原来的工位。']
+]
+const key='ygr.phd.v1'
+function load(k,d){try{return JSON.parse(localStorage.getItem(key+k))??d}catch{return d}}
+function save(k,d){try{localStorage.setItem(key+k,JSON.stringify(d))}catch{}}
+let s,collection=load('.book',{}),challenge=Number(new URLSearchParams(location.hash.slice(1)).get('seed'))>>>0
+function random(){s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296}
+function start(seed){
+ const prev=s?.m,reroll=!seed
+ do{seed=seed||crypto.getRandomValues(new Uint32Array(1))[0]||1
+ s={seed,rng:seed,turn:0,papers:0,reject:0,code:0,ppt:0,v:[0,82,3200,50],deck:[],pending:[],echo:'',diff:'',end:null,stage:'intro'}
+ s.m=Math.min(4,Math.floor(random()*4.2))
+ if(!reroll||s.m!==prev)break
+ seed=0
+ }while(true)
+ if(s.m===2)s.v[2]+=3000
+ drawCard()
+ render()
+}
+function drawCard(){
+ if(s.pending.length&&s.pending[0][0]<=s.turn){s.card=followCard(s.pending.shift()[1]);return}
+ if(!s.deck.length){
+ s.deck=cards.map((_,i)=>i)
+ for(let i=s.deck.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]]}
+ }
+ s.card=cards[s.deck.pop()]
+}
+function qualified(){return s.turn>=12&&s.papers>=3&&s.v[3]>=65}
+const duration=()=>Math.floor(s.turn/4)+' 年'+(s.turn%4?' '+s.turn%4*3+' 个月':'')
+const labels=['论文进度','精力','存款','导师支持'],colors=['#91d9ff','#84e3b6','#ffd17d','#ff9d9b']
+function fmt(v,i){return (v>0?'+':'')+v+(i===2?' 元':'')}
+function choose(a){
+ const old=s.v.slice(),m=mentors[s.m]
+ s.turn++
+ s.echo=a[1]
+ if(a[6] in follow)s.pending.push([s.turn+1,a[6]])
+ if(a[6]==='ppt')s.ppt++
+ if(a[6]==='code')s.code++
+ s.v=s.v.map((x,i)=>x+a[i+2])
+ s.v[0]+=m[2];s.v[1]-=s.m===3?4:0;s.v[2]-=240
+ if(s.v[2]<0){s.v[2]=0;s.v[1]-=13;s.echo+=' 存款见底，兼职救急，精力 −13。'}
+ if(s.v[0]>=100){
+ const chance=Math.min(97,46+Math.floor(s.v[3]*.42)+m[3]+s.reject*5)
+ s.v[3]+=m[4]
+ if(random()*100<chance){s.papers++;s.v[0]-=100;s.echo+=' ✦ 论文录用！累计 '+s.papers+' 篇。'}
+ else{s.reject++;s.v[0]-=46;s.v[1]-=7;s.echo+=' 收到拒信，保留部分进度重投，精力 −7。'}
+ }
+ for(const i of [1,3])s.v[i]=Math.max(0,Math.min(100,s.v[i]))
+ s.diff=s.v.map((v,i)=>v===old[i]?'':labels[i]+fmt(v-old[i],i)).filter(Boolean).join('　')
+ if(!s.v[1])return finish(5)
+ if(s.turn>=32&&!qualified())return finish(4)
+ if(qualified())s.stage='defense'
+ else if(s.code>=2&&!s.offer){s.offer=true;s.stage='offer'}
+ else{s.stage='play';drawCard()}
+ render()
+}
+function graduate(){finish(s.papers>=5?2:s.turn<=14?1:s.turn>20?3:0)}
+function button(text,sub,fn){
+ const b=document.createElement('button')
+ b.className='pick'
+ for(const [tag,v] of [['b','ABC'[$('options').children.length]],['span',text],['small',sub]]){
+ let el=document.createElement(tag);el.textContent=v;b.append(el)}
+ b.onclick=fn;$('options').append(b)
+}
+function scene(tag,title,body){
+ $('tag').textContent=tag;$('title').textContent=title;$('body').textContent=body
+}
+function render(){
+ save('',s)
+ $('book').textContent='结局 '+Object.keys(collection).length+'/8'
+ $('play').hidden=s.end!==null;$('result').classList.toggle('show',s.end!==null)
+ if(s.end!==null){report();return}
+ paint(0)
+ $('date').textContent=s.turn===32?'第 8 年末':'博 '+(1+Math.floor(s.turn/4))+' · '+['秋季','冬季','春季','夏季'][s.turn%4]
+ $('mentor').textContent=mentors[s.m][0]+' 导师'
+ $('trait').textContent=mentors[s.m][1]
+ $('stats').replaceChildren()
+ s.v.forEach((v,i)=>{
+ const e=document.createElement('div')
+ e.innerHTML='<label>'+labels[i]+'<b>'+(i===2?'¥'+v:v+'%')+'</b></label><div class="track"><i style="width:'+Math.min(100,i===2?v/65:v)+'%;background:'+(i===1&&v<25?'#ff7575':colors[i])+'"></i></div>'
+ $('stats').append(e)
+ })
+ $('goal').textContent=(s.turn>=12?'✓':'○')+' 满 3 年　'+(s.papers>=3?'✓':'○')+' 录用 3 篇　'+(s.v[3]>=65?'✓':'○')+' 支持 ≥65'
+ $('paper').textContent='录用 '+s.papers+' 篇 · 拒稿 '+s.reject+' 次'
+ $('options').replaceChildren()
+ $('echo').textContent=s.echo
+ if(s.diff){let strong=document.createElement('strong');strong.textContent=s.diff;$('echo').append(strong)}
+ const resume=()=>{s.stage='play';drawCard();render()}
+ if(s.stage==='intro'){
+ scene(challenge===s.seed?'同局挑战 · 录取通知书':'录取通知书 · 博士新生','你抽到了「'+mentors[s.m][0]+'」',mentors[s.m][1]+' 每季选一次行动，扣 240 元生活费。论文进度满 100 自动投稿。精力归零就得休学，最晚第八年末答辩。')
+ button('接受录取，进组！','每季 3 个月',()=>{s.stage='play';render()})
+ button('再抽一位导师','新开一局',()=>start())
+ }else if(s.stage==='defense'){
+ scene('答辩资格已解锁','导师签字了！','你已经读了 '+duration()+'，录用 '+s.papers+' 篇。现在就交毕业材料，还是继续挑战五篇论文？')
+ button('提交终稿，申请毕业','领取报告',graduate)
+ if(s.turn<32)button('再做一个季度','继续冲刺',resume)
+ button('答辩后继续留组','接受博后邀请',()=>finish(7))
+ }else if(s.stage==='offer'){
+ scene('隐藏邀请','校招面试通过了','你在组里写的工具被一家软件公司看中了。对方问你，下个月能不能到岗？')
+ button('接下工作，离开实验室','结束学业',()=>finish(6))
+ button('继续读博，先拿学位','回到课题组',resume)
+ }else{
+ scene(s.turn>=20?'延期第 '+(s.turn-19)+' 季':'校园事件 · '+String(s.turn+1).padStart(2,'0'),s.card[0],s.card[1])
+ s.card.slice(2).forEach(a=>{
+ const i=[0,1,2,3].sort((i,j)=>Math.abs(a[j+2])/[30,15,1000,9][j]-Math.abs(a[i+2])/[30,15,1000,9][i])[0]
+ button(a[0],labels[i]+fmt(a[i+2],i),()=>choose(a))
+ })
+ }
+}
+function finish(id){
+ s.end=id
+ collection[id]=(collection[id]||0)+1
+ save('.book',collection)
+ render()
+}
+function report(){
+ const [name,desc]=endings[s.end]
+ $('status').textContent='';$('link').hidden=true
+ $('endTitle').textContent=name;$('summary').textContent=desc
+ $('status').textContent=s.echo
+ const p=document.createElement('canvas');p.width=900;p.height=1130
+ const c=p.getContext('2d')
+ c.fillStyle='#fff7de';c.fillRect(0,0,900,1130)
+ c.imageSmoothingEnabled=false;paint(1);c.drawImage(art,0,0,900,220)
+ function line(t,x,y,size,color=ink,align='left'){
+ c.fillStyle=color;c.font='bold '+size+'px "Microsoft YaHei",sans-serif';c.textAlign=align;c.fillText(t,x,y,790)}
+ line('导师，',46,94,46,'white');line('我想毕业！',46,157,52,gold)
+ line((s.nick||'有高人大学')+'   /   博士生涯鉴定报告',450,292,30,'#825635','center')
+ line(name,450,388,67,ink,'center')
+ line(desc,450,455,30,'#6e5149','center')
+ const stats=[['在读时长',duration()],['导师',mentors[s.m][0]],['论文录用',s.papers+' 篇'],['收到拒信',s.reject+' 封'],['剩余存款','¥ '+s.v[2]],['最后的精力',s.v[1]+'%']]
+ stats.forEach(([k,v],i)=>{let y=536+i*74;line(k,70,y,32,'#655973');line(v,830,y,35,ink,'right');c.fillStyle='#ded4b9';c.fillRect(70,y+20,760,2)})
+ line('你会读几年？',450,1009,36,'#984526','center')
+ line(location.hostname==='yougaoren.com'?'yougaoren.com/phd.html':'有高人 · 博士生涯模拟器',450,1071,33,ink,'center')
+ $('report').src=p.toDataURL()
+}
+function modal(title,html,fn){
+ $('heading').textContent=title;$('content').innerHTML=html
+ $('confirm').hidden=!fn;$('confirm').onclick=()=>{$('modal').close();fn()}
+ $('modal').showModal()
+}
+$('help').onclick=()=>modal('毕业要求','<p>满 3 年、录用至少 3 篇论文、导师支持度达到 65 即可答辩。第 8 年末仍未达标就会触发特殊结局。</p><p>每次行动过一个季度，右侧只提示一项主要影响。每季另扣 240 元生活费，钱不够会额外消耗 13 精力。精力归零将休学。</p><p>进度满 100 自动投稿。支持度越高，录用机会越大。拒稿扣 46 进度和 7 精力，下次录用机会增加。</p><p>本局导师 · '+mentors[s.m][0]+'。'+mentors[s.m][1]+'</p><p>当前进度和结局图鉴保存在本浏览器。键盘可按 A、B、C 选择。</p>')
+$('cancel').onclick=()=>$('modal').close()
+$('book').onclick=()=>modal('我的结局图鉴','<div id="archive"><div>'+endings.map(([n],i)=>collection[i]?'<span class="won">'+n+' × '+collection[i]+'</span>':'<span>未解锁 · 0'+(i+1)+'</span>').join('')+'</div></div><p>试试写工具、留组、速通或冲击五篇论文。图鉴只保存在这台设备上。</p>')
+$('reset').onclick=()=>modal('重新入学？','<p>当前进度会被替换，已收集的结局会保留。</p>',()=>start())
+$('retry').onclick=()=>start(s.seed)
+$('new').onclick=()=>start()
+$('sign').onclick=()=>{
+ modal('报告署名','<p>昵称只保存在本机和报告图中，留空可取消署名。</p><input id="nickname" maxlength="10" aria-label="昵称" placeholder="输入昵称，最多 10 个字">',()=>{
+ s.nick=$('nickname').value.trim();render()
+ })
+ $('nickname').value=s.nick||'';$('nickname').focus()
+}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='博士生涯-'+endings[s.end][0]+'.png';a.href=$('report').src;a.click();$('status').textContent='若未开始下载，可长按报告图片保存。'}
+$('share').onclick=async()=>{
+ if(location.hostname==='127.0.0.1'||location.protocol==='file:'){
+ $('status').textContent='本机试玩链接仅限这台电脑使用。';$('link').hidden=false;$('link').value=location.href.split('#')[0]+'#seed='+s.seed;$('link').select();return
+ }
+ const url=location.origin+location.pathname+'#seed='+s.seed
+ const text='我在《导师，我想毕业！》读了 '+duration()+'，解锁「'+endings[s.end][0]+'」。同一个导师，你能更快毕业吗？'
+ try{
+ if(navigator.share){await navigator.share({text,url});return}
+ await navigator.clipboard.writeText(text+' '+url);$('status').textContent='同局挑战链接已复制。'
+ }catch(e){if(e.name!=='AbortError'){$('link').hidden=false;$('link').value=text+' '+url;$('link').select()}}
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('modal').open||s.end!==null)return
+ let i=['KeyA','KeyB','KeyC'].indexOf(e.code)
+ if(i>=0)$('options').children[i]?.click()
+})
+function boot(){
+ const prior=load('',null)
+ if(prior){s=prior;render()
+ if(challenge&&challenge!==s.seed)modal('收到同局挑战','<p>开始好友的挑战会替换当前进度，保留结局图鉴。</p>',()=>start(challenge))
+ }else start(challenge)
+}
+boot()
+if(challenge)history.replaceState(null,"",location.pathname+location.search)
+let frame=0
+setInterval(()=>{if(!document.hidden&&s.end===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches)paint(++frame)},200)
+</script></body></html>
