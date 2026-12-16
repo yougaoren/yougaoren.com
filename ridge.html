@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffbf6">
+<title>有高人｜高人越岭 · 在线登山跑酷小游戏</title>
+<meta name="description" content="有高人（Yougaoren）推出原创像素小游戏《高人越岭》。戴上斗笠，穿过日出下的松林，跳过山石和树桩，挑战最远距离。电脑和手机打开即玩。">
+<link rel="canonical" href="https://yougaoren.com/ridge.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://yougaoren.com/ridge.html",
+  "name": "高人越岭",
+  "inLanguage": "zh-CN"
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffbf6;color:#0a1734;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(#f7f9ff,#fffdf9 38%,#fff3e0 75%);overflow:hidden}
+section{text-align:center;padding:clamp(26px,6svh,78px) 0 clamp(24px,5svh,70px)}
+.brand{display:flex;align-items:center;justify-content:center;gap:.22em;font-size:clamp(36px,min(6vw,6.4svh),64px)}
+.mark{width:1.75em;height:1.75em}
+h1{margin:0;font-size:1em;line-height:1.15;font-weight:900;letter-spacing:.075em;margin-right:-.075em}
+.motto{display:flex;justify-content:space-between;font-weight:700;font-size:.39em;line-height:1.2;margin-top:.21em}
+p{margin:clamp(18px,3svh,32px) 0 0;font-size:clamp(18px,2.6svh,26px);font-weight:500;letter-spacing:.4em;text-indent:.4em}
+.english{display:block;color:#69748a;font:500 clamp(10px,1.45svh,14px)/1.6 Arial,sans-serif;letter-spacing:.31em;text-indent:.31em;text-transform:uppercase;margin-top:6px}
+#game{flex:1;min-height:320px;position:relative;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+canvas{position:absolute;width:100%;height:100%;inset:0;image-rendering:pixelated}
+.hud{width:min(92%,1000px);margin:auto;display:flex;align-items:center;gap:clamp(10px,2vw,24px);position:relative;font-size:14px;border-top:1px solid #1c35551a;padding-top:14px}
+h2{margin:0 auto 0 0;font-size:18px;letter-spacing:2px;display:flex;align-items:center;gap:9px}
+svg.icon{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+h2 svg{color:#ef6a16}
+.counter{display:flex;align-items:center;gap:7px;font:bold 17px monospace;font-variant-numeric:tabular-nums}
+.record{color:#69748a}.record svg{color:#cb791d}
+button{color:inherit;background:none;border:0;cursor:pointer;font:inherit}
+button:focus-visible{outline:3px solid #ef751e;outline-offset:4px}
+#pause{width:40px;height:40px;display:grid;place-items:center;border:1px solid #15264726;border-radius:50%}
+#pause:disabled{visibility:hidden}
+#prompt{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+#state{font-weight:700;font-size:17px;margin-bottom:13px;text-shadow:0 1px 4px #fffcf6}
+#state:empty{margin:0}
+#start{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#102345;color:white;font-weight:600;letter-spacing:2px;font-size:16px;padding:14px 28px;border-radius:40px;box-shadow:0 5px 0 #07152c,0 9px 24px #243a6326}
+#start:hover{background:#223c66}#start:active{transform:translateY(3px)}
+#start:before{content:'';border:7px solid transparent;border-left:11px solid #ffa324;border-right:0}
+.help{position:absolute;bottom:5%;width:100%;text-align:center;font-size:14px;letter-spacing:1px;color:#fffaf0}
+.mobile{display:none}
+@media(pointer:coarse),(max-width:600px){.mobile{display:inline}.desktop{display:none}}
+@media(max-width:600px){section{padding:6svh 0 4svh}.hud{gap:12px;padding-top:10px}h2{font-size:15px;gap:5px;letter-spacing:1px}.counter{font-size:14px;gap:4px}#pause{width:34px;height:34px}#prompt{top:30%}.help{font-size:12px}#start{padding:12px 22px;font-size:15px}}
+@media(max-height:560px){section{display:flex;justify-content:center;align-items:center;gap:30px;padding:10px 0}.brand{font-size:26px}p{margin:0;font-size:15px}.english{font-size:9px;margin-top:1px}.hud{padding-top:3px}#game{min-height:245px}#start{padding:8px 16px;font-size:14px}#prompt{top:35%}.help{bottom:2%;font-size:11px}#state{font-size:13px;margin-bottom:3px}}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px max(4%,(100% - 940px)/2);gap:6px}
+header a{font-weight:700;color:inherit;text-decoration:none;font-size:15px}
+header a:hover{text-decoration:underline}
+header .brand{font-size:26px}
+@media(max-width:520px){header .brand{font-size:20px}header a{font-size:13px}header{padding:12px 4%}}
+dialog{color:inherit;text-align:center;border:2px solid;border-radius:22px;background:#fffaf0;box-shadow:0 7px var(--ink);width:min(92%,420px);padding:28px 20px}
+dialog::backdrop{background:#111e3d99;backdrop-filter:blur(4px)}
+#rankOpen,#seeRanks,#refresh,#closeRank,#publish{border:2px solid var(--ink);border-radius:12px;background:#ffdc66;padding:8px 12px;font-size:14px;box-shadow:0 2px var(--ink)}
+#rankOpen{padding:6px 8px}
+#dismiss{position:absolute;right:8px;top:6px;width:34px;height:34px;font-size:23px}
+#entry{border-top:1px dashed #c6bcae;margin:15px 0 8px;padding-top:14px}
+#entry small,#notice,#rankMsg{display:block;font-size:13px;line-height:1.7;margin:8px 0}
+#entry div{display:flex;gap:8px}
+#nick{flex:1;min-width:0;padding:9px;border:2px solid;border-radius:12px;color:inherit;font-size:16px}
+#publish:disabled{opacity:.6}
+#refresh,#seeRanks{background:white}
+#ranks{padding:18px 14px}
+#scores{max-height:50vh;overflow:auto;margin:14px 0;padding:0}
+#scores li{display:grid;grid-template-columns:32px 1fr auto;align-items:center;text-align:left;gap:6px;border-bottom:1px dashed #dacbb7;padding:10px 6px;font-size:15px}
+#scores li.mine{background:#ffebaa;border-radius:12px}
+#scores span{overflow-wrap:anywhere}
+#scores small{display:block;color:#62677a}
+#scores strong{font-variant-numeric:tabular-nums;color:#aa3906}
+#ranks button{margin:4px 6px}
+@media(max-width:520px){.bar{flex-wrap:wrap;gap:6px}#rankOpen{font-size:12px;padding:5px}#dialog{padding:15px 12px}.endbuttons{margin-top:14px}.endbuttons button{padding:10px 12px}}
+
+:root{--ink:#14203c}
+#again{background:#102345;color:white;border-radius:12px;padding:10px 18px;margin:8px;font-weight:bold}
+#scores li{font-weight:650}
+h3{font-size:24px;margin:10px 0}
+#dismiss{top:3px}
+#rankOpen:disabled{visibility:hidden}
+@media(max-width:390px){.hud{gap:6px}.counter{font-size:12px}h2 svg{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./">← 首页</a><div class="brand">
+<svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x1=".24" y1="0" x2=".66" y2=".95"><stop stop-color="#ffd300"/><stop offset=".48" stop-color="#ff9500"/><stop offset="1" stop-color="#ff4c00"/></linearGradient>
+<linearGradient id="peak" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ffe126"/><stop offset=".55" stop-color="#ffad00"/><stop offset="1" stop-color="#ff6100"/></linearGradient>
+</defs>
+<path fill="url(#sun)" d="M98 42C92 14 67-2 41 4 14 9-2 34 5 62 12 91 47 107 76 91 81 88 85 85 88 81 66 96 37 89 26 68 15 46 27 23 49 19 69 14 88 26 96 46 95 36 90 26 82 19 90 25 95 34 98 42Z"/>
+<path fill="url(#peak)" d="M25 69C40 65 53 45 63 40 74 34 84 63 100 69 83 68 75 55 65 56 54 57 42 71 25 69Z"/>
+</svg>
+<div><h1>有高人</h1><div class="motto" aria-label="高人不必远求"><span>高</span><span>人</span><span>不</span><span>必</span><span>远</span><span>求</span></div></div>
+</div>
+
+<button id="rankOpen">🏆 距离榜</button></header>
+<div id="game" role="region" aria-label="高人越岭，跳过山石和树桩">
+<canvas aria-hidden="true">《高人越岭》是有高人的像素登山跑酷小游戏。跳过山石和树桩，挑战最远距离。</canvas>
+<div class="hud">
+<h2><svg class="icon" viewBox="0 0 24 24"><path d="M1 20 8 8l3 5 5-10 7 17Z M13 9l3 2 2-2"/></svg>高人越岭</h2>
+<div class="counter record" title="本机最高纪录"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12v5c0 12-12 12-12 0Z M6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 17v4M8 21h8"/></svg><span id="best"></span></div>
+<div class="counter" id="score" aria-label="距离"></div>
+<button id="pause" aria-label="暂停" disabled><svg class="icon" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12M16 6v12"/></svg></button>
+</div>
+<div id="prompt"><div id="state" role="status"></div><button id="start">开始登山</button></div>
+<div class="help"><span class="desktop">空格键 / ↑ / 点击跳跃，避开山石和树桩　·　P 暂停</span><span class="mobile">轻触画面跳跃，避开山石和树桩</span></div>
+</div>
+</main>
+<dialog id="ranks" aria-labelledby="rankTitle">
+<h3 id="rankTitle">🏆 全站距离榜</h3>
+<small>前 50 名 · 同名只留最远距离</small>
+<div id="rankMsg" role="status"></div><ol id="scores"></ol>
+<button id="refresh">刷新</button><button id="closeRank">返回游戏</button>
+</dialog>
+<dialog id="dialog" aria-labelledby="title"><button aria-label="关闭结算" id="dismiss" autofocus>×</button><div id="message"></div><h3 id="title"></h3><div id="result"></div>
+<form id="entry" hidden>
+<div><input id="nick" aria-label="上榜昵称" autocomplete="off" required maxlength="12" placeholder="输入昵称（可跳过）"><button id="publish">公开上榜</button></div>
+<small>公开昵称和越岭距离。<br>同名只留最远距离，请勿填写真实姓名或联系方式。</small>
+</form>
+<div id="notice" role="status"></div><button id="seeRanks">🏆 查看全站距离榜</button><button id="again">再来一次</button></dialog>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), game=el('game'), canvas=document.querySelector('canvas')
+let ctx=canvas.getContext('2d'),layers=[]
+const promptBox=el('prompt'), start=el('start'), pause=el('pause'), score=el('score'), best=el('best')
+let width,height,scale,W,H,floorX,ground,mode='ready',distance=0,record=0,lift=0,obstacles=[],last=0,frame=0
+const key='yougaoren.ridge.best.v1'
+try{record=Math.max(0,parseInt(localStorage.getItem(key),10)||0)}catch{}
+const meters=()=>Math.floor(distance/12)
+const display=n=>String(n).padStart(5,'0')+' m'
+function updateHUD(){score.textContent=display(meters());best.textContent=display(record)}
+function resize(){
+ const old=floorX
+ width=game.clientWidth;height=game.clientHeight
+ scale=Math.min(1.55,Math.min(width/540,Math.max(.72,width/840)),height/320)
+ W=width/scale;H=height/scale
+ floorX=Math.min(W*.19,Math.max(100,(W-910)/2+105))
+ ground=Math.round(H*.82)
+ layers=[]
+ const dpr=Math.min(2,window.devicePixelRatio||1)
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+ if(old)for(const o of obstacles)o.x+=floorX-old
+ if(mode==='ready')obstacles=[{x:floorX+Math.min(550,(W-floorX)*.78),w:36,h:32,kind:0}]
+ draw()
+}
+function rect(x,y,w,h,color){
+ ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)
+}
+const navy='#142440'
+function tree(x,y,h,c){
+ const u=h/14
+ rect(x-u*.5,y-h,u,h,c)
+ for(let j=0;j<3;j++)for(let k=0;k<5;k++){
+ const half=(1+Math.floor(k*.8)+j)*u*.75
+ rect(x-half,y-h+(j*3+k)*u,2*half,Math.ceil(u+1),c)
+ }
+}
+function layer(index,period,speed,paint){
+ if(!layers[index]){
+  const tile=document.createElement('canvas')
+  tile.width=period;tile.height=ground
+  const main=ctx
+  ctx=tile.getContext('2d')
+  paint()
+  ctx=main;layers[index]=tile
+ }
+ ctx.imageSmoothingEnabled=false
+ for(let x=-Math.floor(distance*speed)%period;x<W;x+=period)ctx.drawImage(layers[index],x,0)
+}
+function terrain(){
+ const t=distance, sunX=W*(width<600 ? .79 : .735), sunY=ground-H*.385, r=Math.min(48,H*.105)
+ const sky=ctx.createLinearGradient(0,0,0,ground)
+ sky.addColorStop(0,'rgba(255,246,224,0)');sky.addColorStop(.8,'#ffe2bb');sky.addColorStop(1,'#fff1d8')
+ rect(0,0,W,ground,sky)
+ const glow=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,r*2.8)
+ glow.addColorStop(0,'#ffb850aa');glow.addColorStop(1,'#ffb85000')
+ rect(0,0,W,ground,glow)
+ for(let i=-r;i<r;i+=3){
+ const a=Math.sqrt(r*r-i*i)
+ rect(sunX-a,sunY+i,2*a,3.6,i<0?'#ffad36':'#ff9333')
+ }
+ for(let i=0;i<6;i++){
+ const x=(W*(i+.12)/5-t*.045+W*5000)%W-40, y=ground-H*(.56-.055*(i%4))
+ rect(x,y,76,4,'#fffdf5');rect(x+15,y-5,41,6,'#fffdf5');rect(x+26,y-10,20,6,'#fffdf5')
+ }
+ for(let i=0;i<3;i++){
+ const x=sunX-r*1.55-i*21,y=sunY-45+[0,-12,5][i]
+ for(let j=0;j<5;j++)rect(x+j*3,y+(2-Math.abs(j-2))*1.7,3,2.5,'#796d74')
+ }
+ const ridges=[
+ [0,44,71,42,52,20,33,5,36,24,66,83,46,58,20,0],
+ [48,20,36,0,27,46,18,35,73,48,35,21,44,70,87,48],
+ [21,50,67,53,24,49,13,27,18,35,62,29,13,29,7,21]]
+ const colors=['#efc1ab','#ccaeb1','#969bb3']
+ for(let i=0;i<3;i++){
+ const arr=ridges[i], step=Math.max(62,Math.round(W/12))
+ layer(i,15*step,[.045,.095,.17][i],()=>{
+ for(let x=0;x<15*step;x+=4){
+ const pos=x/step, j=Math.floor(pos)%15
+ const h=arr[j]+(arr[j+1]-arr[j])*(pos%1)+2*Math.sin(pos*26)+2*Math.sin(pos*51)
+ const y=ground-H*(.23-i*.073)-h*Math.min(1,H/410)
+ rect(x,y,4.6,ground-y+1,colors[i])
+ if(i===2&&x%24===0)tree(x,y+4,13+8*Math.sin(pos*7),colors[i])
+ }})}
+ for(let i=0;i<2;i++){
+ const col=i?'#435774':'#687b9a'
+ layer(3+i,19*60,[.26,.48][i],()=>{
+ for(let j=-2;j<=62;j++){
+ const x=j*19,h=(.5+.5*Math.cos(j*.21+i*4))*(i?32:51)+8
+ tree(x,ground+5,h+(i?7:22)+8*Math.sin(j*8),col)
+ rect(x-10,ground-h*.42,21,h+3,col)
+ }})}
+ rect(0,ground,W,H-ground+2,'#192c49')
+ rect(0,ground,W,5,'#f8b05a');rect(0,ground+5,W,5,'#a96249')
+ for(let j=Math.floor(t/25);j<(t+W)/25+1;j++){
+ const x=j*25-t
+ rect(x,ground+12+(j*29%15),4+j%10,3,'#334765')
+ if(j%3===0)rect(x,ground+4,12,3,'#e18c4c')
+ }
+}
+const sprite=[
+ '      kkkk    ',
+ '     kyyyyk   ',
+ '    kyooyyok  ',
+ '   kyooyyyook ',
+ '  kyyyyyyyyyyk',
+ '  kkkkkkkkkkkk',
+ '     kksssksk ',
+ '    kkspssksk ',
+ '     kkssspk  ',
+ '    krrrrrk   ',
+ '    kyoookk   ',
+ '   kbyyookk   ',
+ '   kbyyoook   ',
+ '   kkkkookk   ',
+ '    kkkkkk    ']
+const palette={k:'#0e1c37',s:'#ffda9b',p:'#e68b56',y:'#ffcb46',o:'#ff8b18',r:'#ec4623',b:'#406184'}
+function runner(){
+ const phase=distance/14,run=mode==='running',air=lift>0
+ const stride=air?1:run?Math.sin(phase):.34
+ const y=ground-lift-(run&&!air?Math.abs(stride)*3:0)
+ rect(floorX-20,ground-2,40,4,'#29395266')
+ ctx.save();ctx.translate(Math.round(floorX),Math.round(y))
+ for(const dir of [-1,1]){
+ const foot=dir*stride*13, up=air?(dir===1?11:5):run?Math.max(0,dir*Math.cos(phase))*8:0
+ rect(-7,-22,15,9,navy)
+ rect(foot*.5-6,-16-up*.4,11,8,navy)
+ rect(foot-5,-12-up,10,10,navy)
+ rect(foot-5,-5-up,14,5,navy)
+ rect(foot-3,-6-up,9,3,'#ad6b47')
+ }
+ for(let i=0;i<7;i++){
+ const flutter=run?Math.sin(i*.9-phase*.65)*3:Math.sin(i)*2
+ rect(-7-i*4,-30+flutter-i*.7,5,7,i>4?'#f35923':'#d93620')
+ }
+ sprite.forEach((line,row)=>{for(let j=0;j<line.length;j++){
+ const color=palette[line[j]]
+ if(color)rect((j-7)*3,-58+row*3,3.35,3.35,color)
+ }})
+ rect(-4,-27,10,10,navy)
+ rect(-3-stride*7,-22,9,9,navy)
+ rect(-1-stride*7,-21,6,6,'#ffbb3d')
+ ctx.restore()
+}
+function rock(o){
+ const {x,w,h}=o,y=ground-h
+ if(o.kind===1){
+ rect(x+3,y,w-6,h,navy);rect(x+7,y+5,w-14,h-5,'#874638')
+ rect(x+10,y+9,4,h-11,'#cd7851');rect(x,y,w,9,navy);rect(x+4,y+2,w-8,4,'#ffc06c')
+ rect(x-3,ground-7,w+6,7,navy)
+ }else{
+ for(let i=0;i<5;i++){
+ const b=[.27,.14,.07,.02,0][i]*w
+ rect(x+b,y+h*i/5,w-2*b,Math.ceil(h/5)+1,navy)
+ }
+ rect(x+w*.28,y+4,w*.42,5,'#b3a1a0');rect(x+w*.16,y+9,w*.25,6,'#7e829b')
+ rect(x+5,y+h*.55,w*.18,h*.34,'#525b75')
+ }
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);terrain();obstacles.forEach(rock);runner()
+}
+function setMode(next){
+ el('rankOpen').disabled=next==='running'
+ mode=next;promptBox.hidden=mode==='running';pause.disabled=mode!=='running'
+ start.textContent=mode==='over'?'再来一次':mode==='paused'?'继续登山':'开始登山'
+ el('state').textContent=mode==='over'?'本次越岭 '+meters()+' 米':mode==='paused'?'已暂停':''
+ cancelAnimationFrame(frame)
+ if(mode==='running'){last=performance.now();frame=requestAnimationFrame(loop)}
+ else draw()
+}
+const $=el,api="https://script.google.com/macros/s/AKfycbySRZBuGxDOUXliHEAwrqLND2Bj1T_47DI0eMdY2eYa6g5fqF4O0uxqbm1k0Ta1Qjck/exec"
+let seed,points,sim,acc=0,press=false
+function ridgeRun(seed){
+ let rng=seed
+ const random=()=>((rng=(Math.imul(rng,1664525)+1013904223)>>>0)/4294967296)
+ const s={ticks:0,distance:0,lift:0,velocity:0,buffer:0,rocks:[{x:500,w:36,h:32,kind:0}]}
+ s.step=function(press){
+  const dt=1/120,speed=Math.min(300+(++s.ticks)/20,520),dx=speed*dt
+  if(press)s.buffer=16
+  if(s.buffer>0&&s.lift===0){s.velocity=586;s.buffer=0}
+  if(s.buffer>0)s.buffer--
+  s.lift=Math.max(0,s.lift+s.velocity*dt-860*dt*dt)
+  s.velocity=s.lift>0?s.velocity-1720*dt:0
+  s.distance+=dx
+  for(const o of s.rocks){
+   o.x-=dx
+   if(o.x<8&&o.x+o.w>-8&&s.lift+4<o.h)return true
+  }
+  if(s.rocks[0].x+s.rocks[0].w < -1800)s.rocks.shift()
+  let tail=s.rocks[s.rocks.length-1]
+  while(tail.x<1800){
+   const kind=random()<.4?1:0
+   tail={x:tail.x+Math.min(520,speed+6*tail.x/speed)*(1.08+random()*.64)+44,w:kind?29:36+Math.floor(random()*16),h:kind?44:30+Math.floor(random()*10),kind}
+   s.rocks.push(tail)
+  }
+  return false
+ }
+ return s
+}
+let moves=[],loading=0
+async function requestScore(data){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),16000)
+ try{
+  const response=await fetch(api,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',...(data?{method:'POST',body:JSON.stringify(data)}:{})})
+  const result=await response.json()
+  if(!response.ok||!Array.isArray(result.rows))throw Error(result.error||'network')
+  return result
+ }finally{clearTimeout(timer)}
+}
+async function showRanks(){
+ const token=++loading
+ if(!$('ranks').open)$('ranks').showModal()
+ $('scores').replaceChildren()
+ $('rankMsg').textContent='正在读取成绩…'
+ $('refresh').disabled=true
+ try{
+  const {rows}=await requestScore()
+  if(token!==loading)return
+  $('rankMsg').textContent=rows.length?'':'还没人上榜，来拿首个冠军吧！'
+  rows.forEach((r,i)=>{
+   const li=document.createElement('li'),name=document.createElement('span'),score=document.createElement('strong')
+   li.append(['🥇','🥈','🥉'][i]||String(i+1))
+   name.textContent=r.name
+   score.textContent=r.points+' 米'
+   li.append(name,score)
+   if(r.name.toLowerCase()===$('nick').value.trim().toLowerCase())li.className='mine'
+   $('scores').append(li)
+  })
+  $('scores').scrollTop=0
+ }catch{if(token===loading)$('rankMsg').textContent='暂时连不上高分榜，请稍后刷新。'}
+ finally{if(token===loading)$('refresh').disabled=false}
+}
+$('rankOpen').onclick=$('seeRanks').onclick=$('refresh').onclick=showRanks
+$('closeRank').onclick=()=>$('ranks').close()
+try{$('nick').value=localStorage.getItem('ygr.nickname')||''}catch{}
+$('entry').onsubmit=async e=>{
+ e.preventDefault()
+ if(mode!=='over'||!points||$('publish').disabled)return
+ const name=$('nick').value.trim(),round=moves
+ if(!/^[A-Za-z0-9一-鿿_-]{1,12}$/.test(name)||!/[A-Za-z一-鿿]/.test(name)||/[0-9]{7}/.test(name)){
+  $('notice').textContent='用 1–12 个汉字、字母、数字、下划线或短横线，含汉字或字母，避免连续 7 位数字。'
+  return
+ }
+ $('nick').disabled=$('publish').disabled=true
+ $('notice').textContent='正在核对成绩…'
+ try{
+  const {rank,kept}=await requestScore({name,points,seed,moves})
+  if(round!==moves)return
+  try{localStorage.setItem('ygr.nickname',name)}catch{}
+  $('notice').textContent=rank?(kept?'同名已有相同或更高成绩，保留原纪录':'上榜成功')+' · 全站第 '+rank+' 名':'本局未进前 50 名，再来挑战吧！'
+  $('entry').hidden=true
+ }catch(err){
+  if(round===moves){
+   $('notice').textContent=err.message==='invalid'?'本局未通过计分校验，请再玩一局。':'暂时无法确认上榜，请稍后重试。'
+   $('nick').disabled=$('publish').disabled=false
+  }
+ }
+}
+
+$('dismiss').onclick=()=>$('dialog').close()
+$('again').onclick=()=>{$('dialog').close();action()}
+function finish(){
+ points=meters()
+ record=Math.max(record,points)
+ try{localStorage.setItem(key,String(record))}catch{}
+ updateHUD();setMode('over')
+ $('title').textContent='越过 '+points+' 米'
+ $('result').textContent='本机最远 '+record+' 米'
+ $('nick').disabled=$('publish').disabled=false
+ $('entry').hidden=moves.length>4500||sim.ticks>216000
+ $('notice').textContent=$('entry').hidden?'超出回放容量，仅保留本机纪录。':''
+ $('dialog').showModal()
+}
+function action(){
+ if(mode==='paused'){setMode('running');return}
+ if(mode!=='running'){
+ distance=lift=acc=0
+ seed=crypto.getRandomValues(new Uint32Array(1))[0]||1
+ moves=[];sim=ridgeRun(seed)
+ updateHUD();setMode('running')
+ }
+ press=true
+}
+function loop(now){
+ acc+=Math.max(0,Math.min(.08,(now-last)/1000));last=now
+ const before=meters()
+ let hit=false
+ while(acc>=1/120&&!hit){
+  if(press)moves.push(sim.ticks)
+  hit=sim.step(press)
+  press=false;acc-=1/120
+ }
+ distance=sim.distance;lift=sim.lift
+ obstacles=sim.rocks.map(o=>({...o,x:o.x+floorX}))
+ if(hit)return finish()
+ if(meters()!==before)score.textContent=display(meters())
+ draw();frame=requestAnimationFrame(loop)
+}
+function suspend(){if(mode==='running')setMode('paused')}
+pause.onclick=()=>{pause.blur();suspend()}
+start.onclick=()=>{start.blur();action()}
+game.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||e.target.closest('button'))return
+ action()
+})
+document.addEventListener('keydown',e=>{
+ if($('dialog').open||$('ranks').open||e.target.closest('a,#rankOpen'))return
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(['Space','ArrowUp','KeyP','Escape'].includes(e.code)){
+ e.preventDefault();if(e.repeat)return
+ if(e.code==='KeyP'||e.code==='Escape'){if(mode==='paused')action();else suspend()}
+ else if(e.code==='Space'&&document.activeElement===pause)suspend()
+ else action()
+ }
+})
+window.addEventListener('blur',suspend)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
+window.addEventListener('resize',resize)
+updateHUD();resize()
+</script>
+</body>
+</html>
