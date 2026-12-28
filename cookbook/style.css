@@ -6,3 +6,5 @@
 #category{display:none}.bar select{max-width:100%}.hero img{height:auto}.hero h1{overflow-wrap:anywhere}
 @media(max-width:760px){
 #category{display:block}.tools:where(nav){display:none}.bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 12px}.bar input{grid-column:1/-1;padding:10px 14px}.bar select{width:100%;font-size:13px;padding:9px 7px}.guide{margin:12px 0;padding:10px 14px;font-size:14px}summary{line-height:1.45}header{margin-bottom:16px}#stats{margin:10px 0}main>p{font-size:14px}.row{gap:5px}.row .btn,.row button{padding:7px 8px;font-size:12px}.row .tools{gap:4px}.hero{margin:19px 0}.hero .note{font-size:11px}}
+
+.kidlink{margin-top:12px;background:#ffe5b6;color:#663516;font-weight:650;font-size:14px;border-color:#edce95}.guide.child{background:#fff0d8;margin:16px 0}.child>p{font-size:15px}.child>details{margin-top:10px}

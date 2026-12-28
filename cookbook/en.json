@@ -3533,5 +3533,617 @@
    "",
    "Two additions give the broth a seasoned base and a fresh peppery aroma at the end."
   ]
+ },
+ {
+  "name": "Pumpkin Chicken Rice",
+  "items": [
+   "Freshly cooked soft rice 120 g",
+   "peeled pumpkin 80 g",
+   "ground skinless chicken thigh 60 g",
+   "oil 1 tsp",
+   "water 100 ml"
+  ],
+  "steps": [
+   "Thinly slice the pumpkin. Loosen chicken with 1 tbsp of the measured water.",
+   "Warm oil on low. Press chicken into fine crumbs and cook about 3 minutes.",
+   "Add pumpkin, remaining water and rice. Bring to a boil and simmer covered for about 10 minutes, stirring halfway.",
+   "Check chicken is cooked through. Mash pumpkin through rice and stir to release heat."
+  ],
+  "why": [
+   "Thin slices soften quickly enough to finish alongside cooked rice.",
+   "Breaking meat up early prevents tough clumps from forming."
+  ],
+  "fix": "If dry, add a spoonful of hot water and steam until grains yield under a spoon."
+ },
+ {
+  "name": "Tomato & Beef Rice",
+  "items": [
+   "Freshly cooked soft rice 120 g",
+   "lean ground beef 60 g",
+   "ripe tomato 150 g",
+   "minced onion 10 g",
+   "oil 1 tsp",
+   "water 60 ml"
+  ],
+  "steps": [
+   "Blanch, peel and core the tomato. Crush into small pieces.",
+   "Soften onion in oil over medium-low for 2 minutes. Add beef and break it up for 3 minutes.",
+   "Cook tomato until juicy. Add water and rice. Simmer partly covered about 8 minutes, stirring along the bottom.",
+   "Check beef is fully cooked with no firm lumps. Serve warm when rice lifts loosely on a spoon."
+  ],
+  "why": [
+   "Peeling prevents long curls of skin that are hard to chew.",
+   "Softened onion gives natural sweetness to balance the tomato."
+  ],
+  "fix": "Balance excess tartness with a spoonful of cooked mashed pumpkin."
+ },
+ {
+  "name": "Salmon & Broccoli Rice",
+  "items": [
+   "Skinless salmon fillet 60 g",
+   "broccoli 50 g",
+   "freshly cooked soft rice 120 g",
+   "water 60 ml"
+  ],
+  "steps": [
+   "Feel along the fillet and remove pin bones. Lay flat on a shallow plate.",
+   "Steam about 10–12 minutes until cooked through. Flake carefully and check again for bones.",
+   "Boil tender broccoli tops about 5 minutes until easily mashed and snip finely.",
+   "Boil rice with water. Fold in fish and greens, cook 2 minutes and serve loosely."
+  ],
+  "why": [
+   "A boneless label cannot replace checking each portion.",
+   "Cooked flakes separate naturally, revealing small bones missed earlier."
+  ],
+  "fix": "Loosen dry rice with hot water. Avoid tight rice balls."
+ },
+ {
+  "name": "Shiitake Pork Congee",
+  "items": [
+   "Rice 35 g",
+   "ground pork 50 g",
+   "fresh shiitakes 30 g",
+   "water 450 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Rinse rice. Boil with 400 ml water and simmer partly covered 25 minutes, stirring occasionally.",
+   "Remove tough stems, mince caps and simmer in congee about 8 minutes.",
+   "Loosen pork with remaining water. Stir into congee gradually.",
+   "Cook about 6 minutes more until pork is cooked through and grains split. Add oil and cool to warm."
+  ],
+  "why": [
+   "A lid left ajar lets foam escape. Keep watching for boilovers.",
+   "Stems stay fibrous even after simmering. Finely chopped caps are softer."
+  ],
+  "fix": "Congee thickens as it cools. Stir in boiled water until it slips from a spoon."
+ },
+ {
+  "name": "Chinese Yam & Millet Porridge",
+  "items": [
+   "Millet 35 g",
+   "peeled Chinese yam 80 g",
+   "water 400 ml"
+  ],
+  "steps": [
+   "Rinse millet in a fine sieve. Cut peeled Chinese yam into small thin slices.",
+   "Sprinkle millet into boiling water. Simmer 15 minutes with the lid ajar.",
+   "Add yam and simmer about 15 minutes, stirring the base every few minutes.",
+   "Check yam is fully tender. Crush each slice and cool until warm with a flowing texture."
+  ],
+  "why": [
+   "Pre-peeled yam is easier to handle because its surface is slippery.",
+   "Millet foams quickly. Venting the lid reduces spills."
+  ],
+  "fix": "Add hot water gradually and simmer to loosen. Avoid sticky balls."
+ },
+ {
+  "name": "Carrot Egg Noodles",
+  "items": [
+   "Unsalted wheat noodles 40 g",
+   "egg 1",
+   "carrot 40 g",
+   "water 350 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Peel and finely grate carrot. Break noodles short and beat egg.",
+   "Cook carrot in oil on low for 1 minute. Add water, boil and simmer 5 minutes.",
+   "Cook noodles per packet until tender. Snip any long strands with clean scissors.",
+   "Stream egg into simmering broth. Stir once it sets, bring back to a boil and cook through. Cool before serving."
+  ],
+  "why": [
+   "Grating removes hard round slices and speeds softening.",
+   "Carrot needs a head start so noodles don't turn mushy."
+  ],
+  "fix": "Divide large egg ribbons with a spoon and stir before testing temperature."
+ },
+ {
+  "name": "Creamy Pumpkin Pasta",
+  "items": [
+   "Tiny wheat pasta 45 g",
+   "peeled pumpkin 100 g",
+   "pasteurized milk 60 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Thinly slice pumpkin and steam 12–15 minutes until it collapses under a spoon.",
+   "Boil pasta separately until soft throughout. Reserve 2 tbsp pasta water and drain.",
+   "Mash pumpkin and gradually mix in milk. Heat gently until small bubbles appear.",
+   "Stir in pasta and oil for 2 minutes. Split larger pieces and cool before serving."
+  ],
+  "why": [
+   "Steaming limits excess water and makes sauce thickness easier to control.",
+   "A tender center is easier for a toddler to chew than firm al dente pasta."
+  ],
+  "fix": "Stir in reserved cooking water a spoonful at a time if pasta sticks together."
+ },
+ {
+  "name": "Spinach Pork Wontons",
+  "items": [
+   "Wheat wonton wrappers 10",
+   "ground pork 60 g",
+   "spinach leaves 40 g",
+   "water 1 tbsp"
+  ],
+  "steps": [
+   "Blanch spinach leaves for 1 minute, drain and snip finely.",
+   "Stir water into pork in one direction until sticky. Fold in greens and divide into ten.",
+   "Center a little filling on each wrapper. Moisten edges, press out air, fold and seal.",
+   "Cook in gently boiling water about 6–8 minutes. Check filling reaches 75°C. Cut each wonton into small pieces and cool."
+  ],
+  "why": [
+   "Snipping long fibers distributes leaves through the pork.",
+   "A tacky filling holds water and stays moist during cooking."
+  ],
+  "fix": "Lower the heat if wrappers split. Cook loose filling fully and never serve whole wontons."
+ },
+ {
+  "name": "Tomato Drop Noodle Soup",
+  "items": [
+   "Tomato 120 g",
+   "plain wheat flour 40 g",
+   "water about 320 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Peel, core and crush tomato. Cook with oil over medium-low for 3 minutes until juicy.",
+   "Spread flour in a wide bowl. Stir in about 20 ml water drop by drop to form tiny damp flakes.",
+   "Add 300 ml water to tomato. Bring to a boil and scatter in flakes while stirring.",
+   "Simmer about 6–8 minutes. Split the largest flake and check for dry flour. Crush any lumps and cool."
+  ],
+  "why": [
+   "Crushing tomatoes releases sweet juices into the broth.",
+   "Pouring too fast creates heavy lumps with uncooked centers."
+  ],
+  "fix": "Split large lumps and simmer longer. Floating alone does not indicate doneness."
+ },
+ {
+  "name": "Chicken & Vegetable Noodle Stew",
+  "items": [
+   "Unsalted wheat noodles 40 g",
+   "ground chicken 50 g",
+   "carrot 30 g",
+   "zucchini 50 g",
+   "water 300 ml",
+   "oil 1 tsp"
+  ],
+  "steps": [
+   "Grate carrot and peeled zucchini into short shreds. Break noodles short.",
+   "Cook chicken in oil over medium-low for 3 minutes, breaking it up. Stir in carrot for 1 minute.",
+   "Bring water to a boil in the pan. Cook noodles per packet, adding zucchini for the last 4 minutes.",
+   "Once chicken is fully cooked and vegetables and noodles break easily, leave some broth and cool."
+  ],
+  "why": [
+   "Short shreds fit on a spoon without trailing strands.",
+   "Separating the meat first prevents dense balls forming in broth."
+  ],
+  "fix": "If noodles are firm and broth runs low, add boiling water and simmer gently."
+ },
+ {
+  "name": "Steamed Carrot & Pork Patty",
+  "items": [
+   "Lean ground pork 100 g",
+   "carrot 40 g",
+   "cornstarch 1 tsp",
+   "water 2 tbsp",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Finely grate peeled carrot. Boil 3 minutes and drain.",
+   "Mix pork with starch, stir in water in two additions and fold in carrot and oil.",
+   "Spread 1 cm thick in a shallow dish with a thinner center. Steam over medium for about 15 minutes.",
+   "Check center reaches 75°C. Break into soft crumbs, moisten with cooking juices and cool."
+  ],
+  "why": [
+   "Precooking carrot prevents hard flecks in cooked pork.",
+   "Adding water gradually helps the meat retain moisture."
+  ],
+  "fix": "Crumble firm patties, add a spoon of hot water and steam covered for 2 minutes."
+ },
+ {
+  "name": "Zucchini Chicken Cakes",
+  "items": [
+   "Ground chicken thigh 100 g",
+   "zucchini 80 g",
+   "cornstarch 2 tsp",
+   "oil 1 tsp",
+   "water 3 tbsp"
+  ],
+  "steps": [
+   "Peel and finely grate zucchini. Gently squeeze out dripping liquid.",
+   "Mix with chicken and starch. Spoon four thin patties onto an oiled nonstick pan.",
+   "Cook over medium-low for 2 minutes per side. Reduce heat, add water at the edge and cover for about 6 minutes.",
+   "Verify 75°C inside. Break up and remove any tough edges."
+  ],
+  "why": [
+   "Some remaining vegetable juice keeps lean meat moist.",
+   "Thin spooned cakes heat evenly without a dense round center."
+  ],
+  "fix": "If cakes break, simmer the crumbles thoroughly and serve with rice."
+ },
+ {
+  "name": "Potato Beef Cakes",
+  "items": [
+   "Potato 120 g",
+   "lean ground beef 80 g",
+   "minced onion 15 g",
+   "oil 1 tsp",
+   "water 3 tbsp"
+  ],
+  "steps": [
+   "Peel and slice potato thinly. Steam about 15 minutes and mash hot.",
+   "Soften onion gently in half the oil, then break up and cook beef thoroughly.",
+   "Mix with potato, adding water as needed. Shape into flat cakes about 1 cm thick.",
+   "Warm in remaining oil about 2 minutes per side until piping hot inside. Break apart and cool."
+  ],
+  "why": [
+   "Hot potato mashes easily without blending into glue.",
+   "Precooking beef avoids toughening the outside while waiting for the middle."
+  ],
+  "fix": "Loosen dry cakes with warm water and avoid compressing into sticky balls."
+ },
+ {
+  "name": "Tofu Chicken Patties",
+  "items": [
+   "Firm tofu 100 g",
+   "ground chicken 80 g",
+   "finely grated carrot 20 g",
+   "cornstarch 1 tsp",
+   "oil 1 tsp"
+  ],
+  "steps": [
+   "Drain and crumble tofu. Boil grated carrot until soft and drain.",
+   "Stir chicken and starch until tacky before adding tofu, carrot and oil.",
+   "Spread as thin patties on a shallow plate and steam over medium about 15 minutes.",
+   "Check center reaches 75°C. Crumble with the cooked juices and check temperature before serving."
+  ],
+  "why": [
+   "Tofu breaks up dense chicken fibers for softer bites.",
+   "Tacky chicken helps the tofu mixture hold together."
+  ],
+  "fix": "If too wet to shape, steam as a thin layer until fully cooked and spoon apart."
+ },
+ {
+  "name": "Sole in Fresh Tomato Sauce",
+  "items": [
+   "Skinless sole fillet 90 g",
+   "ripe tomato 150 g",
+   "minced onion 10 g",
+   "water 60 ml",
+   "oil 1 tsp"
+  ],
+  "steps": [
+   "Thaw fully, feel for and remove bones, blot and snip into small slices.",
+   "Peel, core and crush tomato. Soften onion in oil on low, add tomato and cook 4 minutes.",
+   "Add water and boil. Lower to a simmer, separate fish slices and cook through for about 4–6 minutes.",
+   "Once opaque and flaky throughout, flake each piece, recheck for bones and cool with sauce."
+  ],
+  "why": [
+   "Removing thawing liquid helps the sauce keep its flavor.",
+   "Softening tomato first avoids overcooking delicate fish."
+  ],
+  "fix": "If fully cooked fish is dry, flake it finely and moisten with cooked sauce."
+ },
+ {
+  "name": "Minced Shrimp & Tofu Egg Custard",
+  "items": [
+   "Peeled deveined shrimp 40 g",
+   "soft tofu 70 g",
+   "egg 1",
+   "lukewarm water 75 ml"
+  ],
+  "steps": [
+   "Check for shell, boil shrimp until opaque throughout, then mince with clean utensils.",
+   "Drain and mash tofu. Spread thinly in a shallow bowl with the minced shrimp.",
+   "Whisk egg with lukewarm water. Pour into bowl and cover with a heatproof saucer.",
+   "Steam over medium-low about 12–16 minutes until fully set. Spoon apart, stir and cool."
+  ],
+  "why": [
+   "Whole shrimp are springy. Fine mince is easier to chew.",
+   "A shallow layer avoids a cold pocket of tofu in the middle."
+  ],
+  "fix": "If the center is runny, continue steaming covered in 2-minute intervals until set."
+ },
+ {
+  "name": "Broccoli Cod Cakes",
+  "items": [
+   "Skinless cod fillet 80 g",
+   "broccoli 40 g",
+   "potato 100 g",
+   "oil 1 tsp"
+  ],
+  "steps": [
+   "Steam peeled potato slices about 15 minutes and mash. Boil broccoli tops about 5 minutes, drain and mince.",
+   "Remove bones. Steam fish separately about 10 minutes until cooked through, then flake and recheck for bones.",
+   "Mix fish, broccoli and potato. Flatten into thin cakes with a spoon.",
+   "Heat through in a lightly oiled pan about 2 minutes per side on low. Break into small soft flakes and cool."
+  ],
+  "why": [
+   "Mashed potato binds flakes without a hard breadcrumb crust.",
+   "Checking plain flakes before mixing makes fine bones easier to spot."
+  ],
+  "fix": "Mash in a little hot water if dry. Discard hard edges."
+ },
+ {
+  "name": "Steamed Winter Melon with Pork",
+  "items": [
+   "Peeled winter melon 150 g",
+   "ground pork 60 g",
+   "cornstarch 1 tsp",
+   "water 1 tbsp",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Remove seeds and tough rind. Spread small thin slices in a rimmed plate.",
+   "Mix pork with starch and water, fold in oil and scatter loosely over melon.",
+   "Steam over medium 15–18 minutes, checking pork reaches 75°C.",
+   "When translucent and tender, mash melon and separate pork. Moisten with juices and cool."
+  ],
+  "why": [
+   "A rim catches the liquid the melon releases during steaming.",
+   "A loose layer lets heat reach the pork and limits dense clumps."
+  ],
+  "fix": "Remove cooked pork if melon is firm and steam melon another 3 minutes."
+ },
+ {
+  "name": "Shiitake Egg Custard",
+  "items": [
+   "Egg 1",
+   "fresh shiitakes 25 g",
+   "lukewarm water 75 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Remove tough stems and mince the caps finely.",
+   "Cook mushrooms gently in oil for 2 minutes. Add 1 tbsp water, cover for 3 minutes until soft and cool briefly.",
+   "Whisk egg with lukewarm water, skim bubbles, stir in mushrooms and cover in a shallow bowl.",
+   "Steam over medium-low about 12–15 minutes until set throughout. Spoon apart to release heat."
+  ],
+  "why": [
+   "Removing fibrous stems avoids chewy strands.",
+   "Softening mushrooms separately lets the egg finish on its own schedule."
+  ],
+  "fix": "If the surface bubbles but the middle is wet, lower the heat and steam covered until set."
+ },
+ {
+  "name": "Creamy Mashed Potatoes",
+  "items": [
+   "Potato 150 g",
+   "pasteurized milk 50 ml",
+   "unsalted butter 3 g"
+  ],
+  "steps": [
+   "Peel potato and cut small slices of even thickness.",
+   "Steam about 15 minutes, checking each slice gives easily under a fork.",
+   "Mash hot with a fork and stir in butter. Warm milk separately.",
+   "Fold milk in gradually until soft and loose. Spread out to cool."
+  ],
+  "why": [
+   "Even slices reduce the chance of hidden hard centers.",
+   "Steaming limits extra water, so you control thickness with milk."
+  ],
+  "fix": "Loosen sticky mash gently with warm milk. Avoid blending it repeatedly."
+ },
+ {
+  "name": "Pumpkin Egg Custard",
+  "items": [
+   "Peeled pumpkin 60 g",
+   "egg 1",
+   "lukewarm water 60 ml"
+  ],
+  "steps": [
+   "Seed and slice pumpkin thinly. Steam about 10 minutes until tender. Mash and cool to lukewarm.",
+   "Beat egg with water and mix with pumpkin until free of hard lumps.",
+   "Skim bubbles in a shallow bowl, cover with a saucer and steam over medium-low about 15 minutes.",
+   "Spoon into the thickest part. Check no liquid egg remains and cool before serving."
+  ],
+  "why": [
+   "Cooling the pumpkin keeps it from setting the egg on contact.",
+   "Pumpkin contributes moisture, so this custard needs less water than plain steamed egg."
+  ],
+  "fix": "If unset, steam in 2-minute intervals instead of increasing heat sharply."
+ },
+ {
+  "name": "Soft Carrot Scramble",
+  "items": [
+   "Egg 1",
+   "carrot 50 g",
+   "water 3 tbsp",
+   "oil 1 tsp"
+  ],
+  "steps": [
+   "Peel and grate carrot finely. Beat egg with 1 tsp of the water.",
+   "Cover carrot with remaining water in the pan and simmer on low about 5 minutes.",
+   "When carrot mashes easily, evaporate excess water, stir in oil and pour in egg.",
+   "Push from edges to center on low until fully set. Break into small tender curds and cool."
+  ],
+  "why": [
+   "Grating avoids firm round coins and spreads the carrot evenly.",
+   "Cooking carrot first lets both ingredients finish tender."
+  ],
+  "fix": "Fold dry curds into warm congee instead of frying longer."
+ },
+ {
+  "name": "Spinach & Tofu Soup",
+  "items": [
+   "Soft tofu 100 g",
+   "spinach leaves 50 g",
+   "water 300 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Wash leaves individually and remove coarse stalks. Blanch separately about 1 minute, drain and mince.",
+   "Boil fresh water, spoon in small flakes of tofu and simmer about 4 minutes.",
+   "Add chopped greens and oil. Cook 1–2 minutes after boiling resumes.",
+   "Mash large pieces. Serve a little tofu and greens with broth, stir and cool."
+  ],
+  "why": [
+   "Wilted leaves are easier to snip across the fibers.",
+   "A gentle simmer keeps soft tofu in spoonable pieces."
+  ],
+  "fix": "Lift out any long strands, snip shorter and return to a boil."
+ },
+ {
+  "name": "Tomato Cauliflower with Minced Pork",
+  "items": [
+   "Cauliflower 100 g",
+   "ground pork 60 g",
+   "tomato 100 g",
+   "oil 1 tsp",
+   "water 80 ml"
+  ],
+  "steps": [
+   "Boil small tender florets for 5 minutes. Drain and break into crumbs with a fork.",
+   "Peel and crush tomato. Heat oil over medium-low and break up pork as it cooks for about 4 minutes.",
+   "Cook tomato until juicy. Add cauliflower and water, cover and simmer about 7 minutes.",
+   "Check pork is fully cooked and stems mash easily. Leave a little sauce and cool."
+  ],
+  "why": [
+   "Boiled florets crumble easily without precise knife work.",
+   "Separating mince early prevents dense clumps."
+  ],
+  "fix": "Add hot water and simmer firm stems until easily mashed."
+ },
+ {
+  "name": "Luffa & Pork Soup",
+  "items": [
+   "Peeled luffa 120 g",
+   "thin lean pork slices 60 g",
+   "cornstarch 1 tsp",
+   "water 300 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Remove tough seeds and slice luffa thinly. Snip pork across the grain into short thin strips. Toss with starch, oil and 1 tbsp water.",
+   "Boil remaining water. Cook luffa about 4 minutes until translucent at the edges.",
+   "Add pork separately at a simmer. Allow the coating to set, then separate and cook about 4 minutes until fully done.",
+   "Verify 75°C inside the pork, snip finely with clean scissors, mash luffa and let cool."
+  ],
+  "why": [
+   "Cutting across fibers makes pork easier to chew.",
+   "Softening the gourd first keeps the lean pork from cooking too long."
+  ],
+  "fix": "If chewy, mince the cooked pork finely and stir back into the hot soup."
+ },
+ {
+  "name": "Banana Oat Pancakes",
+  "items": [
+   "Ripe banana 80 g",
+   "egg 1",
+   "fine oats 30 g",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Remove peel and strings, mash banana and mix with beaten egg.",
+   "Stir in fine oats and rest 5 minutes until batter flows slowly.",
+   "Oil a nonstick pan. Spread 1 tbsp batter thinly per pancake. Cook on low about 3 minutes until edges set, then flip.",
+   "Cook 2–3 minutes more. Split to check no wet egg batter remains. Tear into small soft pieces and cool."
+  ],
+  "why": [
+   "Ripe banana adds moisture and sweetness without added sugar.",
+   "Hydrated oats hold together better when flipped."
+  ],
+  "fix": "Lower heat and cover to cook through if browning quickly. Make the next pancake thinner."
+ },
+ {
+  "name": "Apple Egg Pancakes",
+  "items": [
+   "Apple 80 g",
+   "egg 1",
+   "wheat flour 35 g",
+   "water 30 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Peel and core apple. Grate finely into pulp, discarding hard pieces.",
+   "Beat egg and water. Mix in flour until no dry patches remain, then fold in apple.",
+   "Brush pan with oil. Spread thinly over low heat. Flip after about 3 minutes once edges set.",
+   "Cook about 3 minutes more. Ensure the center is cooked through, cool and snip into small pieces."
+  ],
+  "why": [
+   "Finely grated apple cooks tender more reliably than hard raw chunks.",
+   "Mixing batter first keeps wet fruit from trapping pockets of dry flour."
+  ],
+  "fix": "Cut into smaller pieces and finish covered on low if the middle is wet."
+ },
+ {
+  "name": "Sweet Potato Yogurt Swirl",
+  "items": [
+   "Peeled sweet potato 120 g",
+   "plain unsweetened yogurt made with pasteurized milk 60 g",
+   "warm boiled water 1 tbsp"
+  ],
+  "steps": [
+   "Peel, trim coarse fibers and slice thinly. Steam for 15–20 minutes.",
+   "Once the thickest part yields, mash hot with a fork and loosen with warm water.",
+   "Spread until barely warm, then mix in half the yogurt.",
+   "Swirl in remaining yogurt. Check for sticky clumps and serve small spoonfuls."
+  ],
+  "why": [
+   "Removing strings prevents long fibers in the mash.",
+   "Mashing hot and thinning gently gives a lighter texture than vigorous beating."
+  ],
+  "fix": "If the mash sticks firmly to the spoon, loosen gradually with warm boiled water."
+ },
+ {
+  "name": "Pear Oat Porridge",
+  "items": [
+   "Ripe pear 100 g",
+   "fine oats 30 g",
+   "water 220 ml"
+  ],
+  "steps": [
+   "Peel, core and grate pear finely. Keep the juice.",
+   "Boil pear with water and simmer for about 5 minutes until very soft.",
+   "Sprinkle in oats while stirring and cook per package, about 5–8 minutes, stirring along the base.",
+   "Check oats and pear mash easily. Rest off heat 2 minutes and test temperature."
+  ],
+  "why": [
+   "Grating preserves juice while removing the need to chew hard pieces.",
+   "Giving pear a head start keeps quick oats from turning gluey."
+  ],
+  "fix": "If thick after cooling, stir in some boiled water and check temperature again."
+ },
+ {
+  "name": "Steamed Carrot Sponge",
+  "items": [
+   "Peeled carrot 80 g",
+   "wheat flour 100 g",
+   "instant yeast 1 g",
+   "lukewarm water about 45 ml",
+   "oil ½ tsp"
+  ],
+  "steps": [
+   "Steam thin carrot slices about 12 minutes until soft. Mash finely and cool to lukewarm.",
+   "Mix flour and yeast. Add carrot mash and gradually stir in water until thick batter falls slowly from a spoon.",
+   "Oil a shallow dish. Spread batter 2 cm deep, cover and leave warm until about 1½ times the volume, around 30–50 minutes.",
+   "Steam on medium about 20 minutes and rest covered 3 minutes. Check for a springy center without wet batter. Cool and tear into thin pieces, discarding dense sticky parts."
+  ],
+  "why": [
+   "Hot puree can damage yeast, so let it cool first.",
+   "Carrot moisture varies. Adding water gradually helps control consistency."
+  ],
+  "fix": "Steam a wet center 5 more minutes and recheck. Do not serve dense gummy pieces."
  }
 ]
