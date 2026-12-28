@@ -2,8 +2,8 @@
  {
   "name": "Scallion Tofu",
   "steps": [
-   "Drain the tofu until it stops dripping so it won't dilute the soy.",
-   "Wash and dry the scallions before snipping them. Oil sticks better to dry greens.",
+   "Drain the tofu until it stops dripping and put it in a large bowl.",
+   "Wash and dry the scallions, then snip them into small rings.",
    "Break up the tofu with chopsticks, add soy and sesame oil, then fold in the scallions."
   ],
   "fix": "If liquid pools, spoon it off before adding a few more drops of soy.",
@@ -12,6 +12,10 @@
    "Scallions · 2",
    "Light soy sauce · 2 tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Water from the tofu dilutes the soy sauce. Let it drain until the steady trickle stops.",
+   "Dry scallions before cutting so their aroma and the sesame oil cling to the tofu."
   ]
  },
  {
@@ -26,6 +30,10 @@
    "Apple · 1",
    "Pear · 1",
    "Plain yogurt · 120 g"
+  ],
+  "why": [
+   "Removing the hard cores first makes it easier to cut even pieces without losing too much pear juice.",
+   "Surface moisture thins the yogurt. Blot the fruit until it stops dripping."
   ]
  },
  {
@@ -43,6 +51,10 @@
    "Light soy sauce · 2 tsp",
    "Minced garlic · 1 tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Cracks trap more garlic than smooth cut surfaces. Stop pounding as soon as the cucumber splits.",
+   "Salt draws out water. Let it collect in the bowl and pour it away before adding the dressing."
   ]
  },
  {
@@ -56,12 +68,16 @@
   "items": [
    "Ripe tomatoes · 2 ≈ 350 g",
    "White sugar · 2 tsp"
+  ],
+  "why": [
+   "Large wedges hold their flesh and juice together. Small pieces quickly turn soupy.",
+   "Sugar draws out juice. Wait for the first sprinkling to turn damp before deciding how much more to add."
   ]
  },
  {
   "name": "Wasabi Sesame Lettuce",
   "steps": [
-   "Wash each leaf, shake dry and tear. Water makes the dressing slide off.",
+   "Wash each leaf, shake dry and tear.",
    "Stir the water into sesame paste in three additions. It thickens at first, then loosens.",
    "Mix in vinegar, soy and wasabi. Dress just before serving."
   ],
@@ -73,6 +89,10 @@
    "Vinegar · 2 tsp",
    "Light soy sauce · 1 tsp",
    "Cooled boiled water · 2 tbsp"
+  ],
+  "why": [
+   "Drops of water carry the sesame dressing to the bottom of the bowl. Shake the leaves until no beads remain.",
+   "Sesame paste tightens at first. Stir in water a spoonful at a time until it flows slowly off the spoon."
   ]
  },
  {
@@ -90,6 +110,10 @@
    "Light soy sauce · 2 tsp",
    "Vinegar · 1 tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Large scoops support the egg topping. Small pieces turn to paste when tossed.",
+   "Distributing the pickles evenly spreads their salt, so taste before adding more seasoning."
   ]
  },
  {
@@ -107,12 +131,16 @@
    "Vinegar · 2 tsp",
    "Sesame oil · 1 tsp",
    "Sugar · ½ tsp"
+  ],
+  "why": [
+   "The folds hydrate more slowly than the surface. Open the thickest bend and check that no firm white core remains.",
+   "Draining frees up spaces for the sauce. Water trapped in the folds weakens the dressing."
   ]
  },
  {
   "name": "Wood Ear Salad",
   "steps": [
-   "Soak in cold water as directed, trim hard bases, tear and rinse. Small pieces cook evenly.",
+   "Soak in cold water as directed, trim hard bases, tear and rinse.",
    "Boil about 5 minutes until cooked. Shake the strainer to clear trapped water and cool.",
    "Mix garlic, soy, vinegar and sesame oil. Toss and rest 5 minutes."
   ],
@@ -123,6 +151,10 @@
    "Light soy sauce · 2 tsp",
    "Aged black vinegar · 1 tbsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Removing tough bases improves texture. Similar-sized pieces cook at the same rate.",
+   "Water hides in the folds. Gently shake the strainer after cooking until only a few drops fall."
   ]
  },
  {
@@ -140,6 +172,10 @@
    "Sugar · ½ tsp",
    "Minced garlic · 1 tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Kelp can already be salty. Follow the package instructions for desalting and taste only after cooking.",
+   "Test the thickest strand because thickness determines texture. It should yield easily to a bite but retain some spring."
   ]
  },
  {
@@ -157,6 +193,10 @@
    "Salt · 1 g",
    "Sesame oil · 1 tsp",
    "Scallions · 1"
+  ],
+  "why": [
+   "Soft, damaged sprouts spoil the crunch. Spread them out after washing to spot any limp ones.",
+   "A handful of sprouts cools the water. Time from the return to a boil so the thick stems cook through too."
   ]
  },
  {
@@ -173,6 +213,10 @@
    "Black rice vinegar · 2 tsp",
    "Sesame oil · 1 tsp",
    "Toasted sesame seeds · 1 tsp"
+  ],
+  "why": [
+   "The tightly packed base blocks water from reaching the middle. Pull the mushrooms into small bundles.",
+   "The strands tend to clump. Loosen them with chopsticks as they cook and drain until they stop dripping."
   ]
  },
  {
@@ -186,6 +230,10 @@
   "items": [
    "Pumpkin chunks · 400 g",
    "Pitted red dates · 6"
+  ],
+  "why": [
+   "Even thickness matters more than neat shapes. The center of a thick chunk takes longer to heat.",
+   "Tucking dates between the pumpkin pieces lets them absorb juices without covering the whole layer."
   ]
  },
  {
@@ -202,6 +250,10 @@
    "Light soy sauce · 1 tbsp",
    "Vinegar · 2 tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Halving thick eggplants helps heat reach the center. Leaving the skin on makes them easier to lift.",
+   "When a light press with a chopstick leaves a dent, the fibers are soft enough to pull apart."
   ]
  },
  {
@@ -218,6 +270,10 @@
    "Cooked garlic sauce · 1 tbsp",
    "Light soy sauce · 2 tsp",
    "Warm water · 60 ml"
+  ],
+  "why": [
+   "Flexible noodles have already absorbed some water and won't soak up all the mushroom juices.",
+   "The bottom layer dries out first. Mixing in half the sauce prevents salty mushrooms above bland noodles."
   ]
  },
  {
@@ -234,6 +290,10 @@
    "Cooked garlic sauce · 1 tbsp",
    "Light soy sauce · 2 tsp",
    "Water · 80 ml"
+  ],
+  "why": [
+   "Splitting thick ribs into narrower strips helps them soften at the same time as the leaves.",
+   "Stagger the ribs toward the outside so the middle of the plate doesn't become a thick pile."
   ]
  },
  {
@@ -250,6 +310,10 @@
    "Salt · 1 g",
    "Light soy sauce · 1 tsp",
    "Sesame oil · ½ tsp"
+  ],
+  "why": [
+   "Water softens the custard, but hot water can set the eggs prematurely. It should feel just warm.",
+   "A shallow bowl helps the middle and edges cook evenly. A saucer keeps condensation off the surface."
   ]
  },
  {
@@ -266,6 +330,10 @@
    "Peeled, deveined shrimp · 100 g",
    "Light soy sauce · 2 tsp",
    "Scallions · 1"
+  ],
+  "why": [
+   "Air bubbles leave little pits as the eggs set. Skim off the larger ones for a smooth surface.",
+   "Shrimp and eggs need different cooking times. Cooking them separately keeps the shrimp tender while the eggs set."
   ]
  },
  {
@@ -283,6 +351,10 @@
    "Cornstarch · 1 tsp",
    "Minced ginger · ½ tsp",
    "Water · 2 tbsp"
+  ],
+  "why": [
+   "Add water gradually so the pork can absorb it. Wait until the chopsticks leave a visible trail before adding more.",
+   "A thinner center supports the egg and helps the middle of the patty cook through."
   ]
  },
  {
@@ -299,12 +371,16 @@
    "Ginger · 3 slices",
    "Cornstarch · 2 tsp",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "Too much moisture dilutes the black bean sauce. Pat until you no longer see droplets.",
+   "Starch and seasoning form a thin coating. Adding oil last helps the ribs separate."
   ]
  },
  {
   "name": "Steamed Cod with Ginger",
   "steps": [
-   "Thaw fully, pat dry and set evenly thick 2 cm portions on ginger. Similar thickness means similar cooking time.",
+   "Thaw fully, pat dry and set evenly thick 2 cm portions on ginger.",
    "Steam over medium-high heat for 8–10 minutes. Check the thickest part for opaque flesh that flakes easily.",
    "Spoon away pooled liquid and finish with seasoned soy, oil and scallion."
   ],
@@ -315,6 +391,10 @@
    "Scallions · 1",
    "Seasoned soy sauce for fish · 2 tsp",
    "Sesame oil · ½ tsp"
+  ],
+  "why": [
+   "Fish pieces of similar thickness finish together. Blotting away thawing liquid keeps the plate from flooding.",
+   "Once the fish turns opaque, gently test the thickest part with chopsticks. The layers should separate naturally."
   ]
  },
  {
@@ -331,6 +411,10 @@
    "Scallions · 2",
    "Seasoned soy sauce for fish · 1 tbsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Scoring the thick back shortens the path to the backbone. Scallions lift the fish so steam can reach underneath.",
+   "The thin tail cooks first. Check the thick flesh beside the backbone rather than relying on the tail."
   ]
  },
  {
@@ -347,6 +431,10 @@
    "Chinese sausage · 1",
    "Frozen corn and peas, each · 40 g",
    "Light soy sauce · 2 tsp"
+  ],
+  "why": [
+   "The tomato bursts and releases juice as it heats. Using a little less water leaves room for that juice.",
+   "Keeping the tomato on top lets the rice soak evenly and keeps tomato pulp from sticking to the bottom."
   ]
  },
  {
@@ -362,13 +450,17 @@
    "Cola · 300 ml",
    "Light soy sauce · 2 tbsp",
    "Ginger · 4 slices"
+  ],
+  "why": [
+   "A brief blanch gathers the foam into clumps you can drain away, leaving a clearer cola glaze.",
+   "Cola foams when heated. Allow headroom and use a program approved for sugary sauces."
   ]
  },
  {
   "name": "Soy-Braised Quail Eggs",
   "steps": [
    "Wash intact eggs, cover with cold water and boil 5 minutes. Cool and crack gently so the whites stay intact.",
-   "Place in the cooker with water, soy sauces, star anise and sugar. Fine cracks let the broth penetrate evenly.",
+   "Place in the cooker with water, soy sauces, star anise and sugar.",
    "Run the soup setting for 45 minutes, switch off, steep 10 minutes and peel."
   ],
   "fix": "For deeper flavor steep peeled eggs 5 minutes in hot broth. Remove early if salty.",
@@ -379,6 +471,10 @@
    "Dark soy sauce · 1 tsp",
    "Star anise · 1",
    "Sugar · 1 tsp"
+  ],
+  "why": [
+   "Set the eggs before cracking their shells so the whites won't leak out.",
+   "Fine cracks admit the broth slowly. An even network of cracks seasons the eggs more evenly than missing patches of shell."
   ]
  },
  {
@@ -397,6 +493,10 @@
    "Sugar · 1 tsp",
    "Star anise · 1",
    "Water · 400 ml"
+  ],
+  "why": [
+   "Blanch away surface foam first so you won't need to open the lid repeatedly to skim.",
+   "Similar-sized legs in good contact with the broth cook and color more evenly."
   ]
  },
  {
@@ -415,6 +515,10 @@
    "Dark soy sauce · 1 tsp",
    "Rock sugar · 10 g",
    "Water · 400 ml"
+  ],
+  "why": [
+   "Layers of fat and lean hold up well to braising. Very small cubes can fall apart as they soften.",
+   "Dark soy supplies the color. The sugar only needs to dissolve to balance the salt, so you can skip caramelizing it."
   ]
  },
  {
@@ -431,6 +535,10 @@
    "Ginger · 6 slices",
    "Scallions · 3",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "Seasoning sticks to a dry surface. Check the packet dose because brands differ in salt content.",
+   "Ginger and scallions limit direct contact between skin and cooker. You still need the minimum liquid specified for your appliance."
   ]
  },
  {
@@ -448,6 +556,10 @@
    "Ginger · 2 slices",
    "Light soy sauce · 1 tbsp",
    "Water · 400 ml"
+  ],
+  "why": [
+   "Meat close to bone generally takes longer to become tender than rice does to cook. Give the ribs a head start.",
+   "Reserving the broth and measuring it back against the rice mark removes the guesswork from the liquid ratio."
   ]
  },
  {
@@ -465,6 +577,10 @@
    "Dark soy sauce · 1 tsp",
    "Ginger · 5 slices",
    "Water · 700 ml"
+  ],
+  "why": [
+   "Trotter bones are hard to cut. Butcher-cut pieces save work and become tender sooner.",
+   "A sachet keeps small spices out of the sauce. Check the liquid against the cooker's safe fill marks."
   ]
  },
  {
@@ -480,12 +596,16 @@
    "Minced garlic · 1 tbsp",
    "Cooking oil · 2 tsp",
    "Light soy sauce · 2 tsp"
+  ],
+  "why": [
+   "A gentle twist frees the stem and leaves a natural cup for the garlic sauce.",
+   "Start with the rounded side up. After flipping, the caps will catch the juices released as they cook."
   ]
  },
  {
   "name": "Crispy Air Fryer Tofu",
   "steps": [
-   "Blot firm tofu and cut into broad 1.5 cm slabs. Dry surfaces take a thin coat of oil evenly.",
+   "Blot firm tofu and cut into broad 1.5 cm slabs.",
    "Brush both faces and arrange in one layer so steam escapes. Cook at 180°C for 15 minutes, turning halfway.",
    "Once lightly golden and hot inside, serve with soy, rice vinegar and sesame oil mixed as a dip."
   ],
@@ -496,6 +616,10 @@
    "Light soy sauce · 1 tbsp",
    "Rice vinegar · 2 tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Firm tofu holds its shape. Blotting the surface helps the oil spread into a thin film.",
+   "A single layer lets steam escape. Once a thin crust forms, the tofu is less likely to break when turned."
   ]
  },
  {
@@ -511,6 +635,10 @@
    "Cooked garlic sauce · 2 tbsp",
    "Light soy sauce · 1 tsp",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "Piercing the skin gives steam an exit. A thin coat of oil slows surface drying.",
+   "Roasting whole first keeps moisture inside. Adding garlic after splitting limits its time in the heat so it won't burn."
   ]
  },
  {
@@ -526,6 +654,10 @@
    "Cooking oil · 2 tsp",
    "Light soy sauce · 2 tsp",
    "Ground cumin · ½ tsp"
+  ],
+  "why": [
+   "Floret tips brown before thick stems soften. Divide along the branches to narrow that difference.",
+   "Water washes seasoning into the basket. Drain until the florets stop dripping."
   ]
  },
  {
@@ -541,6 +673,10 @@
    "Cooking oil · 2 tsp",
    "Salt · 1 g",
    "Ground chili · a pinch"
+  ],
+  "why": [
+   "These timings reheat and brown cooked corn. Raw ears need to be cooked first.",
+   "A thin, even film of oil protects protruding kernels from drying out in patches."
   ]
  },
  {
@@ -556,12 +692,16 @@
    "Cooking oil · 2 tsp",
    "Salt · 2 g",
    "Black pepper · a pinch"
+  ],
+  "why": [
+   "Parboiling heats the centers first so the outside won't burn before the inside softens.",
+   "Wait until the surface stops steaming before adding oil. A dry surface crisps more readily."
   ]
  },
  {
   "name": "Garlic Roasted Shrimp",
   "steps": [
-   "Blot shrimp, trim whiskers and toss with salt, garlic and oil. Water would wash off the garlic.",
+   "Blot shrimp, trim whiskers and toss with salt, garlic and oil.",
    "Spread in one layer so air circulates. Cook at 180°C about 7 minutes, checking small shrimp early.",
    "Turn and cook 3–5 minutes more. Peel the largest and check for fully opaque flesh."
   ],
@@ -571,6 +711,10 @@
    "Cooking oil · 1 tsp",
    "Minced garlic · 2 tsp",
    "Salt · 1 g"
+  ],
+  "why": [
+   "Thawing liquid washes away the garlic. Blot first so a thin coating stays in place.",
+   "Air needs room to reach both sides. If sizes vary, remove the small shrimp first."
   ]
  },
  {
@@ -587,6 +731,10 @@
    "Salt · 2 g",
    "Black pepper · a pinch",
    "Lemon · ½"
+  ],
+  "why": [
+   "A wet fillet steams in its own liquid. Thickness matters more than total weight for cooking time.",
+   "The skin supports the flesh against the basket so you can leave the fish in place without flipping it."
   ]
  },
  {
@@ -602,6 +750,10 @@
    "Light soy sauce · 1 tbsp",
    "Oyster sauce · 1 tsp",
    "Garlic powder · 1 tsp"
+  ],
+  "why": [
+   "Marinating in the fridge helps seasoning cling. Wet skin is slow to brown.",
+   "Sugars in the sauces brown early. Remove any dripping marinade to reduce burnt patches."
   ]
  },
  {
@@ -618,6 +770,10 @@
    "Oyster sauce · 2 tsp",
    "Dark soy sauce · ½ tsp",
    "Sugar · 1 tsp"
+  ],
+  "why": [
+   "Thick portions take longer to season in the center. Choose legs of similar size so they finish together.",
+   "Leave about a finger's width between legs so hot air circulates around the thick ends."
   ]
  },
  {
@@ -634,6 +790,10 @@
    "Oyster sauce · 1 tsp",
    "Sugar · ½ tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Thick ribs need more time than thin leaves. Separate them so the leaves stay intact while the ribs soften.",
+   "Dissolving thick oyster sauce in hot water first lets you dress the lettuce promptly before residual heat turns it yellow."
   ]
  },
  {
@@ -650,6 +810,10 @@
    "Oyster sauce · 1 tsp",
    "Sugar · ½ tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Whole pods keep their sticky juices inside. Cutting off the caps first lets water enter.",
+   "Judge by the thickest pod. It should give slightly under pressure and a chopstick should pass through."
   ]
  },
  {
@@ -665,6 +829,10 @@
    "Blanching sauce · 1 tbsp",
    "Sesame oil · 1 tsp",
    "Crushed garlic · 1 tsp"
+  ],
+  "why": [
+   "Thick stalks and delicate florets heat at different speeds. Separating them keeps the crowns intact.",
+   "Give the stalks a head start. Drain when they pierce easily and the tops still hold together."
   ]
  },
  {
@@ -679,6 +847,10 @@
    "Edamame in pods · 400 g",
    "Salt · 10 g",
    "Water · 1 L"
+  ],
+  "why": [
+   "Fine hairs trap dirt. Rubbing the pods with salt helps dislodge it before rinsing.",
+   "The pods change color quickly, while the beans need longer to become completely cooked and tender."
   ]
  },
  {
@@ -695,13 +867,17 @@
    "Scallions · 2",
    "Light soy sauce · 1 tbsp",
    "Rice vinegar · 1 tsp"
+  ],
+  "why": [
+   "Make the dip first so cooked shrimp can come straight out instead of waiting in hot water.",
+   "Boiling the aromatics first flavors the water. Adding shrimp cools it, so time from when boiling resumes."
   ]
  },
  {
   "name": "Fish Ball & Bok Choy Soup",
   "steps": [
    "Wash bok choy and separate stems from leaves, which turn yellow with long cooking.",
-   "Bring ginger and water to a boil. Cook fish balls according to package. Floating balls may still be cold in the middle.",
+   "Bring ginger and water to a boil. Cook fish balls according to package.",
    "Add stems for 2 minutes and leaves for 1 minute. Once balls are hot through, add salt and sesame oil."
   ],
   "fix": "If centers are cold, remove greens and finish heating the balls before returning greens.",
@@ -712,6 +888,10 @@
    "Water · 700 ml",
    "Salt · 1 g",
    "Sesame oil · ½ tsp"
+  ],
+  "why": [
+   "Thin leaves would yellow if boiled as long as fish balls. Separate them from the stems first.",
+   "Floating reflects buoyancy. Frozen fish balls may float while the centers are still cold."
   ]
  },
  {
@@ -729,6 +909,10 @@
    "Ginger · 3 slices",
    "Water · 700 ml",
    "Salt · 2 g"
+  ],
+  "why": [
+   "Sand and salt can hide in kelp knots. Open the folds and check them before cooking.",
+   "Kelp needs time to soften. Tofu and shrimp do better with shorter cooking, so add them later."
   ]
  },
  {
@@ -747,6 +931,10 @@
    "Water · 500 ml",
    "Salt · 2 g",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "Look for collapsing tomato edges and red juice on the pan bottom. This gives the broth a fuller tomato flavor.",
+   "Cook the mushrooms and tofu through before adding egg so boiling won't tear the ribbons to bits."
   ]
  },
  {
@@ -763,6 +951,10 @@
    "Ginger · 3 slices",
    "Water · 1 L",
    "Salt · 2 g"
+  ],
+  "why": [
+   "Heating ribs from cold lets foam gather gradually. Draining it away keeps the final broth clear.",
+   "A gentle simmer gives the ribs time to tenderize while limiting evaporation."
   ]
  },
  {
@@ -780,6 +972,10 @@
    "Ginger · 3 slices",
    "Water · 1.2 L",
    "Salt · 2 g"
+  ],
+  "why": [
+   "Corn cobs are hard to cut. Precut rounds expose more of the cob to the broth.",
+   "Starting the ribs first lets the meat soften without cooking the corn and carrots to pieces."
   ]
  },
  {
@@ -796,6 +992,10 @@
    "Scallions · 2",
    "Water · 1.2 L",
    "Salt · 3 g"
+  ],
+  "why": [
+   "Blanching and replacing the water makes it easier to distinguish foam from fat in the finished soup.",
+   "Skim the gray-white foam. Leave some golden droplets of fat for flavor."
   ]
  },
  {
@@ -812,6 +1012,10 @@
    "Scallions · 2",
    "Salt · 2 g",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Small curds leave spaces for the egg. Keeping some pieces intact adds texture.",
+   "Cook until no water pools under the tofu. Excess water dilutes the egg and prevents distinct curds forming."
   ]
  },
  {
@@ -828,6 +1032,10 @@
    "Light soy sauce · 2 tsp",
    "Cooking oil · 2 tsp",
    "Water · 3 tbsp"
+  ],
+  "why": [
+   "Pressed tofu is dense. Narrow strips absorb sauce more readily than big chunks.",
+   "Fry peppers until glossy and slightly flexible to mellow the raw green flavor."
   ]
  },
  {
@@ -844,6 +1052,10 @@
    "Cooking oil · 2 tsp",
    "Light soy sauce · 2 tsp",
    "Salt · 1 g"
+  ],
+  "why": [
+   "Blanch until stems soften slightly. The remaining cooking time can then go toward absorbing tomato flavor.",
+   "Press softened tomatoes with the spatula to release juice without finely dicing them."
   ]
  },
  {
@@ -859,6 +1071,10 @@
    "Oyster sauce · 1 tsp",
    "Light soy sauce · 1 tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Stalks are thicker than leaves. Cooking them separately protects the leaves from overcooking.",
+   "When the white edges begin to turn translucent, the stems are softening and it's time to add the leaves."
   ]
  },
  {
@@ -875,6 +1091,10 @@
    "Cooking oil · 1 tbsp",
    "Salt · 2 g",
    "Sugar · ½ tsp"
+  ],
+  "why": [
+   "Beat until no long streaks of white remain so the scramble won't have rubbery white patches.",
+   "Push set edges inward to let liquid egg reach the pan and form large, soft curds."
   ]
  },
  {
@@ -890,6 +1110,10 @@
    "Minced garlic · 2 tsp",
    "Oyster sauce · 2 tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Mushrooms shrink a lot during cooking. Thin slices dry out easily.",
+   "Cooking mushrooms first saves the garlic from prolonged heating while the mushrooms release water."
   ]
  },
  {
@@ -906,6 +1130,10 @@
    "Minced garlic · 1 tsp",
    "Dried chilies · 1",
    "Salt · 2 g"
+  ],
+  "why": [
+   "Tearing along the grain makes long strips. Similar widths help them dry at the same rate.",
+   "Dry frying drives out moisture. Add oil when the puddles vanish and the sound changes from bubbling to a gentle sizzle."
   ]
  },
  {
@@ -921,6 +1149,10 @@
    "Green peppers · 1",
    "Salt · 2 g",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Salting draws out some moisture first so the zucchini won't flood the pan.",
+   "The drained juices contain salt, but some seasoning stays in the flesh. Taste before adding any more."
   ]
  },
  {
@@ -938,6 +1170,10 @@
    "Light soy sauce · 1 tbsp",
    "Oyster sauce · 1 tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "Soak until a strand bends around a chopstick. Over-soaked strands break when stir-fried.",
+   "Cooking eggs and cabbage separately lets the egg stay in large pieces while the cabbage has time to soften."
   ]
  },
  {
@@ -955,6 +1191,10 @@
    "Minced garlic · 1 tsp",
    "Light soy sauce · 1 tbsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Precooking the corn keeps the pork from drying out while you wait for the kernels.",
+   "Press the pork apart while it's still soft. Solid clumps are much harder to break up."
   ]
  },
  {
@@ -972,6 +1212,10 @@
    "Salt · 2 g",
    "Scallions · 1",
    "Water · 80 ml"
+  ],
+  "why": [
+   "Choose similarly sized chunks. Small ones will turn to mash before the largest pieces soften.",
+   "Add pumpkin as soon as the garlic smells fragrant. Its moisture slows the browning of the garlic."
   ]
  },
  {
@@ -987,6 +1231,10 @@
    "Minced garlic · 1 tbsp",
    "Salt · 2 g",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Snipping along branches keeps crowns intact and reduces loose crumbs.",
+   "Drain when stems still offer slight resistance so they can soften further in the pan."
   ]
  },
  {
@@ -1004,6 +1252,10 @@
    "Sugar · 1 tsp",
    "Minced garlic · 1 tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Mixing the sauce in advance helps distribute it at once. Delicate leaves won't overcook while you measure.",
+   "Ribs soften as the white edges turn translucent. That's the signal to add the leaves."
   ]
  },
  {
@@ -1019,6 +1271,10 @@
    "Baby bok choy · 250 g",
    "Oyster sauce · 2 tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Tough mushroom stems stay fibrous. The caps cook more evenly once the stems are removed.",
+   "Sautéing first develops aroma. A little steam then cooks the thick sections all the way through."
   ]
  },
  {
@@ -1035,6 +1291,10 @@
    "Cooking oil · 1 tbsp",
    "Salt · 1 g",
    "Oyster sauce · 1 tsp"
+  ],
+  "why": [
+   "Removing seeds and inner ribs gives a milder bite. Similar sizes matter more than precise shapes.",
+   "Remove eggs as soon as they set. They would dry out while waiting for the peppers to soften."
   ]
  },
  {
@@ -1050,6 +1310,10 @@
    "Eggs · 2",
    "Cooking oil · 1 tbsp",
    "Salt · 2 g"
+  ],
+  "why": [
+   "Luffa shrinks as it heats. Thick slices retain a soft, juicy center.",
+   "Set eggs aside so they can absorb the last of the gourd juices without cooking the whole time."
   ]
  },
  {
@@ -1066,6 +1330,10 @@
    "Yellow soybean paste · 2 tsp",
    "Light soy sauce · 1 tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Cook the beans thoroughly on their own. That leaves you free to focus on the texture of the pork.",
+   "Spread and break up pork as soon as it hits the pan so no large clump browns outside while raw inside."
   ]
  },
  {
@@ -1083,6 +1351,10 @@
    "Light soy sauce · 1 tbsp",
    "Cornstarch · 1 tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Starch and surface moisture form a thin coating. It should stick to the pork without liquid pooling in the bowl.",
+   "Let the slices set individually before adding juicy mushrooms. They are less likely to stick together."
   ]
  },
  {
@@ -1099,6 +1371,10 @@
    "Light soy sauce · 1 tbsp",
    "Sugar · ½ tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Blanching releases foam and opens the rolls so the meat doesn't cook around a cold center.",
+   "As onion bends and its edges turn translucent, its sharpness fades and sweetness comes forward. Now add the beef."
   ]
  },
  {
@@ -1115,6 +1391,10 @@
    "Cornstarch · 1 tsp",
    "Salt · 2 g",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Blot thawed shrimp so the starch adheres instead of sliding into the bottom of the bowl.",
+   "Cook peas first to avoid holding delicate shrimp in the pan while the peas finish."
   ]
  },
  {
@@ -1132,6 +1412,10 @@
    "Light soy sauce · 1 tbsp",
    "Cornstarch · 2 tsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Marinating the mushrooms with the chicken lets them absorb the soy. Even chicken pieces matter more than exact shapes.",
+   "Let the meat absorb seasoning before adding starch so the finished sauce stays lightly thickened."
   ]
  },
  {
@@ -1150,13 +1434,17 @@
    "Vinegar · 1 tbsp",
    "Sesame oil · 1 tsp",
    "Lemon · ½"
+  ],
+  "why": [
+   "Submerge the whole leg for even heating. A gentle simmer is less likely to tear the skin than vigorous boiling.",
+   "Once cool enough to handle, pull along the grain. The rough edges grip dressing."
   ]
  },
  {
   "name": "Plum-Braised Duck Legs",
   "steps": [
    "Start whole duck legs in cold water. Boil 3 minutes and drain to clear surface foam without chopping.",
-   "Line the cooker with ginger. Add duck, stir plum sauce, soy and sugar into water and pour over with preserved plums. Dissolving sugar helps prevent scorching.",
+   "Line the cooker with ginger. Add duck, stir plum sauce, soy and sugar into water and pour over with preserved plums.",
    "Stew 50–60 minutes until cooked through near the bone. Turn and steep 5 minutes."
   ],
   "fix": "For sharp sauce add sugar half a teaspoon at a time. For excess sweetness add hot water and a few drops of vinegar.",
@@ -1168,6 +1456,10 @@
    "Ginger · 5 slices",
    "Sugar · 1 tsp",
    "Water · 250 ml"
+  ],
+  "why": [
+   "Leaving the legs whole saves chopping. A brief blanch removes surface foam.",
+   "Plum sauce contains sugar. Diluting it first keeps concentrated sugar from settling and burning on the bottom."
   ]
  },
  {
@@ -1185,6 +1477,10 @@
    "Light soy sauce · 2 tsp",
    "Oyster sauce · 1 tsp",
    "Water · 2 tbsp"
+  ],
+  "why": [
+   "Finely grated lotus root adds crunch and moisture while binding more easily than chunks.",
+   "Stir until sticky before shaping. A slightly thinner center reduces the difference in cooking time between the middle and edges."
   ]
  },
  {
@@ -1201,6 +1497,10 @@
    "Seasoned ground rice for steaming · ≈ 70 g",
    "Light soy sauce · 1 tsp",
    "Water · 3 tbsp"
+  ],
+  "why": [
+   "A little moisture helps the ground rice stick and absorb steam.",
+   "Potatoes underneath catch the juices. Loosely layered meat allows steam to reach every patch of rice powder."
   ]
  },
  {
@@ -1219,6 +1519,10 @@
    "Light soy sauce · 2 tbsp",
    "Star anise · 1",
    "Water · 350 ml"
+  ],
+  "why": [
+   "Blanching reduces foam. Tomato chunks will break down by themselves during the long braise.",
+   "Tomatoes release more water as they soften. Barely covering the meat keeps the sauce from becoming soup."
   ]
  },
  {
@@ -1236,6 +1540,10 @@
    "Chili bean paste · 2 tsp",
    "Ginger · 3 slices",
    "Water · 550 ml"
+  ],
+  "why": [
+   "Opening beef rolls in hot water keeps folded slices from sinking to the bottom with raw meat inside.",
+   "Tofu strips need time to take up flavor and enoki needs thorough cooking. Both go in before thin beef."
   ]
  },
  {
@@ -1253,6 +1561,10 @@
    "Light soy sauce · 1 tbsp",
    "Oyster sauce · 2 tsp",
    "Sugar · 1 tsp"
+  ],
+  "why": [
+   "Small pieces take seasoning quickly. Draining extra marinade reduces the risk of burning sugar.",
+   "Fat drips from the pork onto the potatoes. Thick potato slices may stay firm underneath the meat."
   ]
  },
  {
@@ -1269,13 +1581,17 @@
    "Light soy sauce · 2 tsp",
    "Honey · 1 tbsp",
    "Water · 1 tsp"
+  ],
+  "why": [
+   "Evenly thick pork strips roast at a similar rate. Marinate with char siu sauce first and save honey for the end.",
+   "Turning swaps the side closest to the heat. Check inside the thickest part because sauce darkens before the center cooks."
   ]
  },
  {
   "name": "Cumin Lamb Chops",
   "steps": [
    "Use individual 2 cm chops so seasoning reaches both faces. Rub with soy, oil, garlic and salt. Chill 2 hours.",
-   "Roast in one layer at 160°C for 20 minutes, turning halfway. Lower heat cooks the centers before browning.",
+   "Roast in one layer at 160°C for 20 minutes, turning halfway.",
    "Sprinkle cumin and roast at 190°C for 6–10 minutes, flipping once. Late seasoning protects cumin. Check near the bone."
   ],
   "fix": "Remove thin chops as they finish and cook thicker ones longer at lower heat.",
@@ -1286,13 +1602,17 @@
    "Minced garlic · 1 tsp",
    "Ground cumin · 2 tsp",
    "Salt · 1 g"
+  ],
+  "why": [
+   "Separate chops expose both sides to seasoning. Oil helps spread spices evenly.",
+   "Lower heat warms the center before the final browning stage. Adding cumin late keeps it from turning bitter."
   ]
  },
  {
   "name": "Winter Melon Meatball Soup",
   "steps": [
    "Stir pork with soy, starch and 2 tbsp water in one direction until tacky enough to hold together on a spoon.",
-   "Cut peeled melon into 2 cm cubes. Boil water and ginger, reduce to gentle bubbles and use two spoons to drop in 2 cm meatballs. A rolling boil can break them.",
+   "Cut peeled melon into 2 cm cubes. Boil water and ginger, reduce to gentle bubbles and use two spoons to drop in 2 cm meatballs.",
    "Simmer 5 minutes after the last ball goes in. Skim, add melon and cook 10 minutes.",
    "Check the largest meatball. Salt when melon edges turn clear and tender."
   ],
@@ -1305,6 +1625,10 @@
    "Light soy sauce · 2 tsp",
    "Salt · 2 g",
    "Water · 800 ml"
+  ],
+  "why": [
+   "When the mixture clings to the spoon, the proteins hold the water more effectively and the balls are less likely to fall apart.",
+   "Small bubbles are enough. A rolling boil can break the meatballs apart before their surfaces set."
   ]
  },
  {
@@ -1324,6 +1648,10 @@
    "Curry roux · 40 g",
    "Cooking oil · 2 tsp",
    "Water · 350 ml"
+  ],
+  "why": [
+   "Similar-sized root vegetables soften together. Chicken thigh stays tender through a longer simmer than breast.",
+   "Wait for translucent onion edges and a sweeter aroma before adding the chicken. Staggering the ingredients limits excess liquid."
   ]
  },
  {
@@ -1344,6 +1672,10 @@
    "Sugar · 1 tsp",
    "Star anise · 1",
    "Hot water · 600 ml"
+  ],
+  "why": [
+   "Blanching removes foam so it's easier to see how much liquid is left while braising.",
+   "Dark soy colors the ribs directly. Sugar just needs to dissolve, so you can skip the tricky caramel stage."
   ]
  },
  {
@@ -1363,6 +1695,10 @@
    "Cornstarch · 1 tsp",
    "Cooking oil · 1 tsp",
    "Scallions · 1"
+  ],
+  "why": [
+   "Tofu releases more water as it steams. Draining the package first keeps the meat sauce from thinning too much.",
+   "Break up the pork while it's soft. Small grains spread more evenly over the tofu."
   ]
  },
  {
@@ -1382,13 +1718,17 @@
    "Cornstarch · 2 tsp",
    "Cooking oil · 1 tsp",
    "Water · 2 tbsp"
+  ],
+  "why": [
+   "Preserved greens vary widely in salt content. Rinsing first is easier than fixing an oversalted cooked patty.",
+   "Let the meat absorb each addition of water and turn tacky before adding more. That helps the steamed patty hold together."
   ]
  },
  {
   "name": "Cola Drumsticks",
   "steps": [
    "Choose similar sizes for even cooking. Start in cold water, boil 2 minutes and drain.",
-   "In a small pot add ginger, drumsticks, cola and both soy sauces. A snug fit brings liquid halfway up the meat without extra sugar.",
+   "In a small pot add ginger, drumsticks, cola and both soy sauces.",
    "Boil then cook partly covered over medium-low for 25–30 minutes, turning halfway.",
    "Check near the bone. Uncover and simmer about 2 minutes to thicken slightly."
   ],
@@ -1399,6 +1739,10 @@
    "Light soy sauce · 2 tbsp",
    "Ginger · 4 slices",
    "Dark soy sauce · ½ tsp"
+  ],
+  "why": [
+   "Drumsticks of similar size cook at about the same rate, especially around the bone.",
+   "A snug pot lets the cola reach farther up each leg without adding more sugary liquid."
   ]
  },
  {
@@ -1417,6 +1761,10 @@
    "Light soy sauce · 1 tbsp",
    "Salt · 1 g",
    "Water · 550 ml"
+  ],
+  "why": [
+   "Removing hard stems makes the mushroom pieces more even and leaves no tough centers.",
+   "Skim when the liquid first boils and foam gathers on top. Reducing heat afterward keeps those particles out of the broth."
   ]
  },
  {
@@ -1436,6 +1784,10 @@
    "Star anise · 1",
    "Salt · 3 g",
    "Water · 1.2 L"
+  ],
+  "why": [
+   "Blanching removes foam from the beef. Adding daikon later preserves the clean, sweet taste of the broth.",
+   "A long gentle simmer softens connective tissue. Small bubbles at the surface are enough."
   ]
  },
  {
@@ -1454,6 +1806,10 @@
    "Sichuan peppercorns · 10",
    "Salt · 3 g",
    "Water · 1.3 L"
+  ],
+  "why": [
+   "Shoulder contains connective tissue and fat that help it stay juicy during a long simmer.",
+   "A sachet releases the aroma without scattering peppercorns into each spoonful. Lift it out when the flavor is strong enough."
   ]
  },
  {
@@ -1474,6 +1830,10 @@
    "Dark soy sauce · 1 tsp",
    "Rock sugar · 10 g",
    "Water · 700 ml"
+  ],
+  "why": [
+   "Blanching trimmed feet whole helps keep small bone fragments out of the broth.",
+   "Dissolving sugar and soy in water first distributes color evenly and prevents concentrated dark patches from scorching."
   ]
  },
  {
@@ -1493,6 +1853,10 @@
    "Cooking oil · 2 tsp",
    "Sugar · ½ tsp",
    "Scallions · 1"
+  ],
+  "why": [
+   "When the noodles bend but still feel springy, they are ready to absorb more liquid in the steamer.",
+   "Dividing the garlic sauce moistens the bottom layer while seasoning the shrimp directly."
   ]
  },
  {
@@ -1510,6 +1874,10 @@
    "Scallions · 2",
    "Seasoned soy sauce for fish · 1 tbsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "The thick flesh beside the backbone cooks slowest on this broad, flat fish. Scoring that area helps heat penetrate.",
+   "A bed of ginger and scallions leaves a little space under the skin, making it less likely to stick."
   ]
  },
  {
@@ -1527,6 +1895,10 @@
    "Scallions · 2",
    "Seasoned soy sauce for fish · 1 tbsp",
    "Sesame oil · 1 tsp"
+  ],
+  "why": [
+   "Ginger inside the cavity seasons the fish from within. Blotting the skin reduces water on the plate.",
+   "Waiting for a steady stream of steam gives you a reliable starting point for timing."
   ]
  },
  {
@@ -1546,6 +1918,10 @@
    "Salt · 2 g",
    "Cooking oil · 2 tsp",
    "Water · 250 ml"
+  ],
+  "why": [
+   "Thawed fillets keep shedding water. Blotting first helps the thin starch coating stay on the fish.",
+   "Soften the tomatoes before adding water so the broth contains tomato pulp as well as red juice."
   ]
  },
  {
@@ -1566,6 +1942,10 @@
    "Sugar · ½ tsp",
    "Cooking oil · 1 tsp",
    "Water · 550 ml"
+  ],
+  "why": [
+   "Blanching separately removes foam and separates thin slices so they won't cook in a clump.",
+   "Add water as soon as the chili sauce smells fragrant. Prolonged frying makes the fumes harsh and the color dark."
   ]
  },
  {
@@ -1584,6 +1964,10 @@
    "Seasoned soy sauce for fish · 1 tbsp",
    "Sesame oil · 1 tsp",
    "Water · 1 L"
+  ],
+  "why": [
+   "Thaw rings in advance so the outside won't overcook while the icy center melts.",
+   "Small batches bring the pot back to a boil faster and keep the first rings from sitting in hot water too long."
   ]
  },
  {
@@ -1603,6 +1987,10 @@
    "Light soy sauce · 2 tsp",
    "Black rice vinegar · 1 tsp",
    "Sugar · ½ tsp"
+  ],
+  "why": [
+   "Check the shells and signs of life first. Strong seasoning cannot make damaged or dead shellfish safe.",
+   "An opening shell is the signal to start timing. Keep boiling for the full interval after it opens."
   ]
  },
  {
@@ -1621,6 +2009,10 @@
    "Scallions · 1",
    "Chinese cooking wine · 1 tbsp",
    "Sesame oil · ½ tsp"
+  ],
+  "why": [
+   "Scrubbing keeps grit out of the steaming juices. Discard cracked and unresponsive clams before cooking.",
+   "One layer exposes every shell to steam and makes opening times easy to see."
   ]
  },
  {
@@ -1635,6 +2027,10 @@
   "items": [
    "Frozen breaded popcorn chicken · 250 g",
    "Sweet chili sauce · 1 tbsp"
+  ],
+  "why": [
+   "Frozen breaded chicken can be raw or precooked. Package instructions account for that difference and the size of the pieces.",
+   "Air needs to circulate around each piece. Crowded surfaces trap moisture and go soft."
   ]
  },
  {
@@ -1654,6 +2050,10 @@
    "Oyster sauce · 2 tsp",
    "Cornstarch · 2 tsp",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "Bone shapes affect how evenly heat penetrates. Choose similar small ribs and blot off surface moisture.",
+   "Season first, then add starch and oil. That helps flavor stick to the meat without forming thick floury clumps."
   ]
  },
  {
@@ -1679,6 +2079,14 @@
    "Cornstarch · 2 tsp",
    "Cooking oil · 2 tbsp",
    "Salt · 2 g"
+  ],
+  "why": [
+   "A gentle simmer firms the tofu surface slightly. A rolling boil knocks the corners off.",
+   "Wait until the beef juices evaporate. In a wet pan the bean paste boils instead of frying and releasing its red oil.",
+   "",
+   "",
+   "Tofu keeps releasing water. Let each addition of starch thicken before deciding how much more to add, or the sauce can turn pasty.",
+   "Ground Sichuan pepper keeps its fresh fragrance when added late. Long cooking dulls it."
   ]
  },
  {
@@ -1687,7 +2095,7 @@
    "Buy thin slices cut across the grain. Work in soy and 2 tbsp water gradually, then starch and 1 tsp oil. Chill 10 minutes. Tacky meat with no pooled water holds the coating.",
    "Dry-toast chilies and peppercorns over low heat until fragrant and deep red. Cool and crush in a bag. Remove promptly as residual heat keeps cooking them.",
    "Boil sprouts about 3 minutes until cooked and drain into a bowl. Fry paste in remaining oil on low until red, then simmer with ginger, garlic and 450 ml hot water for 3 minutes.",
-   "Slip beef into gently bubbling broth in two batches. Wait 15 seconds before separating. Cook through, about 1–2 minutes per batch. Crowding cools the broth and strips starch.",
+   "Slip beef into gently bubbling broth in two batches. Wait 15 seconds before separating. Cook through, about 1–2 minutes per batch.",
    "Reboil broth, pour over beef and sprouts and scatter crushed spices. Moisten with a spoonful of surface oil."
   ],
   "fix": "Cloudy broth? Stop stirring until the coating sets, then separate slices and cook through.",
@@ -1701,12 +2109,19 @@
    "Dried chilies · 6",
    "Sichuan peppercorns · 1 tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "Let the meat absorb water before coating it. It should feel tacky with no liquid left in the bowl.",
+   "Remove the chilies as soon as they turn deep red. Residual heat continues to toast them.",
+   "",
+   "Adding all the beef at once cools the broth, encourages clumps and makes the coating more likely to wash off.",
+   ""
   ]
  },
  {
   "name": "Sichuan Boiled Pork",
   "steps": [
-   "Work soy and 2 tbsp water into pork until tacky. Mix in starch and chill 10 minutes. A thin coating keeps slices silky.",
+   "Work soy and 2 tbsp water into pork until tacky. Mix in starch and chill 10 minutes.",
    "Tear cabbage. Use half a tbsp oil for ribs first, 2 minutes, then leaves until tender. Line a bowl with them. Frying drives off excess water.",
    "Use 1 tbsp oil to fry paste and half the garlic on low until red. Add 400 ml water and boil 3 minutes.",
    "Spread pork in simmering broth. Separate after coating sets, about 2–3 minutes until thickest piece cooks through. Transfer with broth.",
@@ -1723,12 +2138,19 @@
    "Chili flakes · 2 tsp",
    "Ground Sichuan pepper · ½ tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "A thin coating gives the pork a silky surface. If you see dry lumps, work in a few drops of water.",
+   "Frying the cabbage separately drives off some moisture so it won't dilute the broth in the serving bowl.",
+   "",
+   "",
+   ""
   ]
  },
  {
   "name": "Sichuan Fish in Chili Broth",
   "steps": [
-   "Blot 5 mm fish slices and toss with salt, 1 tbsp water and starch. Chill 10 minutes. Dry surfaces hold a thin coating and thicker pieces resist breaking.",
+   "Blot 5 mm fish slices and toss with salt, 1 tbsp water and starch. Chill 10 minutes.",
    "Boil soybean sprouts thoroughly and drain into a bowl.",
    "Cook ginger, garlic and paste in 1 tbsp oil on low until red. Add 500 ml water and simmer 5 minutes. Build flavor before adding delicate fish.",
    "Slide slices in individually. Once pale, nudge gently and cook about 3 minutes until opaque and flaky throughout. Pour over sprouts.",
@@ -1746,6 +2168,13 @@
    "Dried chilies · 8",
    "Sichuan peppercorns · 1 tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "Very thin fish slices curl and break easily. Removing surface water helps the starch coat them evenly.",
+   "",
+   "Develop the broth's flavor first so the delicate fish doesn't have to simmer while the spices infuse.",
+   "",
+   ""
   ]
  },
  {
@@ -1753,7 +2182,7 @@
   "steps": [
    "Cut blood curd into 1 cm pieces and snip tofu sheets into strips. Use fully cooked tripe. Gently blanch curd 2 minutes to clear foam without breaking it.",
    "Boil sprouts thoroughly, drain into a bowl and blanch tofu sheets separately for 1 minute.",
-   "Fry garlic and bean paste gently in oil until glossy. Melt in the hot pot base, add 650 ml hot water and boil 5 minutes. Both pastes contain salt, so taste first.",
+   "Fry garlic and bean paste gently in oil until glossy. Melt in the hot pot base, add 650 ml hot water and boil 5 minutes.",
    "Simmer curd and tofu strips 5 minutes. Add cooked tripe last and bring back to a boil until piping hot throughout.",
    "Lift solids onto sprouts, pour in broth and dust with Sichuan pepper."
   ],
@@ -1768,12 +2197,19 @@
    "Minced garlic · 10 g",
    "Ground Sichuan pepper · ½ tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "A gentle simmer keeps the blood curd intact while lifting off foam from the packing liquid.",
+   "",
+   "Both seasonings contain salt. Taste the cooked broth before deciding whether to add any.",
+   "",
+   ""
   ]
  },
  {
   "name": "Mala Dry Pot",
   "steps": [
-   "Blanch thin lotus slices about 2 minutes, cauliflower and potatoes about 3 minutes separately. They should pierce but hold shape. Separate timing prevents mushy florets.",
+   "Blanch thin lotus slices about 2 minutes, cauliflower and potatoes about 3 minutes separately. They should pierce but hold shape.",
    "Spread to drain until no puddles remain so the pot stays dry. Devein and blot shrimp. Fry in half the oil over medium until opaque and remove.",
    "Warm peppercorns, chilies, ginger and garlic in remaining oil over low. Add paste once fragrant and stir 40 seconds.",
    "Over medium, coat lotus and cauliflower first. Fold in potato and shrimp from below for 2 minutes.",
@@ -1791,12 +2227,19 @@
    "Sichuan peppercorns · ½ tsp",
    "Cooking oil · 2 tbsp",
    "Toasted sesame seeds · 1 tsp"
+  ],
+  "why": [
+   "Separate blanching lets you remove the cauliflower before it crumbles while the potatoes finish cooking.",
+   "Wet vegetables turn a dry pot into soup. Keep draining until no liquid gathers under them.",
+   "",
+   "",
+   ""
   ]
  },
  {
   "name": "Chengdu Maocai",
   "steps": [
-   "Mix garlic and pepper oil in a serving bowl and tear clean lettuce. Hot broth will release their aroma at serving time.",
+   "Mix garlic and pepper oil in a serving bowl and tear clean lettuce.",
    "Fry bean paste gently in oil until red. Melt in base, add 750 ml water and boil 5 minutes.",
    "Cook fish balls per package. Add potato slices for the last 3–5 minutes and lift both into the bowl. Removing cooked items separately protects delicate slices.",
    "Separate beef in broth and cook through. Wilt lettuce briefly. Transfer both to the bowl.",
@@ -1814,6 +2257,13 @@
    "Sichuan pepper oil · 1 tsp",
    "Scallions · 1",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "Pouring hot broth onto the garlic and pepper oil in the bowl brings out their aroma at the last moment.",
+   "",
+   "Cook and lift out the longer-cooking ingredients first. Thin slices don't need to soak for the same length of time.",
+   "",
+   ""
   ]
  },
  {
@@ -1821,7 +2271,7 @@
   "steps": [
    "Loosen sesame paste gradually with 4 tbsp warm water, garlic and ground pepper. Dilution prevents clumps in soup.",
    "Melt soup base on low. Add 600 ml water and boil. Add fish balls and thawed tofu and cook fully per package.",
-   "Boil noodles separately until no hard center remains and drain. This keeps excess starch out of the broth.",
+   "Boil noodles separately until no hard center remains and drain.",
    "Cook cabbage until tender in broth. Add milk and stir gently until thoroughly hot with small bubbles.",
    "Off heat stir in sesame sauce and noodles. Taste before salting."
   ],
@@ -1836,6 +2286,13 @@
    "Sesame paste · 2 tbsp",
    "Ground Sichuan pepper · ½ tsp",
    "Crushed garlic · 1 tsp"
+  ],
+  "why": [
+   "Thinning the sesame paste first prevents it from forming small lumps in hot soup.",
+   "",
+   "A separate noodle pot keeps excess starch out of the soup so it won't catch on the bottom.",
+   "",
+   ""
   ]
  },
  {
@@ -1858,16 +2315,23 @@
    "Ginger and garlic · 15 g",
    "Cornstarch · 1 tbsp",
    "Cooking oil · 3 tbsp"
+  ],
+  "why": [
+   "Letting moisture evaporate helps the edges brown and limits oil splatter.",
+   "Use just enough starch to cover damp spots. Shake off excess powder so it won't fall into the pan and burn.",
+   "",
+   "",
+   ""
   ]
  },
  {
   "name": "Chongqing Chili Chicken",
   "steps": [
    "Coat 2 cm chicken cubes in soy and wine, then starch. Chill 15 minutes. Snip chilies and shake out loose seeds so they don't burn.",
-   "Use 2 tbsp oil over medium and work in batches. Leave 2 minutes until edges whiten before turning. Crowding traps water and prevents browning.",
+   "Use 2 tbsp oil over medium and work in batches. Leave 2 minutes until edges whiten before turning.",
    "Turn and fry about 5–7 minutes until cooked through. Remove and reduce heat.",
    "Add remaining oil, warm peppercorns first, then ginger, garlic and dried chilies. Return chicken as chilies turn deep red.",
-   "Toss over medium about 1 minute. Add sugar and sesame. This stage perfumes already cooked meat."
+   "Toss over medium about 1 minute. Add sugar and sesame."
   ],
   "fix": "If chilies blacken, discard the spices and oil, set chicken aside and start fresh on low.",
   "items": [
@@ -1881,6 +2345,13 @@
    "Sugar · ½ tsp",
    "Toasted sesame seeds · 1 tsp",
    "Cooking oil · 3 tbsp"
+  ],
+  "why": [
+   "Even pieces finish together. Shaking out loose chili seeds reduces tiny burnt flecks.",
+   "Crowding releases too much water at once. The chicken starts browning only after surface moisture evaporates.",
+   "",
+   "",
+   "This last toss coats cooked chicken in fragrant oil. The pieces need to be fully cooked before this short step."
   ]
  },
  {
@@ -1903,6 +2374,13 @@
    "Dried chilies · 5",
    "Cornstarch · 2 tbsp",
    "Cooking oil · 3 tbsp"
+  ],
+  "why": [
+   "A thin layer of starch sets on the exposed cut surfaces and keeps crabmeat from breaking into the broth.",
+   "",
+   "Bean paste contains moisture. Fry gently until it colors the oil, then add water to carry that flavor into the broth.",
+   "",
+   ""
   ]
  },
  {
@@ -1926,6 +2404,13 @@
    "Sugar · 1 tsp",
    "Light soy sauce · 1 tbsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "Excess water makes hot oil splatter. Whole garlic cloves stand up better to a long simmer.",
+   "",
+   "",
+   "Shells turn red before the flesh is cooked. Check inside the largest tail instead of stopping at the color change.",
+   ""
   ]
  },
  {
@@ -1947,13 +2432,20 @@
    "Sichuan peppercorns · ½ tsp",
    "Light soy sauce · 1 tsp",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "Splitting thick stems helps them cook through while the florets still hold their shape.",
+   "Gentle rendering flavors the cauliflower with pork fat. Lightly golden pork edges are enough.",
+   "",
+   "",
+   ""
   ]
  },
  {
   "name": "Dry-Fried Green Beans",
   "steps": [
    "Remove ends and strings. Snap into 5 cm lengths and set thick ones aside.",
-   "Boil thick beans first, then the rest. After boiling resumes cook at least 10 minutes until fully tender throughout. Drain. Blistered skin alone cannot show doneness.",
+   "Boil thick beans first, then the rest. After boiling resumes cook at least 10 minutes until fully tender throughout. Drain.",
    "Fry in 1 tbsp oil over medium, leaving undisturbed between turns until wrinkled. Remove.",
    "Cook pork in remaining oil, breaking it up. Add preserved greens, peppercorns, snipped chili and garlic over low. Start with half the soy because greens are salty.",
    "Return beans and toss 1 minute. Confirm thickest beans are fully cooked before tasting."
@@ -1968,6 +2460,13 @@
    "Sichuan peppercorns · ½ tsp",
    "Light soy sauce · 1 tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "",
+   "The dry-frying stage wrinkles the surface. Blisters alone cannot tell you whether the beans inside are cooked.",
+   "",
+   "Preserved greens already contain salt, so start with half the soy sauce.",
+   ""
   ]
  },
  {
@@ -1989,6 +2488,13 @@
    "Dried chilies · 4",
    "Sichuan peppercorns · ½ tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "Excess surface starch glues slices together. A short boil also cuts the time needed for pan-frying.",
+   "",
+   "",
+   "Let the onion's moisture evaporate first to keep the browned potato slices from softening again.",
+   ""
   ]
  },
  {
@@ -2010,6 +2516,13 @@
    "Light soy sauce · 2 tsp",
    "Sugar · ½ tsp",
    "Toasted sesame seeds · 1 tsp"
+  ],
+  "why": [
+   "Rinsing away loose starch keeps a sticky film from forming inside the holes.",
+   "",
+   "The holes hold water that can dilute even a carefully balanced chili dressing.",
+   "",
+   ""
   ]
  },
  {
@@ -2032,13 +2545,20 @@
    "Chinese cooking wine · 2 tsp",
    "Cornstarch · 1 tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "Ask for slices of even thickness. Thin ones toughen while you wait for thick pieces to cook.",
+   "",
+   "",
+   "A little steam carries heat to the center without turning the surface tough from prolonged frying.",
+   ""
   ]
  },
  {
   "name": "Mala Pressed Tofu",
   "steps": [
    "Snip even strips, blanch 1 minute and drain.",
-   "Brown edges in half the oil over medium. Turn and push aside. A light crust keeps a pleasant chew while a hard shell blocks seasoning.",
+   "Brown edges in half the oil over medium. Turn and push aside.",
    "Fry spices gently in remaining oil until fragrant. Add soy, sugar and 200 ml water.",
    "Cover and simmer 12 minutes, turning once. Uncover to reduce. Allow flavor to penetrate before concentrating the sauce.",
    "Remove star anise off heat. Toss chili powder and sesame in residual warmth."
@@ -2054,6 +2574,13 @@
    "Sugar · 1 tsp",
    "Toasted sesame seeds · 1 tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "",
+   "A light crust gives the tofu chew. Frying it hard all over makes it harder for the sauce to penetrate.",
+   "",
+   "Season the strips in plenty of liquid before reducing it. Otherwise the surface gets salty while the center stays bland.",
+   ""
   ]
  },
  {
@@ -2063,7 +2590,7 @@
    "Divide peppercorns. Mix soy, sugar and 3 tbsp water.",
    "Warm half the peppercorns gently in oil. Add garlic and snipped pickled chilies when citrus aromas emerge.",
    "Add eggplant and sauce. Cover over low heat for 3 minutes, nudging gently.",
-   "Add remaining peppercorns and vinegar. Toss, cover 30 seconds and turn off. Early pepper perfumes oil while late pepper preserves freshness."
+   "Add remaining peppercorns and vinegar. Toss, cover 30 seconds and turn off."
   ],
   "fix": "If eggplant is already very soft, reduce sauce separately and pour over.",
   "items": [
@@ -2075,6 +2602,13 @@
    "Vinegar · 1 tsp",
    "Sugar · ½ tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "Steaming collapses the spongy structure so the eggplant absorbs less oil in the pan.",
+   "",
+   "",
+   "",
+   "The first batch perfumes the oil. The second adds fresh tingling notes that fade with prolonged simmering."
   ]
  },
  {
@@ -2097,6 +2631,13 @@
    "Black rice vinegar · 2 tsp",
    "Scallions · 1",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "",
+   "Boiling before browning prevents burnt edges and raw centers. Draining also reduces splatter.",
+   "",
+   "Powdered spices scorch quickly. The heat left in the pan is enough to release their aroma.",
+   ""
   ]
  },
  {
@@ -2120,6 +2661,13 @@
    "Vinegar · 1 tbsp",
    "Sugar · 1 tsp",
    "Chopped roasted peanuts · 20 g"
+  ],
+  "why": [
+   "A gentle simmer heats the thick meat gradually. Vigorous boiling can tear the skin before the meat cooks.",
+   "",
+   "",
+   "Sugar dissolves in water rather than oil. Mix it into the broth first so no crystals remain at the bottom.",
+   ""
   ]
  },
  {
@@ -2143,6 +2691,13 @@
    "Black rice vinegar · 2 tsp",
    "Sugar · 1 tsp",
    "Roasted peanuts · 20 g"
+  ],
+  "why": [
+   "Separate warm slices before they cool and stick together.",
+   "",
+   "Broth moistens the meat while chili oil carries aroma. Using oil alone can feel heavy.",
+   "",
+   ""
   ]
  },
  {
@@ -2150,7 +2705,7 @@
   "steps": [
    "Spread chicken flat over ginger. Steam 18–22 minutes until cooked through. Unfold thick edges to prevent cold spots.",
    "Cool 2 tbsp thoroughly heated cooking juices. Smash cucumber, break up and drain.",
-   "Once comfortable to handle, pull meat along the grain into chopstick-width strips. Thin shreds can absorb too much seasoning.",
+   "Once comfortable to handle, pull meat along the grain into chopstick-width strips.",
    "Mix juices with sugar, soy, vinegar and garlic. Toss into chicken until absorbed.",
    "Add cucumber, both oils and sesame. Toss and serve now."
   ],
@@ -2166,6 +2721,13 @@
    "Sichuan pepper oil · 1 tsp",
    "Toasted sesame seeds · 2 tsp",
    "Sugar · ½ tsp"
+  ],
+  "why": [
+   "Unfold the thick end so it cooks evenly. The steaming juices can moisten the shredded meat later.",
+   "",
+   "Very thin shreds pick up too much seasoning and can taste salty and dry.",
+   "",
+   ""
   ]
  },
  {
@@ -2190,6 +2752,13 @@
    "Sugar · 1 tsp",
    "Salt · 2 g",
    "Toasted sesame seeds · 1 tbsp"
+  ],
+  "why": [
+   "",
+   "Hot broth dissolves sugar and salt easily. Let it cool before adding pepper oil to preserve its fresh fragrance.",
+   "",
+   "Oil floats on top and seasoning collects below. Turning the skewers distributes both more evenly than simply soaking them.",
+   ""
   ]
  },
  {
@@ -2212,6 +2781,13 @@
    "Ground Sichuan pepper · 1 tsp",
    "Toasted sesame seeds · 1 tbsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "If the meat falls apart when lifted, it won't hold together in long strips.",
+   "",
+   "",
+   "As the last water evaporates, the temperature rises quickly. Chili powder can burn within seconds.",
+   ""
   ]
  },
  {
@@ -2221,7 +2797,7 @@
    "Snip dried chilies and remove loose seeds. Drain meat and fry in batches over medium for about 8 minutes until moisture subsides so the spices fry properly.",
    "Add ginger, garlic, star anise, peel and half the peppercorns. Add remaining soy, sugar and 150 ml hot water.",
    "Simmer covered about 20 minutes. Verify meat near bone is cooked, then reduce uncovered to a thin glaze.",
-   "Stir in chilies and remaining pepper on low for 2 minutes. Spread to cool. Late chilies keep their deep red color and avoid bitterness."
+   "Stir in chilies and remaining pepper on low for 2 minutes. Spread to cool."
   ],
   "fix": "If tough, add hot water and braise longer before adding chilies. Watch for small bones.",
   "items": [
@@ -2236,6 +2812,13 @@
    "Chinese cooking wine · 1 tbsp",
    "Sugar · 1 tsp",
    "Cooking oil · 3 tbsp"
+  ],
+  "why": [
+   "",
+   "Wait until the surface firms up and steam subsides so the spices can fry without losing their fragrance in a cloud of vapor.",
+   "",
+   "",
+   "Late addition keeps the chilies deep red and avoids the bitterness of frying them as long as the meat."
   ]
  },
  {
@@ -2259,6 +2842,13 @@
    "Sugar · 1 tsp",
    "Black rice vinegar · 1 tsp",
    "Cooking oil · 3 tbsp"
+  ],
+  "why": [
+   "",
+   "Thick strips retain a meaty center after soaking up the sauce instead of becoming dry threads.",
+   "",
+   "The browned strips take up the seasoned broth again, keeping them flavorful even after cooling.",
+   ""
   ]
  },
  {
@@ -2283,13 +2873,20 @@
    "Dark soy sauce · 1 tsp",
    "Rock sugar · 10 g",
    "Chinese cooking wine · 1 tbsp"
+  ],
+  "why": [
+   "",
+   "Whole spices release flavor more slowly than ground ones. Simmering them first builds an aromatic base.",
+   "",
+   "",
+   "Boiling concentrates the salt. Steeping adds flavor without further reducing the broth."
   ]
  },
  {
   "name": "Garlic Mala Chicken Feet",
   "steps": [
    "Start trimmed feet in cold water, boil 3 minutes and drain. Crush half the garlic lightly and mince the rest.",
-   "Gently fry crushed cloves and ginger until pale gold. Add peppercorns and chilies. Whole cloves tolerate simmering while minced garlic adds freshness later.",
+   "Gently fry crushed cloves and ginger until pale gold. Add peppercorns and chilies.",
    "Add 600 ml water, soy sauces and sugar. Boil and add feet.",
    "Cover and simmer 35–45 minutes until thick skin pierces easily. Uncover.",
    "Cook minced garlic 2 more minutes until sauce barely coats skin. Gelatin thickens as it cools."
@@ -2305,6 +2902,13 @@
    "Dark soy sauce · 1 tsp",
    "Sugar · 1 tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "",
+   "Whole cloves tolerate simmering. Minced garlic added near the end gives a fresher, more distinct aroma.",
+   "",
+   "",
+   "Gelatin thickens as the sauce cools. Leave some flowing liquid so the feet don't stick together."
   ]
  },
  {
@@ -2328,6 +2932,13 @@
    "Light soy sauce · 1 tbsp",
    "Rock sugar · 8 g",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "",
+   "Breaking up the paste in oil first prevents concentrated pockets of salty seasoning in the broth.",
+   "",
+   "Soften the skin before reducing the sauce. Concentrating gelatin too early makes the bottom prone to scorching.",
+   ""
   ]
  },
  {
@@ -2350,6 +2961,13 @@
    "Ginger and garlic · 15 g",
    "Light soy sauce · 1 tbsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "Braise until the ribs are tender enough to bite. The dry-pot stage only browns and seasons them.",
+   "",
+   "",
+   "A little broth carries concentrated sauce into the crevices of the ribs. Too much spoils the dry-pot texture.",
+   ""
   ]
  },
  {
@@ -2359,7 +2977,7 @@
    "Sear wings in half the oil over medium about 3 minutes per side until skin sets. Golden skin doesn't mean the center is done.",
    "Add 100 ml hot water, cover about 12 minutes and turn halfway. Check thickest meat and remove when cooked.",
    "Once water evaporates, use remaining oil on low for garlic, spices and paste. Add lotus when oil turns red.",
-   "Nudge in wings and potatoes for 2 minutes. Adding fragile potatoes last protects them."
+   "Nudge in wings and potatoes for 2 minutes."
   ],
   "fix": "If already dark, skip further searing and braise until fully cooked before coating briefly.",
   "items": [
@@ -2373,6 +2991,13 @@
    "Ginger · 3 slices",
    "Light soy sauce · 2 tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "",
+   "Chicken skin can turn golden while the center is still raw. The covered simmer finishes cooking the inside.",
+   "",
+   "",
+   "Sturdy lotus root goes in first and fragile potato slices go in last so they stay whole."
   ]
  },
  {
@@ -2396,6 +3021,13 @@
    "Dried chilies · 5",
    "Chinese cooking wine · 2 tsp",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "",
+   "The intestine releases its own fat. Leave only a thin layer in the pan for frying aromatics.",
+   "",
+   "",
+   "Braised intestine and fermented black beans are already salty. Taste before adding any salt."
   ]
  },
  {
@@ -2418,6 +3050,13 @@
    "Chinese cooking wine · 1 tbsp",
    "Cornstarch · 2 tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "Evenly sized small pieces cook together. Pay particular attention to the thick leg meat.",
+   "",
+   "",
+   "Give the starch coating time to set. Keep enough broth in the pot to immerse the thick pieces.",
+   ""
   ]
  },
  {
@@ -2439,6 +3078,13 @@
    "Scallions · 2",
    "Sugar · ½ tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "",
+   "Opening is the signal to start timing. The final brief stir-fry is for seasoning already cooked shellfish.",
+   "",
+   "A little liquid carries sauce into the shells and onto the meat more effectively than a dry paste.",
+   ""
   ]
  },
  {
@@ -2447,7 +3093,7 @@
    "Thaw squid, separate thick rings and snip celery.",
    "Boil water with half the ginger and wine. Cook rings in batches until opaque throughout. Drain so squid juices won't dilute sauce.",
    "Gently fry remaining ginger, garlic, chilies and peppercorns. Add bean paste then fry celery over medium 2 minutes.",
-   "When celery turns bright and pliable, return squid for about 30 seconds. Long reheating toughens cooked rings.",
+   "When celery turns bright and pliable, return squid for about 30 seconds.",
    "Turn off heat once sauce coats the inside and outside of each ring."
   ],
   "fix": "If watery, remove squid and reduce sauce with celery. Toss together off heat.",
@@ -2460,6 +3106,13 @@
    "Chili bean paste · 2 tsp",
    "Chinese cooking wine · 1 tbsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "",
+   "Blanching releases moisture into a separate pot so the chili sauce stays concentrated.",
+   "",
+   "The squid is already cooked. The longer it stays in the hot pan, the more it shrinks and toughens.",
+   ""
   ]
  },
  {
@@ -2482,6 +3135,13 @@
    "Salt · 3 g",
    "Cornstarch · 2 tsp",
    "Cooking oil · 2 tbsp"
+  ],
+  "why": [
+   "Aim for a slight tackiness. A heavy layer of starch turns the broth cloudy and thick.",
+   "",
+   "",
+   "",
+   "The early peppercorns season the broth. The late batch keeps its fresh citrus fragrance."
   ]
  },
  {
@@ -2504,6 +3164,13 @@
    "Sugar · 1 tsp",
    "Cilantro · 2",
    "Toasted sesame seeds · 1 tsp"
+  ],
+  "why": [
+   "Too many layers stick together in the pot and prevent the middle strips from heating through.",
+   "",
+   "A thin dressing reaches into the folds before the oil coats the tofu.",
+   "",
+   ""
   ]
  },
  {
@@ -2526,6 +3193,13 @@
    "Vinegar · 2 tsp",
    "Scallions · 1",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "Rinsing and blanching reduce the smell of the packing liquid. Use cooked konjac, never raw konjac.",
+   "",
+   "",
+   "Konjac absorbs little liquid inside, so the key is an even coating of sauce on the surface.",
+   ""
   ]
  },
  {
@@ -2547,6 +3221,13 @@
    "Black rice vinegar · 2 tsp",
    "Sugar · ½ tsp",
    "Cooking oil · 1 tbsp"
+  ],
+  "why": [
+   "Water on the leaves quickly lowers oil temperature and can make hot oil splatter.",
+   "",
+   "Fresh cabbage lowers the temperature just as the chilies start to darken, stopping them from scorching.",
+   "",
+   "The first vinegar seasons the dish as it cooks. The second preserves a bright acidic finish."
   ]
  },
  {
@@ -2570,6 +3251,13 @@
    "Crushed garlic · 2 tsp",
    "Scallions · 2",
    "Rendered lard · 2 tsp"
+  ],
+  "why": [
+   "Garlic water distributes the aroma through every bite without big pieces of raw garlic.",
+   "",
+   "Dissolving the seasonings into broth first lets you toss the noodles immediately, before they stick together.",
+   "",
+   ""
   ]
  },
  {
@@ -2594,6 +3282,13 @@
    "Crushed garlic · 1 tsp",
    "Cooking oil · 1 tbsp",
    "Scallions · 1"
+  ],
+  "why": [
+   "Pork crisps only after moisture evaporates. Adding preserved greens too early makes that change harder to see.",
+   "",
+   "The sauce should pour slowly off a spoon. It will thicken further as it cools.",
+   "",
+   ""
   ]
  },
  {
@@ -2619,6 +3314,13 @@
    "Vinegar · 1 tbsp",
    "Sugar · 1 tsp",
    "Crushed garlic · 2 tsp"
+  ],
+  "why": [
+   "",
+   "A thick continuous ribbon coats everything. A stiff paste can stick to the first leaf it touches.",
+   "",
+   "Lifting each ingredient out as it finishes means the greens don't cook as long as the fish balls.",
+   ""
   ]
  },
  {
@@ -2627,7 +3329,7 @@
    "Soak noodles as directed until they bend without breaking. Hydrating thick strands prevents mushy outsides and hard centers.",
    "Divide soy, sugar, garlic, pepper, chili oil and 2 tbsp vinegar between two bowls. Reserve the rest of the vinegar.",
    "Boil broth separately. Pour into bowls to dissolve sugar.",
-   "Boil noodles separately in ample water about 5–8 minutes until springy and cooked through. Keeping cloudy cooking water separate leaves the broth clear.",
+   "Boil noodles separately in ample water about 5–8 minutes until springy and cooked through.",
    "Add noodles, remaining vinegar, pickles, cilantro and peanuts. Late vinegar stays bright and peanuts stay crisp."
   ],
   "fix": "If too sour dilute with hot broth, then adjust sugar. Return firm noodles to plain boiling water.",
@@ -2643,6 +3345,13 @@
    "Crushed garlic · 2 tsp",
    "Sugar · 1 tsp",
    "Clear broth · 500 ml"
+  ],
+  "why": [
+   "Soaking through prevents soft, mushy surfaces around hard centers. Thick noodles need extra time.",
+   "",
+   "",
+   "The cooking water becomes starchy. Making broth separately gives the hot and sour soup a cleaner finish.",
+   "Late vinegar keeps its bright aroma. Peanuts stay crisp when added just before eating."
   ]
  },
  {
@@ -2666,6 +3375,13 @@
    "Sugar · 2 tsp",
    "Crushed garlic · 2 tsp",
    "Sesame oil · 2 tsp"
+  ],
+  "why": [
+   "",
+   "",
+   "Letting steam escape keeps the strands separate. Hot noodles would soak up dressing too quickly.",
+   "",
+   "Salt draws water out of cucumber. Add it last to keep the sauce from thinning."
   ]
  },
  {
@@ -2675,7 +3391,7 @@
    "Center about 8 g per wrapper. Fold in half, press air out and seal. Moisten and join bottom corners. Keep edges free of fat for a tight seal.",
    "Divide remaining soy, scallions, chili oil, pepper, vinegar, sugar and garlic between two bowls. Add 2 tbsp boiling water to each.",
    "Cook in batches in plenty of boiling water, nudging the bottom. Maintain a moderate boil for about 5–7 minutes.",
-   "Check the largest filling is thoroughly cooked before draining and tossing. Floating alone doesn't show meat is done."
+   "Check the largest filling is thoroughly cooked before draining and tossing."
   ],
   "fix": "For splitting wrappers, lower the boil and cook smaller batches. Fully cook any escaped meat.",
   "items": [
@@ -2690,6 +3406,13 @@
    "Vinegar · 2 tsp",
    "Sugar · ½ tsp",
    "Crushed garlic · 2 tsp"
+  ],
+  "why": [
+   "When the chopsticks lift the filling in a sticky mass, it is less likely to fall apart as it cooks.",
+   "Greasy edges won't seal tightly. Keep the filling in the middle.",
+   "",
+   "",
+   "Floating reflects changes in the wrapper and air inside. Check the meat filling separately."
   ]
  },
  {
@@ -2715,6 +3438,13 @@
    "Red chili oil · 2 tbsp",
    "Crushed garlic · 1 tbsp",
    "Ground Sichuan pepper · a pinch"
+  ],
+  "why": [
+   "Infusing the water captures the aroma without leaving whole peppercorns in the filling.",
+   "Seasoned sweet soy thickens further as it cools. Stop before it forms sticky threads.",
+   "",
+   "",
+   "Sweetness, chili and garlic lead this dressing. Use a light touch with the numbing pepper."
   ]
  },
  {
@@ -2739,6 +3469,13 @@
    "Scallions · 1",
    "Chopped roasted peanuts · 15 g",
    "Cooking oil · 1 tsp"
+  ],
+  "why": [
+   "Thin strips break when tossed. Larger pieces hold their smooth, tender texture.",
+   "",
+   "A water-based dressing first spreads evenly over the slippery surface.",
+   "",
+   "Crunchy toppings retain their texture longer if they meet the dressing just before serving."
   ]
  },
  {
@@ -2760,6 +3497,13 @@
    "Salt · 2 g",
    "Sugar · ½ tsp",
    "Cooking oil · 2 tsp"
+  ],
+  "why": [
+   "Premixing the powders gives each peanut a more even balance of salt and Sichuan pepper.",
+   "",
+   "Roasted peanuts only need warming and seasoning. Waiting for them to crisp in the pan risks burning them.",
+   "",
+   ""
   ]
  },
  {
@@ -2781,6 +3525,13 @@
    "Salt · 15 g",
    "Sesame oil · 1 tsp",
    "Water · 1.2 L"
+  ],
+  "why": [
+   "Small openings in the pods let seasoned water reach the beans faster than it can pass through intact skins.",
+   "Infuse the spices first so the beans won't overcook while waiting for the broth to develop flavor.",
+   "",
+   "",
+   "Two additions give the broth a seasoned base and a fresh peppery aroma at the end."
   ]
  }
 ]
