@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffbf6">
-<title>有高人 Yougaoren｜敬请期待</title>
-<meta name="description" content="有高人，高人不必远求。网站即将上线，先来挑战《高人越岭》、《甲方又改了！》和《导师，我想毕业！》。">
+<title>有高人 Yougaoren｜小游戏与家常菜谱</title>
+<meta name="description" content="来有高人玩《高人越岭》、《甲方又改了！》和《导师，我想毕业！》，或翻阅 150 道中英双语家常菜谱。">
 <script>if(/^#game=\d+(&|$)/.test(location.hash))location.replace('design.html'+location.hash)</script>
 <link rel="canonical" href="https://yougaoren.com/">
 <script type="application/ld+json">
@@ -42,7 +42,10 @@ a:after{content:'→';font-size:22px;margin-left:auto}
 a:hover{transform:translateY(-3px)}
 a:active{transform:translateY(2px)}
 a.phd{background:#d9ceff;box-shadow:0 4px #ab94e1,0 12px 22px #45358322}
-@media(max-width:840px){nav{flex-direction:column}a{width:min(280px,88vw);padding:12px 20px}}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(26px,6svh,54px)}
+nav a{width:276px}a.cook{background:#bde9cf;box-shadow:0 4px #75b791,0 12px 22px #33715720}
+nav small{display:block;font:600 12px/1.3 system-ui;letter-spacing:.04em;margin-top:3px;opacity:.82}
+@media(max-width:620px){main{padding:32px 12px 48px}nav{grid-template-columns:1fr;gap:14px}nav a{width:min(312px,90vw);padding:10px 20px}}
 </style><script defer src="./analytics.js"></script>
 </head><body><main>
 <section>
@@ -58,11 +61,11 @@ a.phd{background:#d9ceff;box-shadow:0 4px #ab94e1,0 12px 22px #45358322}
 <div><h1>有高人</h1><div class="motto" aria-label="高人不必远求"><span>高</span><span>人</span><span>不</span><span>必</span><span>远</span><span>求</span></div></div>
 </div>
 
-<p>敬请期待<span class="english" lang="en">Coming Soon</span></p>
+<p>玩一局，做道菜<span class="english" lang="en">Games &amp; Recipes</span></p>
 </section>
 
-<nav aria-label="选择小游戏">
-<a href="ridge.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="32" cy="15" r="10" fill="#ffac43"/><path d="M1 39 18 10 29 29 35 21 47 39Z" fill="#97c6ff"/><path d="M10 24 18 10 26 24 19 21 16 25Z" fill="white"/><path d="M2 39 14 29 24 35 34 26 46 39Z" fill="#5586c7"/></svg>高人越岭</a>
+<nav aria-label="小游戏与菜谱 · Games and recipes">
+<a href="ridge.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="32" cy="15" r="10" fill="#ffac43"/><path d="M1 39 18 10 29 29 35 21 47 39Z" fill="#97c6ff"/><path d="M10 24 18 10 26 24 19 21 16 25Z" fill="white"/><path d="M2 39 14 29 24 35 34 26 46 39Z" fill="#5586c7"/></svg><span>高人越岭<small lang="en">Mountain Run</small></span></a>
 <a href="design.html"><svg class="cat" viewBox="0 0 96 96" aria-hidden="true">
 <g stroke="#14203c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#314774" d="M17 94q1-26 31-26t31 26Z"/>
@@ -73,6 +76,7 @@ a.phd{background:#d9ceff;box-shadow:0 4px #ab94e1,0 12px 22px #45358322}
 <path d="M40 19l2 6m6-7v8m8-7-2 5" stroke="#c26919"/>
 <g fill="#15223d"><path d="M17 35h26v9q-2 14-21 6Z m36 0h26l-5 15q-18 6-21-6Z M45 55h6l-3 3Z"/><path d="M43 39h10M15 55 3 52m12 9L5 63m76-8 12-3m-12 9 10 2M48 59q-4 7-9 2m9-2q4 7 9 2" fill="none"/></g>
 <path stroke="white" d="M25 44l4-5m31 5 4-5"/>
-</g></svg>甲方又改了！</a>
-<a class="phd" href="phd.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#35417d" d="M10 21v13q14 12 28 0V21Z"/><path fill="#182744" d="M1 17 24 6l23 11-23 11Z"/><path stroke="#ffc34e" stroke-width="3" fill="none" d="m24 17 18 4v12"/><circle cx="42" cy="34" r="3" fill="#f29026"/></svg>导师，我想毕业</a>
+</g></svg><span>甲方又改了！<small lang="en">Client Revisions</small></span></a>
+<a class="phd" href="phd.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#35417d" d="M10 21v13q14 12 28 0V21Z"/><path fill="#182744" d="M1 17 24 6l23 11-23 11Z"/><path stroke="#ffc34e" stroke-width="3" fill="none" d="m24 17 18 4v12"/><circle cx="42" cy="34" r="3" fill="#f29026"/></svg><span>导师，我想毕业<small lang="en">PhD Life</small></span></a>
+<a class="cook" href="cookbook/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M25 24 41 4M31 24 46 8" stroke="#8c512e" stroke-width="3" stroke-linecap="round"/><g fill="#fff9ea" stroke="#17334b" stroke-width="2.3"><path d="M8 25a10 10 0 0 1 10-12q8-9 15 1 10 0 8 12"/><path d="M17 38h14v5H17z"/><path d="M3 23h42q-3 17-21 17T3 23Z" fill="#ffab52"/></g><path d="M11 29q12 6 26 0" stroke="#fff9ea" stroke-width="3" fill="none"/></svg><span>家常菜谱<small lang="en">150 Recipes</small></span></a>
 </nav></main></body></html>

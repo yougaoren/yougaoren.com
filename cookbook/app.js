@@ -1,0 +1,82 @@
+'use strict'
+const root=document.querySelector('#app'),base='https://yougaoren.com/cookbook/'
+const offline=!!window.BOOK, params=new URLSearchParams(location.search)
+const page=offline?Number(params.get('dish')):Number(document.body.dataset.dish)
+let lang=params.get('lang')||'both'
+if(!['zh','en','both'].includes(lang)) lang='both'
+let data,selected=Number(params.get('group'))||0,sort=params.get('sort')||'default',query=params.get('q')||''
+const t=(zh,en)=>lang==='zh'?zh:lang==='en'?en:zh+' · '+en
+const pair=(zh,en)=>lang==='zh'?zh:lang==='en'?en:zh+'<span class="en" lang="en">'+en+'</span>'
+const groups=[['全部','All'],['先试这几道','Start here'],['20 分钟内','Quick meals'],['麻辣菜','Mala'],['凉拌','Cold dishes'],['蒸锅','Steamed'],['炒菜','Stir-fries'],['煮炖','Soups & braises'],['电饭煲','Rice cooker'],['空气炸锅','Air fryer'],['面食小吃','Noodles & snacks']]
+const group=r=>r.n>140?10:[0,4,5,8,9,7,6][r.g]
+const label=g=>t(...groups[g])
+const time=r=>t(r.time+' 分钟',r.time+' min')
+const photo=r=>offline?window.PHOTOS[r.n-1]:'img/'+r.n+'.webp'
+const url=(n,share=false)=>{
+ const p=new URLSearchParams({lang})
+ if(offline&&!share&&n)p.set('dish',n)
+ if(!n||!share){if(selected)p.set('group',selected);if(query)p.set('q',query);if(sort!=='default')p.set('sort',sort)}
+ return (share?base:offline?location.href.split(/[?#]/)[0]: './')+(n&&(!offline||share)?n+'.html':'')+'?'+p
+}
+if(!groups[selected])selected=0
+function remember(){
+ const u=new URL(location.href)
+ u.search=new URL(url(page),location.href).search
+ try{history.replaceState(null,'',u)}catch{}
+}
+const picks=[1,55,12,51,71,81,3,22,61,101,2,13,52,53,72,73,113,116,120,123,140,149]
+function rank(r){let i=picks.indexOf(r.n);return i<0?1000+group(r)*10000+Number(r.time):i}
+function order(a,b){return (sort==='time'?a.time-b.time:sort==='number'?a.n-b.n:rank(a)-rank(b))||a.n-b.n}
+function header(){
+ document.documentElement.lang=lang==='en'?'en':'zh-CN'
+ root.innerHTML='<header><a href="'+(offline?base+'../':'../')+'">← '+t('有高人','Yougaoren')+'</a><div class="language">'+[['zh','中文'],['both','双语'],['en','English']].map(([k,s])=>'<button data-lang="'+k+'" aria-pressed="'+(lang===k)+'" class="'+(lang===k?'active':'')+'">'+s+'</button>').join('')+'</div></header><main></main><footer class="note">'+pair('参考下厨房重新编写，部分口味经调整。图片为 AI 成品示意图。原谱和分享链接需联网打开。','Adapted from Xiachufang with some seasoning changes. AI-generated serving illustrations. Source and shared links require internet access.')+'</footer>'
+ root.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{const y=scrollY;lang=b.dataset.lang;remember();render();scrollTo(0,y)})
+}
+const guide=()=>'<div class="guide"><details><summary>'+t('量勺、火候与熟度','Measures, heat & doneness')+'</summary><p>'+pair('约两人份。1 汤匙为 15 毫升，1 茶匙为 5 毫升。用时为估算，解冻及长时间泡发需提前安排。上汽指锅内持续冒汽。微沸时汤面只有小泡。','Serves about two. 1 tbsp is 15 ml and 1 tsp is 5 ml. Times are estimates. Allow extra time for thawing and long soaks. Start steaming times at steady steam. A gentle simmer shows small bubbles.')+'</p><p>'+pair('生熟工具分开。肉类最厚处中心至少 75°C，测温避开骨头。贝类中心达 90°C 并保持 90 秒，或沸水煮至开壳后再煮 3 至 5 分钟，弃掉未开口的。电饭煲遵守设备水位和适用程序。','Separate raw and cooked utensils. Check meat reaches at least 75°C in the thickest part away from bone. Cook bivalves to 90°C for 90 seconds or boil for 3–5 minutes after shells open. Discard unopened shells. Observe cooker fill levels and supported programs.')+' <a target="_blank" rel="noopener" href="https://www.cfs.gov.hk/tc_chi/consumer_zone/safefood_all/five_keys_apply_cook.html">'+t('食安中心','Hong Kong CFS')+' ↗</a></p></details><details><summary>'+t('麻辣入门','Cooking with Sichuan pepper & chili')+'</summary>'+[
+['麻味来自花椒，辣味来自辣椒。第一次先放一半干辣椒，怕麻就把花椒粉留到最后试加。火锅底料和豆瓣都含盐，尝熟汤后再调盐。','Peppercorns add a numbing tingle, chilies add heat. Start with half the chilies and adjust ground pepper at the end. Hot pot base and chili bean paste are salty. Taste cooked broth first.'],
+['水汽多、咕嘟响时先让水分散去，锅底只剩细密油泡时更容易煸香。转小火，把豆瓣推散，等油变橘红再加汤。锅先离火，沿边慢加，防止飞溅。','Let moisture evaporate until bubbling becomes a fine sizzle. Turn low and spread out the bean paste until the oil turns orange-red. Remove from heat and slowly add broth down the side to limit splashes.'],
+['整粒花椒冷油小火下锅，出香加干辣椒，刚变深红就下主菜。花椒粉和花椒油晚放更香。若已焦苦，换掉香料和油。','Warm whole peppercorns gently from cold oil. Add chilies when fragrant and the main ingredient when chilies turn deep red. Add ground pepper or pepper oil late. Replace burnt spices and oil.'],
+['太辣时用无盐清汤替换部分红汤，干锅则加焯熟沥干的菜，凉拌菜可换碗后少量加回原汁。','If too spicy, replace some broth with unsalted stock. Add cooked drained vegetables to dry pots. Lift cold dishes out and add the dressing back sparingly.']
+].map(x=>'<p>'+pair(...x)+'</p>').join('')+'</details></div>'
+function menu(){
+ document.title=t('150 道家常菜','150 Home Recipes')+' | Yougaoren'
+ document.querySelector('main').innerHTML='<div class="over">YOUGAOREN　/　'+t('150 道家常菜','150 RECIPES')+'</div><h1>'+pair('今天吃什么？','What’s cooking today?')+'</h1><p>'+pair('从容易上手的菜开始。每道都讲做法、原因和补救方法。','Start with approachable dishes. Each recipe explains the steps, why they work and how to fix common problems.')+'</p>'+guide()+'<div class="bar"><input type="search" id="q" aria-label="'+t('搜索','Search')+'" placeholder="'+t('菜名或食材','Dish or ingredient')+'"><select id="category" aria-label="'+t('分类','Category')+'">'+groups.map((v,i)=>'<option value="'+i+'">'+label(i)+'</option>').join('')+'</select><select id="sort" aria-label="'+t('排序','Sort')+'">'+[['default',t('推荐','Top picks')],['time',t('用时','Time')],['number',t('编号','Number')]].map(([k,s])=>'<option value="'+k+'">'+s+'</option>').join('')+'</select></div><nav class="tools"></nav><p id="stats" class="note" aria-live="polite"></p><div class="grid"></div>'
+ const q=document.querySelector('#q'),chooser=document.querySelector('#sort'),category=document.querySelector('#category'); category.value=selected;category.onchange=()=>{selected=+category.value;remember();cards()}
+ q.value=query;chooser.value=sort
+ q.oninput=()=>{query=q.value;cards();remember()}
+ chooser.onchange=()=>{sort=chooser.value;cards();remember()}
+ cards()
+}
+function matches(){
+ let key=query.trim().toLowerCase().replaceAll('西红柿','番茄').replaceAll('马铃薯','土豆').split(/\s+/)
+ return data.filter(r=>(!selected||selected===1&&r.f||selected===2&&r.time<=20||selected===3&&r.n>100||selected===group(r))&&key.every(w=>[r.n,r.name,r.en.name,r.ing,...r.en.items,...groups[group(r)],r.n>100?'麻辣 mala':''].join(' ').toLowerCase().includes(w))).sort(order)
+}
+function cards(){
+ const found=matches()
+ document.querySelector('#category').value=selected;const nav=document.querySelector('nav')
+ nav.innerHTML=groups.map((g,i)=>'<button class="'+(selected===i?'active':'')+'" aria-pressed="'+(selected===i)+'">'+label(i)+'</button>').join('')
+ Array.from(nav.children).forEach((b,i)=>b.onclick=()=>{selected=i;remember();cards()})
+ document.querySelector('#stats').textContent=t(found.length+' 道菜',found.length+' recipes')
+ document.querySelector('.grid').innerHTML=found.map((r,i)=>'<a class="card" href="'+url(r.n)+'"><img loading="'+(i<6?'eager':'lazy')+'" width="260" height="260" style="height:auto" alt="" src="'+photo(r)+'"><section><small>'+String(r.n).padStart(3,'0')+'　'+label(group(r))+'</small><h3>'+pair(r.name,r.en.name)+'</h3></section><p class="note">'+time(r)+(r.n>100?'　'+t('麻辣','Mala'):'')+'</p></a>').join('')||'<button class="empty">'+t('没有匹配项，清除筛选','No matches. Clear filters')+'</button>'
+ const empty=document.querySelector('.empty');if(empty)empty.onclick=()=>{selected=0;query='';remember();menu()}
+}
+const checks=new Set()
+function recipe(r){
+ let en=r.en
+ document.title=t(r.name,en.name)+' | Yougaoren'
+ let sorted=matches();if(sorted.length<2||!sorted.includes(r))sorted=data.slice().sort(order);let idx=sorted.indexOf(r),previous=sorted.at(idx-1),next=sorted[(idx+1)%sorted.length]
+ const line=(id,html)=>'<label><input type="checkbox" value="'+id+'" '+(checks.has(id)?'checked':'')+'>'+html+'</label>'
+ const name=x=>pair(x.name,x.en.name)
+ document.querySelector('main').innerHTML='<div class="detail"><div class="row"><a class="btn" href="'+url(0)+'">← '+t('菜单','Menu')+'</a><div class="tools"><button id="copy">'+t('复制链接','Copy link')+'</button><button id="share" class="primary">'+t('分享','Share')+' ↗</button></div></div><p role="status" id="feedback"></p><div class="hero"><img fetchpriority="high" src="'+photo(r)+'" alt=""><div><small>#'+r.n+'　'+label(group(r))+'</small><h1>'+name(r)+'</h1><p>'+t('约 2 人份','Serves 2')+'　'+time(r)+'</p><p class="note">'+t('AI 成品示意图','AI illustration')+'</p></div></div><div class="columns"><aside class="pantry"><h2>'+t('备料','Ingredients')+'</h2><p class="note">'+pair('1 汤匙 15 毫升，1 茶匙 5 毫升','1 tbsp = 15 ml, 1 tsp = 5 ml')+'</p><div id="items">'+r.ing.split('、').map((x,i)=>line('i'+i,'<span class="copy">'+pair(x,en.items[i])+'</span>')).join('')+'</div></aside><section class="steps"><h2>'+t('跟着做','Method')+'</h2>'+r.steps.map((s,i)=>'<div class="step">'+line('s'+i,'<span class="number">'+(i+1)+'</span><span class="copy">'+pair(s,en.steps[i])+'</span>')+(r.why[i]&&lang!=='en'?'<div class="reason"><b>为什么这样做</b>'+r.why[i]+'</div>':'')+'</div>').join('')+'<div class="fix"><b>'+t('怎么补救','Troubleshooting')+'</b>'+pair(r.fix,en.fix)+'</div><p class="note">'+pair('时间按食材厚度调整，肉类测温避开骨头，中心至少 75°C。','Adjust time for thickness. Check meat reaches at least 75°C away from bone.')+'</p><a href="https://m.xiachufang.com/recipe/'+r.id+'/" target="_blank" rel="noopener">'+t('下厨房参考菜谱','Xiachufang source (Chinese)')+' ↗</a></section></div>'+guide()+'<nav class="foot"><a href="'+url(previous.n)+'">← '+name(previous)+'</a><a href="'+url(next.n)+'">'+name(next)+' →</a></nav></div>'
+ const link=url(r.n,true),msg=document.querySelector('#feedback')
+ async function copy(){try{await navigator.clipboard.writeText(link);msg.textContent=t('链接已复制','Link copied')}catch{msg.innerHTML='<input id="manual" readonly aria-label="URL">';let input=msg.firstChild;input.value=link;input.select()}}
+ document.querySelector('#copy').onclick=copy
+ document.querySelector('#share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,url:link});return}catch(e){if(e.name==='AbortError')return}}await copy()}
+ document.querySelector('main').onchange=e=>{const c=e.target;if(c.checked)checks.add(c.value);else checks.delete(c.value)}
+}
+function render(){header();if(page&&data[page-1])recipe(data[page-1]);else menu()}
+async function start(){
+ const [zh,en]=offline?window.BOOK:await Promise.all(['zh','en'].map(async s=>{const r=await fetch('./'+s+'.json');if(!r.ok)throw Error(r.status);return r.json()}))
+ data=zh.map((r,i)=>({...r,en:en[i]}));render()
+}
+start().catch(e=>{console.error(e);root.textContent='载入失败，请刷新重试。 Could not load recipes. Please refresh.'})
