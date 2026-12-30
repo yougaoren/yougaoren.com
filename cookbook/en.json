@@ -4396,49 +4396,51 @@
   "fix": "Lift cooked sprouts with a slotted spoon and reduce excess liquid separately before tossing."
  },
  {
-  "name": "Hand-torn cabbage",
+  "name": "Hand-torn cabbage with oyster sauce",
   "items": [
-   "350 g cabbage",
-   "3 garlic cloves",
-   "2 dried chillies",
+   "500 g cabbage",
+   "2 garlic cloves",
+   "1 optional bird’s eye chilli",
    "1 tbsp oil",
-   "2 tsp light soy",
-   "1 tsp mature vinegar",
-   "Half a tsp sugar"
+   "2 tsp oyster sauce",
+   "1 tsp soy sauce (optional)",
+   "Salt to taste"
   ],
   "steps": [
-   "Wash and dry the leaves. Tear into half-palm pieces and flatten thick ribs separately. Crush garlic.",
-   "Gently sizzle garlic and snipped chillies in oil over medium-low. Cook ribs for 1 minute first.",
-   "Raise to medium-high. Add leaves in two rounds letting the first wilt before adding more. Toss for about 2 minutes.",
-   "When ribs bend add soy and sugar. Pour vinegar around the rim and toss 10 seconds."
+   "Wash and drain the cabbage. Tear into pieces about half a palm wide and split thick ribs lengthwise into narrower strips.",
+   "Crush the garlic and snip the chilli into rings. Mix oyster sauce with soy sauce if using. Heat the oil over medium and sizzle garlic and chilli for about 15 seconds.",
+   "Turn up to high and toss the cabbage from the bottom for 2–3 minutes. For a small pan split the cabbage, oil and seasoning into two batches.",
+   "Once leaves wilt and ribs bend but still crunch, add the sauce. Taste before adding salt. Toss on high for about 15 seconds and plate immediately."
   ],
   "why": [
-   "Flattening thick ribs is easier than shredding and evens out cooking.",
-   "Starting ribs first keeps delicate leaves from yellowing."
+   "Narrowing the ribs helps them cook before the leaves go limp.",
+   "Add the cabbage as soon as you smell garlic. If it is already brown it may turn bitter on high heat.",
+   "A crowded pan traps steam and the leaves simmer in their own juices."
   ],
-  "fix": "For firm ribs cover with 1 tbsp water for 30 seconds then uncover and dry before seasoning."
+  "fix": "If the pan dries before the ribs soften, add 1 tbsp water at the rim and toss until the steam clears before seasoning."
  },
  {
-  "name": "Air fryer honey char siu",
+  "name": "Overnight air fryer char siu pork belly",
   "items": [
-   "400 g pork collar",
+   "About 400 g skin-on pork belly",
+   "3 ginger slices",
+   "1 star anise",
    "2 tbsp char siu sauce",
-   "1 tsp light soy",
-   "1 tsp garlic paste",
-   "2 tsp honey",
-   "1 tsp warm water"
+   "2 tsp toasted white sesame seeds"
   ],
   "steps": [
-   "Ask for strips about 2 cm thick. Pat dry and coat with char siu sauce and soy and garlic. Cover and chill for 2 hours.",
-   "Scrape off heavy sauce and discard used marinade. Space strips in one layer and air fry at 170°C for 10 minutes.",
-   "Turn and cook 7–10 minutes more. Check for 75°C in the thickest part before brushing with diluted honey using a clean brush.",
-   "Finish at 180°C for 1–2 minutes until glossy at the edges. Rest 5 minutes and slice across the grain."
+   "The night before, cover the whole slab of pork, ginger and star anise with water. Bring to a boil, skim and simmer gently for 30–45 minutes until a chopstick slides in and the centre reaches 75°C.",
+   "Drain and cool just enough to handle. Place skin side down on a steady board. Cut down from the meat side every 2 cm, stopping just above the skin so the slab stays connected.",
+   "Work the sauce into each cut and over the outside. Cover in a shallow container and chill promptly overnight. Allow an extra night beyond the listed cooking time.",
+   "The next day sprinkle with toasted sesame. Air fry at 200°C for about 15 minutes per side as in the original. Check each side after 8 minutes and use tongs to turn.",
+   "Once glossy and heated back to 75°C in the thickest part, rest for 5 minutes. Slice through the skin along the existing cuts."
   ],
   "why": [
-   "Thickness matters more than length for even cooking. Marbling keeps collar moist.",
-   "A thin coat keeps sugary sauce from burning before the meat cooks."
+   "Cooking the slab through first lets you concentrate on browning the sweet glaze the next day.",
+   "The cuts hold sauce while the skin keeps the slab together for turning.",
+   "A thin coat is enough. Thick clumps exposed to the hot air blacken quickly."
   ],
-  "fix": "If dark outside but underdone lower to 150°C and recheck every 3 minutes before glazing."
+  "fix": "If edges darken early, lower to 160°C and check every 3 minutes. Stop once hot throughout even if 30 minutes have not elapsed."
  },
  {
   "name": "Hot and sour shredded potatoes",
@@ -4488,50 +4490,65 @@
   "fix": "Spoon away excess fat leaving about 1 tbsp for garlic."
  },
  {
-  "name": "Braised ribs with potatoes",
+  "name": "Braised pork ribs with potatoes, corn and carrot",
   "items": [
-   "450 g short pork rib pieces",
-   "300 g potatoes",
-   "4 ginger slices",
+   "500 g pork ribs in short pieces",
+   "2 potatoes",
+   "1 carrot",
+   "1 fresh corn cob cut into rounds and parboiled",
+   "1 scallion and 5 ginger slices",
+   "1 tbsp rice wine",
+   "2 tsp oil",
+   "1 tbsp sugar",
    "1 tbsp light soy",
-   "1 tsp dark soy",
-   "8 g rock sugar",
-   "600 ml hot water"
+   "1 tbsp fermented bean paste",
+   "1 tsp oyster sauce",
+   "About three quarters tsp dark soy",
+   "3 dried chillies (optional)",
+   "Salt to taste",
+   "About 800 ml boiling water"
   ],
   "steps": [
-   "Cover ribs with cold water and boil for 2 minutes. Drain and remove bone fragments.",
-   "In a clean pot combine ribs and ginger with both soy sauces and sugar. Cover barely with hot water and bring to a boil. Cover on low for 40 minutes.",
-   "Peel and cut potatoes into 3 cm chunks. When a chopstick pierces meat add potatoes on top and cover for 15 minutes.",
-   "Check meat is cooked through and potatoes tender. Reduce uncovered on medium to half a bowl of sauce and swirl to coat."
+   "Cover ribs with cold water and add half the scallion and ginger plus the wine. Boil, skim, drain and pat dry. Peel potatoes and carrot and cut into 3 cm chunks.",
+   "Heat oil and sugar on low and watch closely. Turn off at light amber. Lower ribs in with tongs and turn over medium-low until evenly coated.",
+   "Stir in both soy sauces, bean paste, oyster sauce, remaining aromatics and optional chillies. Carefully add boiling water down the side in stages to cover. Cover and keep at a steady simmer for 20 minutes.",
+   "Add parboiled corn and cook 10 minutes before adding potatoes and carrot. Cover for another 15–20 minutes until the pork is cooked and tender and a chopstick pierces the potatoes.",
+   "Uncover and leave half a bowl of broth for rice or reduce a few minutes over medium for a thicker glaze. Taste and salt only as needed."
   ],
   "why": [
-   "Starting cold makes coagulated foam and bone debris easy to remove.",
-   "The ribs need much longer to soften than potatoes."
+   "Blotting away water reduces spattering when the ribs meet hot caramel.",
+   "Residual heat keeps darkening the caramel. Waiting for deep brown can leave a bitter taste.",
+   "Bean paste and light soy supply salt. Use just a little dark soy for colour and check seasoning at the end.",
+   "Corn stands up to simmering better than potatoes. Staggering them flavours the broth without breaking up the potatoes."
   ],
-  "fix": "If potatoes finish first remove them and simmer ribs with extra hot water for 15 minutes before combining."
+  "fix": "If potatoes soften first, lift out the vegetables. Add boiling water and simmer the ribs another 15 minutes before returning the vegetables to heat through."
  },
  {
-  "name": "Crispy cumin tofu",
+  "name": "Street-style crispy tofu with cumin sauce",
   "items": [
-   "300 g firm tofu",
-   "2 tbsp cornstarch",
-   "2 tbsp oil",
-   "1 tsp ground cumin",
-   "Half a tsp chilli powder",
-   "1 g salt",
-   "1 tsp toasted sesame"
+   "1 block soft tofu about 300 g",
+   "About 4 tbsp cornstarch",
+   "3 tbsp oil for frying",
+   "1 tsp each ground cumin and chilli powder",
+   "1 tsp each toasted white sesame and minced garlic",
+   "1 tsp each sugar and oyster sauce",
+   "2 tsp each light soy and black vinegar",
+   "Salt as needed",
+   "1 tbsp oil for dressing"
   ],
   "steps": [
-   "Cut tofu into 1.5 cm slices and blot dry. Mix cumin with chilli and salt and sesame.",
-   "Warm oil over medium. Just before frying dust both sides lightly with starch and tap off excess.",
-   "Leave for about 3 minutes until the pieces slide with a nudge. Turn and brown the other side.",
-   "Drain briefly and season both sides while slightly oily. Serve immediately."
+   "Put cumin, chilli powder, sesame and garlic in a deep heatproof bowl. In a cup mix sugar with oyster sauce, soy and vinegar.",
+   "Heat 1 tbsp oil in a small pan. When a speck of garlic bubbles gently, turn off the heat. Pour slowly over the spices. Once bubbling subsides stir in the sauce and taste before salting.",
+   "Drain tofu and cut into squares about 3 cm wide and 1.5 cm thick. Support each on a broad spatula, blot gently and coat both faces in starch just before frying.",
+   "Warm the frying oil over medium. Space out the tofu and leave for about 3 minutes. Turn when golden and easy to slide. Fry the other side until the crust feels firm when tapped.",
+   "Drain briefly. Spoon on half the dressing and gently fold with a broad spatula. Add more to taste and serve immediately."
   ],
   "why": [
-   "Dry surfaces hold a thin crust instead of gluey batter.",
-   "Coating at the last moment keeps the starch dry."
+   "Holding back the liquid seasonings keeps hot oil from hitting watery vinegar and soy and reduces spatter.",
+   "Hot oil releases cumin and garlic aromas. Smoking oil can scorch fine chilli powder.",
+   "Soft tofu releases water that turns a coating left too long into paste."
   ],
-  "fix": "If stuck trickle oil around the edge and wait 30 seconds before lifting."
+  "fix": "If tofu tears when turned, give the crust another 30 seconds to set. For longer-lasting crunch serve the sauce on the side."
  },
  {
   "name": "Grass carp and tofu stew",
@@ -4561,27 +4578,32 @@
   "fix": "Remove fish before reducing thin broth on medium then pour over."
  },
  {
-  "name": "Tofu in fresh tomato sauce",
+  "name": "Tomato tofu with fried eggs and green pepper",
   "items": [
-   "3 tomatoes",
-   "300 g soft tofu",
-   "2 garlic cloves",
-   "2 tsp oil",
-   "1 g salt",
-   "100 ml water",
-   "1 scallion"
+   "500 g firm tofu",
+   "1 tomato",
+   "2 eggs",
+   "1 pointed green pepper",
+   "1 tsp minced garlic",
+   "2 tbsp oil",
+   "A pinch of salt",
+   "2 tsp light soy",
+   "1 tsp cornstarch",
+   "2 tbsp cold water"
   ],
   "steps": [
-   "Grate halved tomatoes down to the skin and discard skins. Score tofu into large squares in its tray. Crush garlic.",
-   "Warm garlic in oil over medium-low for 10 seconds. Cook tomato with salt for 4 minutes until a spatula leaves a brief trail.",
-   "Bring to a boil with water. Slide tofu down the side and cover on low for 5 minutes.",
-   "Uncover and swirl until sauce coats tofu then add sliced scallion."
+   "Blot tofu and cut into broad slices 1 cm thick. Dice tomato and snip the stemmed pepper into small pieces. Mix starch with cold water. Crack eggs into a bowl, salt lightly and leave unbeaten.",
+   "Heat 2 tsp oil over medium and slide in the eggs. When the whites set at the edges, break the yolks with a spatula. Fold into pieces and cook until fully set. Remove.",
+   "Add 1 tbsp oil. Fry tofu in one layer over medium for 2–3 minutes per side until pale gold. Remove and repeat in batches if needed.",
+   "Soften garlic in the remaining 1 tsp oil. Add tomato, a little salt and half the soy. Cook over medium-low for 3–4 minutes, pressing to release the juice.",
+   "Return tofu and eggs and add remaining soy to taste. Stir the slurry and add half. Bring to a simmer before adding more if needed. Toss in pepper for about 1 minute until just cooked."
   ],
   "why": [
-   "Grating makes pulp without blanching or fine chopping.",
-   "Thicken tomato before adding fragile tofu to minimise stirring."
+   "Broad slices are easier to turn and hold together better when returned to the pan.",
+   "Partially setting the whites first keeps the yolks distinct and gives two textures.",
+   "A lightly browned crust catches the tomato sauce and helps the slices stay intact."
   ],
-  "fix": "For sharp tomatoes add half a tsp sugar and simmer 30 seconds."
+  "fix": "If tomato yields little juice add 2 tbsp hot water before thickening. Stop adding slurry as soon as the sauce coats the tofu."
  },
  {
   "name": "Soft hot-water spring pancakes",
@@ -4605,25 +4627,26 @@
   "fix": "Oil hands and rest sticky dough another 5 minutes instead of adding lots of flour. Separate from a puffed edge."
  },
  {
-  "name": "Blistered peppers in scrambled eggs",
+  "name": "Scrambled eggs with finely chopped green peppers",
   "items": [
-   "150 g green chillies",
    "3 eggs",
-   "1 tbsp oil",
-   "1 g salt",
-   "1 tsp light soy"
+   "Finely chopped green peppers equal in volume to the eggs",
+   "About one eighth tsp salt",
+   "A pinch of chicken bouillon powder (optional)",
+   "1 tbsp oil"
   ],
   "steps": [
-   "Seed and snip chillies into small rings. Beat eggs with salt until no clear streaks remain.",
-   "Dry fry peppers on medium for about 2 minutes until speckled. Lower heat and swirl in oil.",
-   "Spread peppers evenly and pour over eggs. Push set edges inward with a broad spatula so liquid fills the gaps.",
-   "Turn in large folds and drizzle with soy. Cook until set inside and serve."
+   "Wash and dry the peppers. Remove stems and strip out ribs and seeds for less heat. Snip finely or pulse briefly in a chopper without puréeing.",
+   "Beat the eggs. Measure loosely packed pepper and beaten egg in equal volumes using the same bowl, for example half a bowl of each. Mix with salt and optional bouillon.",
+   "Heat oil over medium and swirl to cover the pan. When a drop of egg turns pale at the edges immediately, pour in the mixture and spread it out.",
+   "Wait about 20–30 seconds until the edges set and the base lifts easily. Turn in large pieces. Toss until peppers are tender and the eggs are lightly golden and set throughout."
   ],
   "why": [
-   "Thorough mixing helps whites and yolks set together.",
-   "Driving off pepper moisture lets egg cling to the rings."
+   "Small pepper pieces cook through in the short time the eggs need.",
+   "Measure by volume. Packing the peppers down leaves too little egg to coat them evenly.",
+   "Letting a sheet form underneath keeps the peppers inside the curds when turned."
   ],
-  "fix": "If the pan overheats move off heat and fold. Finish gently once smoking stops."
+  "fix": "If the base browns while the middle is wet, lower the heat and split thick curds so the wet surfaces finish against the pan."
  },
  {
   "name": "Quick garlic scallion shrimp",
