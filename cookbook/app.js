@@ -21,7 +21,7 @@ const groupOrder=[0,1,13,12,11,2,3,4,5,6,7,8,9,10]
 const group=r=>family(r)?12:kid(r)?11:r.n>140&&r.n<=150||r.g===10?10:[0,4,5,8,9,7,6][r.g]
 const label=g=>t(...groups[g])
 const time=r=>t(r.time+' 分钟',r.time+' min')
-const photo=r=>offline?window.PHOTOS[r.n-1]:'img/'+r.n+'.webp'
+const photo=r=>offline?window.PHOTOS[r.n-1]:'img/'+r.n+'.webp?v=home209'
 const url=(n,share=false)=>{
  const p=new URLSearchParams({lang})
  if(offline&&!share&&n)p.set('dish',n)
