@@ -8,7 +8,7 @@ let data,selected=Number(params.get('group'))||0,sort=params.get('sort')||'defau
 const t=(zh,en)=>lang==='zh'?zh:lang==='en'?en:zh+' · '+en
 const pair=(zh,en)=>lang==='zh'?zh:lang==='en'?en:zh+'<span class="en" lang="en">'+en+'</span>'
 const groups=[['全部','All'],['先试这几道','Start here'],['20 分钟内','Quick meals'],['麻辣菜','Mala'],['凉拌','Cold dishes'],['蒸锅','Steamed'],['炒菜','Stir-fries'],['煮炖','Soups & braises'],['电饭煲','Rice cooker'],['空气炸锅','Air fryer'],['面食小吃','Noodles & snacks'],['宝宝菜','Toddlers'],['亲子同锅饭','Family rice meals'],['家常精选','Home favourites']]
-const kid=r=>r.n>=151&&r.n<=190, family=r=>r.n>=181&&r.n<=190, favourite=r=>r.n>=191&&r.n<=209
+const kid=r=>r.n>=151&&r.n<=190, family=r=>r.n>=181&&r.n<=190, favourite=r=>r.n>=191&&r.n<=217
 const mala=r=>r.n>=101&&r.n<=150
 const allergens={E:['蛋','egg'],S:['大豆','soy'],M:['牛奶','milk'],W:['小麦','wheat'],F:['鱼','fish'],C:['甲壳类（虾）','crustaceans (shrimp)'],O:['燕麦（核对含麸质谷物标识）','oats (check gluten labeling)']}
 function childNote(r){
@@ -35,7 +35,7 @@ function remember(){
  try{history.replaceState(null,'',u)}catch{}
 }
 const picks=[1,55,12,51,71,81,3,22,61,101,2,13,52,53,72,73,113,116,120,123,140,149]
-function rank(r){if(kid(r))return 120000+r.n;let i=picks.indexOf(r.n);return i<0?1000+group(r)*10000+Number(r.time):i}
+function rank(r){if(selected===13)return r.n>=210?r.n-210:r.n;if(kid(r))return 120000+r.n;let i=picks.indexOf(r.n);return i<0?1000+group(r)*10000+Number(r.time):i}
 function order(a,b){return (sort==='time'?a.time-b.time:sort==='number'?a.n-b.n:rank(a)-rank(b))||a.n-b.n}
 function header(){
  document.documentElement.lang=lang==='en'?'en':'zh-CN'
@@ -50,7 +50,7 @@ const guide=()=>'<div class="guide"><details><summary>'+t('量勺、火候与熟
 ].map(x=>'<p>'+pair(...x)+'</p>').join('')+'</details></div>'
 function menu(){
  document.title=t('今天吃什么','What’s for Dinner?')+' | Yougaoren'
- document.querySelector('main').innerHTML='<div class="over">YOUGAOREN　/　'+t('209 道家常菜','209 RECIPES')+'</div><h1>'+pair('今天吃什么','What’s for Dinner?')+'</h1><p>'+pair('从容易上手的菜开始。每道都讲做法、原因和补救方法。','Start with approachable dishes. Each recipe explains the steps, why they work and how to fix common problems.')+'</p><div id="advice"></div><div class="bar"><input type="search" id="q" aria-label="'+t('搜索','Search')+'" placeholder="'+t('菜名或食材','Dish or ingredient')+'"><select id="category" aria-label="'+t('分类','Category')+'">'+groupOrder.map(i=>'<option value="'+i+'">'+label(i)+'</option>').join('')+'</select><select id="sort" aria-label="'+t('排序','Sort')+'">'+[['default',t('推荐','Top picks')],['time',t('用时','Time')],['number',t('编号','Number')]].map(([k,s])=>'<option value="'+k+'">'+s+'</option>').join('')+'</select></div><nav class="tools"></nav><p id="stats" class="note" aria-live="polite"></p><div class="grid"></div>'
+ document.querySelector('main').innerHTML='<div class="over">YOUGAOREN　/　'+t('217 道家常菜','217 RECIPES')+'</div><h1>'+pair('今天吃什么','What’s for Dinner?')+'</h1><p>'+pair('从容易上手的菜开始。每道都讲做法、原因和补救方法。','Start with approachable dishes. Each recipe explains the steps, why they work and how to fix common problems.')+'</p><div id="advice"></div><div class="bar"><input type="search" id="q" aria-label="'+t('搜索','Search')+'" placeholder="'+t('菜名或食材','Dish or ingredient')+'"><select id="category" aria-label="'+t('分类','Category')+'">'+groupOrder.map(i=>'<option value="'+i+'">'+label(i)+'</option>').join('')+'</select><select id="sort" aria-label="'+t('排序','Sort')+'">'+[['default',t('推荐','Top picks')],['time',t('用时','Time')],['number',t('编号','Number')]].map(([k,s])=>'<option value="'+k+'">'+s+'</option>').join('')+'</select></div><nav class="tools"></nav><p id="stats" class="note" aria-live="polite"></p><div class="grid"></div>'
  const q=document.querySelector('#q'),chooser=document.querySelector('#sort'),category=document.querySelector('#category'); category.value=selected;category.onchange=()=>{selected=+category.value;remember();cards()}
  q.value=query;chooser.value=sort
  q.oninput=()=>{query=q.value;cards();remember()}
@@ -66,7 +66,7 @@ function cards(){
  const advice=document.querySelector('#advice'),mode=String(selected)
  if(advice.dataset.mode!==mode){
   advice.dataset.mode=mode
-  const shortcuts=[[13,'家常精选 · 19 道','19 home favourites'],[12,'亲子同锅饭 · 10 道','10 family rice meals'],[11,'宝宝菜 · 2–3 岁 · 30 道','Ages 2–3 · 30 recipes']]
+  const shortcuts=[[13,'家常精选 · 27 道','27 home favourites'],[12,'亲子同锅饭 · 10 道','10 family rice meals'],[11,'宝宝菜 · 2–3 岁 · 30 道','Ages 2–3 · 30 recipes']]
   advice.innerHTML=selected===11||selected===12?childNote():selected===13?'<div class="guide">'+pair('按下厨房链接整理的家常版，点进每道菜可查看原链接。','Home adaptations with a link to each original on Xiachufang.')+'</div>'+guide():(selected===0?shortcuts.map(([i,z,e])=>'<a class="btn kidlink" href="?group='+i+'&lang='+lang+'">'+t(z,e)+' →</a> ').join(''):'')+guide()
  }
  document.querySelector('#category').value=selected;const nav=document.querySelector('nav')
@@ -93,7 +93,7 @@ function recipe(r){
 }
 function render(){header();if(page&&data[page-1])recipe(data[page-1]);else menu()}
 async function start(){
- const [zh,en]=offline?window.BOOK:await Promise.all(['zh','en'].map(async s=>{const r=await fetch('./'+s+'.json?v=checked6');if(!r.ok)throw Error(r.status);return r.json()}))
+ const [zh,en]=offline?window.BOOK:await Promise.all(['zh','en'].map(async s=>{const r=await fetch('./'+s+'.json?v=jan217');if(!r.ok)throw Error(r.status);return r.json()}))
  data=zh.map((r,i)=>({...r,en:en[i]}));render()
 }
 start().catch(e=>{console.error(e);root.textContent='载入失败，请刷新重试。 Could not load recipes. Please refresh.'})
